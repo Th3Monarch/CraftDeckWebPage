@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CraftDeck v4.0 — Descargar Gestor de Servidores Minecraft (.exe)</title>
+    <meta
+      name="description"
+      content="Descarga CraftDeck v4.0 para Windows (.exe nativo). Crea y gestiona servidores de Minecraft (PaperMC, Purpur, Fabric, Forge, NeoForge, Vanilla) con Modrinth v2, Bedrock Crossplay y playit.gg."
+    />
+    <meta property="og:title" content="CraftDeck v4.0 — Tus servidores de Minecraft en un solo .exe" />
+    <meta
+      property="og:description"
+      content="Descarga oficial desde GitHub Releases. 6 motores, Java portable Adoptium, Modrinth v2, GeyserMC + Floodgate y playit.gg en 12.8 MB nativos."
+    />
+    <meta property="og:image" content="assets/trailer-poster.jpg" />
+    <meta name="theme-color" content="#080b10" />
+    <link rel="icon" type="image/png" href="assets/appicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient Backdrop -->
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="bg-glow-top"></div>
+      <div class="bg-glow-side"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <!-- Sticky Glass Header -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="CraftDeck Inicio">
+          <img src="assets/appicon.png" alt="CraftDeck" class="brand-icon" width="38" height="38" />
+          <span class="brand-name">CraftDeck</span>
+          <span id="nav-version-badge" class="version-pill">v4.0</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#download" data-i18n="nav.download">Descargar</a>
+          <a href="#trailer" data-i18n="nav.trailer">Tráiler</a>
+          <a href="#features" data-i18n="nav.features">Funciones</a>
+          <a href="#releases" data-i18n="nav.releases">Versiones</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="lang-toggle"
+            class="btn-ghost btn-lang"
+            type="button"
+            aria-label="Cambiar idioma"
+          >
+            <span id="lang-label">ES</span>
+          </button>
+          <a
+            id="nav-github-link"
+            class="btn-ghost"
+            href="https://github.com/Th3Monarch/Instalador-Local-Minecraf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a id="nav-download-btn" class="btn-primary btn-sm" href="#download" data-i18n="nav.cta">
+            Descargar .exe
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero & Live GitHub Releases Download Hub -->
+      <section id="download" class="hero container">
+        <div id="release-status-pill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="release-status-text" data-i18n="hero.checking">
+            Consultando GitHub Releases...
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="hero.titleStart">Tus servidores de Minecraft,</span>
+          <span class="text-emerald" data-i18n="hero.titleAccent">en un solo .exe</span>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Crea y administra servidores con PaperMC, Purpur, Fabric, Forge, NeoForge o Vanilla.
+          Java portable automático, tienda Modrinth v2, Bedrock Crossplay y túnel playit.gg en una app 100% nativa para Windows.
+        </p>
+
+        <!-- Primary Smart Download Card -->
+        <div class="download-card">
+          <div class="download-card-main">
+            <div class="download-meta-block">
+              <div class="download-os-row">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" class="os-icon" aria-hidden="true">
+                  <path d="M3 5.55 10.35 4.5v7.1H3V5.55Zm8.4-1.2L21 3v8.6h-9.6V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.4 0H21V21l-9.6-1.35V12.6Z" />
+                </svg>
+                <span class="download-os-title" data-i18n="download.windowsTitle">
+                  CraftDeck para Windows (64-bit)
+                </span>
+                <span id="hero-tag-badge" class="tag-badge">Latest</span>
+              </div>
+
+              <div id="hero-asset-meta" class="download-asset-meta">
+                <span id="hero-asset-name" class="mono">MinecraftServerManager.exe</span>
+                <span class="meta-sep">·</span>
+                <span id="hero-asset-size">~12.8 MB</span>
+                <span class="meta-sep">·</span>
+                <span id="hero-asset-downloads" data-i18n="download.portable">Portable sin instalador</span>
+              </div>
+            </div>
+
+            <div class="download-cta-group">
+              <a
+                id="primary-download-btn"
+                class="btn-primary btn-lg"
+                href="https://github.com/Th3Monarch/Instalador-Local-Minecraf/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="primary-download-label" data-i18n="download.btnPrimary">
+                  Descargar ejecutable (.exe)
+                </span>
+              </a>
+
+              <a href="#releases" class="btn-secondary btn-lg" data-i18n="download.btnAll">
+                Todas las versiones
+              </a>
+            </div>
+          </div>
+
+          <!-- Extra Download Footer: Live Release Info, Refresh & Checksum -->
+          <div class="download-card-footer">
+            <div class="footer-stat">
+              <span class="stat-label" data-i18n="download.sourceLabel">Fuente oficial:</span>
+              <a
+                id="source-repo-link"
+                class="mono link-subtle"
+                href="https://github.com/Th3Monarch/Instalador-Local-Minecraf/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Th3Monarch/Instalador-Local-Minecraf
+              </a>
+            </div>
+
+            <div class="footer-actions">
+              <button id="copy-sha-btn" class="chip-btn hidden" type="button">
+                <span>SHA-256:</span>
+                <code id="hero-sha-preview">—</code>
+              </button>
+              <button id="refresh-releases-btn" class="chip-btn" type="button" data-i18n="download.refresh">
+                ↻ Actualizar release
+              </button>
+            </div>
+          </div>
+
+          <!-- Notice Banner when repo is private / no release published yet -->
+          <div id="release-notice" class="release-notice hidden" role="status">
+            <span class="notice-icon" aria-hidden="true">ℹ</span>
+            <p id="release-notice-text"></p>
+          </div>
+        </div>
+
+        <!-- 6-Engine Official Bar -->
+        <div class="loaders-strip" aria-label="Motores soportados">
+          <div class="loader-chip">
+            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#0E2925" />
+              <polygon points="24,8 35,16 35,32 24,40 13,32 13,16" fill="#10B981" />
+              <polygon points="24,8 35,16 24,22 13,16" fill="#6EE7B7" />
+              <polygon points="24,22 35,16 35,32 24,40" fill="#059669" />
+            </svg>
+            <span>PaperMC</span>
+          </div>
+          <div class="loader-chip">
+            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#221338" />
+              <rect x="12" y="9" width="24" height="30" rx="4" stroke="#3B2054" stroke-width="4" fill="#9333EA" />
+              <rect x="16" y="13" width="16" height="22" rx="2" fill="#C084FC" />
+            </svg>
+            <span>Purpur</span>
+          </div>
+          <div class="loader-chip">
+            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#2C2111" />
+              <path d="M15 13C15 11.3 16.3 10 18 10H31C32.7 10 34 11.3 34 13V33C34 35.2 32.2 37 30 37H14C12.9 37 12 36.1 12 35C12 33.9 12.9 33 14 33H15V13Z" fill="#FDE68A" />
+              <rect x="14" y="32" width="18" height="5" rx="2.5" fill="#F59E0B" />
+            </svg>
+            <span>Fabric</span>
+          </div>
+          <div class="loader-chip">
+            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#301A0F" />
+              <path d="M26 9L13 26H23L21 39L35 21H25L26 9Z" fill="#F97316" />
+            </svg>
+            <span>NeoForge</span>
+          </div>
+          <div class="loader-chip">
+            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#1E243C" />
+              <path d="M10 16H38V21C38 24 35 26 31 26H28V31H34V36H14V31H20V26H17C13 26 10 24 10 21V16Z" fill="#94A3B8" />
+            </svg>
+            <span>Forge</span>
+          </div>
+          <div class="loader-chip">
+            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#132A1E" />
+              <polygon points="24,10 38,17.5 24,25 10,17.5" fill="#4ADE80" />
+              <polygon points="10,17.5 24,25 24,38 10,30.5" fill="#7C5438" />
+              <polygon points="38,17.5 24,25 24,38 38,30.5" fill="#5E3E28" />
+            </svg>
+            <span>Vanilla</span>
+          </div>
+          <div class="loader-chip loader-chip-ver">
+            <span class="mono">MC 1.8 → 26.4</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Official HD Trailer Section -->
+      <section id="trailer" class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="trailer.eyebrow">Tráiler oficial · 1080p 60fps</span>
+          <h2 class="section-title" data-i18n="trailer.title">Mira CraftDeck v4.0 en acción</h2>
+        </div>
+
+        <div class="video-window">
+          <div class="video-chrome">
+            <div class="chrome-left">
+              <img src="assets/appicon.png" alt="" width="22" height="22" class="chrome-icon" />
+              <span class="chrome-title">CraftDeck v4.0 — Tráiler Oficial</span>
+            </div>
+            <div class="chrome-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="video-frame">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/trailer-poster.jpg"
+              aria-label="Tráiler oficial de CraftDeck v4.0"
+            >
+              <source src="assets/craftdeck-trailer.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Features Showcase -->
+      <section id="features" class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="features.eyebrow">Diseñado para jugar sin fricción</span>
+          <h2 class="section-title" data-i18n="features.title">Todo lo que necesitas, incluido</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon bento-green">☕</div>
+            <h3 data-i18n="features.javaTitle">Java portable automático</h3>
+            <p data-i18n="features.javaDesc">
+              Detecta e instala JRE 8, 17, 21 y 25 desde Adoptium v3 en 1 clic sin modificar las variables de tu Windows.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-emerald">🧩</div>
+            <h3 data-i18n="features.modrinthTitle">Modrinth v2 integrado</h3>
+            <p data-i18n="features.modrinthDesc">
+              Busca, instala y actualiza mods o plugins con verificación SHA-512 y resolución automática de dependencias.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-cyan">🎮</div>
+            <h3 data-i18n="features.bedrockTitle">Bedrock Crossplay en 1 clic</h3>
+            <p data-i18n="features.bedrockDesc">
+              Descarga e instala GeyserMC + Floodgate oficiales (API v2 con SHA-256) para jugar juntos desde PC, consola y móvil.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-indigo">🌐</div>
+            <h3 data-i18n="features.networkTitle">Túnel playit.gg y UPnP</h3>
+            <p data-i18n="features.networkDesc">
+              Comparte tu servidor con amigos sin abrir puertos en el router y copia la IP pública al instante.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-amber">📊</div>
+            <h3 data-i18n="features.consoleTitle">Consola y diagnóstico inteligente</h3>
+            <p data-i18n="features.consoleDesc">
+              Telemetría en vivo de RAM y CPU, comandos rápidos, análisis automático de crashes y editor seguro de configs.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-purple">🛡️</div>
+            <h3 data-i18n="features.suiteTitle">Backups, Discord y 4 temas</h3>
+            <p data-i18n="features.suiteDesc">
+              Respaldos ZIP programados, alertas vía Webhooks de Discord, bandeja de Windows, 4 temas visuales e interfaz ES/EN.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Live GitHub Releases List -->
+      <section id="releases" class="section container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow" data-i18n="releases.eyebrow">Sincronizado con GitHub Releases</span>
+            <h2 class="section-title" data-i18n="releases.title">Historial de versiones y ejecutables</h2>
+          </div>
+          <a
+            id="all-releases-link"
+            class="btn-secondary"
+            href="https://github.com/Th3Monarch/Instalador-Local-Minecraf/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="releases.openGithub"
+          >
+            Abrir en GitHub ↗
+          </a>
+        </div>
+
+        <div id="releases-list" class="releases-list">
+          <div class="release-skeleton">
+            <div class="skel-bar skel-w-40"></div>
+            <div class="skel-bar skel-w-80"></div>
+            <div class="skel-bar skel-w-60"></div>
+          </div>
+        </div>
+
+        <!-- PowerShell SHA-256 Verification Tip -->
+        <div class="verify-box">
+          <div class="verify-head">
+            <span class="verify-title" data-i18n="verify.title">Verificar integridad del ejecutable (PowerShell)</span>
+            <button id="copy-ps-btn" class="chip-btn" type="button" data-i18n="verify.copy">Copiar comando</button>
+          </div>
+          <pre class="verify-code"><code id="ps-verify-cmd">Get-FileHash .\MinecraftServerManager.exe -Algorithm SHA256</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="assets/appicon.png" alt="CraftDeck" width="28" height="28" class="brand-icon" />
+          <span><strong>CraftDeck</strong> · Open Source · Go + Wails v2</span>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://github.com/Th3Monarch/Instalador-Local-Minecraf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Repositorio
+          </a>
+          <a
+            href="https://github.com/Th3Monarch/Instalador-Local-Minecraf/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Releases
+          </a>
+          <a
+            href="https://github.com/Th3Monarch/Instalador-Local-Minecraf/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Reportar un bug
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
