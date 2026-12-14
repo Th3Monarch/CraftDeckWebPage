@@ -3,7 +3,7 @@
 const CONFIG = {
   owner: 'Th3Monarch',
   repo: 'CraftDeck-V4',
-  defaultAssetName: 'MinecraftServerManager.exe',
+  defaultAssetName: 'CraftDeck V4.0.2.exe',
 };
 
 const REPO_URL = `https://github.com/${CONFIG.owner}/${CONFIG.repo}`;
@@ -79,7 +79,7 @@ const TRANSLATIONS = {
       'Aún no hay un Release público en {owner}/{repo} (o el repositorio es privado). En cuanto publiques un tag (por ejemplo v4.0.0) en modo público, esta página detectará automáticamente el ejecutable .exe aquí.',
     'dyn.emptyTitle': 'Sin ejecutables públicos todavía',
     'dyn.emptyDesc':
-      'Publica tu primer GitHub Release con el ejecutable compilado (MinecraftServerManager.exe) y aparecerá automáticamente con tamaño, contador de descargas y notas de versión.',
+      'Publica tu primer GitHub Release con el ejecutable compilado (CraftDeck V4.0.2.exe) y aparecerá automáticamente con tamaño, contador de descargas y notas de versión.',
     'dyn.rateLimit': 'Límite temporal de la API de GitHub alcanzado. Puedes descargar directamente desde GitHub Releases.',
     'dyn.copied': 'Copiado al portapapeles',
     'dyn.refreshed': 'Releases actualizados',
@@ -156,7 +156,7 @@ const TRANSLATIONS = {
       'No public release was found yet for {owner}/{repo} (or the repo is currently private). Once you publish a public tag (e.g. v4.0.0), this page will automatically surface the .exe download here.',
     'dyn.emptyTitle': 'No public executables yet',
     'dyn.emptyDesc':
-      'Publish your first GitHub Release with the compiled executable (MinecraftServerManager.exe) and it will automatically appear here with file size, download count, and changelog.',
+      'Publish your first GitHub Release with the compiled executable (CraftDeck V4.0.2.exe) and it will automatically appear here with file size, download count, and changelog.',
     'dyn.rateLimit': 'GitHub API rate limit reached temporarily. You can download directly from GitHub Releases.',
     'dyn.copied': 'Copied to clipboard',
     'dyn.refreshed': 'Releases refreshed',
@@ -399,7 +399,7 @@ function renderReleases(releases) {
     if (primaryBtn) primaryBtn.href = primaryAsset.browser_download_url;
     if (primaryLabel) primaryLabel.textContent = t('dyn.downloadDirect', { name: primaryAsset.name });
     if (navDownloadBtn) navDownloadBtn.href = primaryAsset.browser_download_url;
-    if (psCmd) psCmd.textContent = `Get-FileHash .\\${primaryAsset.name} -Algorithm SHA256`;
+    if (psCmd) psCmd.textContent = `Get-FileHash ".\\${primaryAsset.name}" -Algorithm SHA256`;
   } else {
     if (primaryBtn) primaryBtn.href = latest.html_url || RELEASES_URL;
     if (primaryLabel) primaryLabel.textContent = t('download.btnReleases');
