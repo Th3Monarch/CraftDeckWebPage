@@ -2,7 +2,7 @@
 
 const CONFIG = {
   owner: 'Th3Monarch',
-  repo: 'Instalador-Local-Minecraf',
+  repo: 'Local-Minecraft-Installer',
   defaultAssetName: 'MinecraftServerManager.exe',
 };
 
