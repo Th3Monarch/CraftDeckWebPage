@@ -21,7 +21,7 @@ const TRANSLATIONS = {
     'hero.titleStart': 'Tus servidores de Minecraft,',
     'hero.titleAccent': 'en un solo .exe',
     'hero.subtitle':
-      'Crea y administra servidores con PaperMC, Purpur, Fabric, Forge, NeoForge o Vanilla. Java portable automático, tienda Modrinth v2, Bedrock Crossplay y túnel playit.gg en una app 100% nativa para Windows.',
+      'Crea y administra servidores con 11 motores vía MCJars v2 (incluido Arclight Fabric), tienda dual Modrinth Mods + Plugins, túnel Pinggy.io en Go puro (0 virus), Tailscale & Radmin VPN con Firewall 1-clic y Estudio de Personalización en un solo .exe nativo para Windows.',
     'download.windowsTitle': 'CraftDeck para Windows (64-bit)',
     'download.portable': 'Portable sin instalador',
     'download.btnPrimary': 'Descargar ejecutable (.exe)',
@@ -33,24 +33,33 @@ const TRANSLATIONS = {
     'trailer.title': 'Mira CraftDeck v4.0 en acción',
     'features.eyebrow': 'Diseñado para jugar sin fricción',
     'features.title': 'Todo lo que necesitas, incluido',
+    'features.mcjarsTitle': '11 Motores vía MCJars API v2',
+    'features.mcjarsDesc':
+      'PaperMC, Purpur, Folia, Spigot, Fabric, Quilt, NeoForge, Forge, Arclight (Fabric/NeoForge/Forge), Mohist y Vanilla con respaldo automático a APIs oficiales.',
+    'features.modrinthTitle': 'Modrinth v2 Dual (Mods + Plugins)',
+    'features.modrinthDesc':
+      'En servidores híbridos (Arclight/Mohist) detecta el sub-loader exacto y ofrece selector dual Mods y Plugins con SHA-512 y dependencias automáticas.',
+    'features.bedrockTitle': 'Bedrock Crossplay en 1 clic',
+    'features.bedrockDesc':
+      'Instala GeyserMC + Floodgate oficiales (SHA-256), detecta tu puerto UDP 19132 y muestra invitaciones listas para PC, móvil y consola.',
+    'features.vpnTitle': 'Tailscale, Radmin VPN y Firewall 1-clic',
+    'features.vpnDesc':
+      'Panel dedicado con MagicDNS, amigos en línea, instalación oficial winget, invitaciones copiables para WhatsApp/Discord y apertura de Windows Firewall en 1 clic.',
+    'features.networkTitle': 'Pinggy.io en Go puro + playit.gg',
+    'features.networkDesc':
+      'Túnel TCP sin abrir puertos integrado en Go puro (0 descargas, 0 alertas de antivirus) con IP pública en ~3 s, chip en cabecera y soporte playit.gg CLI firmado.',
+    'features.customTitle': 'Estudio de Personalización Pro',
+    'features.customDesc':
+      '7 temas (incl. OLED y Claro), 10 fondos HD integrados, color de acento libre o adaptativo al fondo, 26 iconos, banners, logo dinámico y perfiles JSON.',
     'features.javaTitle': 'Java portable automático',
     'features.javaDesc':
       'Detecta e instala JRE 8, 17, 21 y 25 desde Adoptium v3 en 1 clic sin modificar las variables de tu Windows.',
-    'features.modrinthTitle': 'Modrinth v2 integrado',
-    'features.modrinthDesc':
-      'Busca, instala y actualiza mods o plugins con verificación SHA-512 y resolución automática de dependencias.',
-    'features.bedrockTitle': 'Bedrock Crossplay en 1 clic',
-    'features.bedrockDesc':
-      'Descarga e instala GeyserMC + Floodgate oficiales (API v2 con SHA-256) para jugar juntos desde PC, consola y móvil.',
-    'features.networkTitle': 'Túnel playit.gg y UPnP',
-    'features.networkDesc':
-      'Comparte tu servidor con amigos sin abrir puertos en el router y copia la IP pública al instante.',
-    'features.consoleTitle': 'Consola y diagnóstico inteligente',
+    'features.consoleTitle': 'Consola limpia, MOTD y server.properties seguro',
     'features.consoleDesc':
-      'Telemetría en vivo de RAM y CPU, comandos rápidos, análisis automático de crashes y editor seguro de configs.',
-    'features.suiteTitle': 'Backups, Discord y 4 temas',
+      'Limpieza universal de códigos ANSI en todos los loaders, editor MOTD visual, macros editables y guardado seguro con Detener → Guardar → Reiniciar.',
+    'features.suiteTitle': 'Backups, Discord editable y UI por sub-pestañas',
     'features.suiteDesc':
-      'Respaldos ZIP programados, alertas vía Webhooks de Discord, bandeja de Windows, 4 temas visuales e interfaz ES/EN.',
+      'Interfaz reorganizada y más rápida, backups ZIP programados, alertas Discord con bot/avatar/plantillas propias, bandeja de Windows e idioma ES/EN.',
     'releases.eyebrow': 'Sincronizado con GitHub Releases',
     'releases.title': 'Historial de versiones y ejecutables',
     'releases.openGithub': 'Abrir en GitHub ↗',
@@ -89,7 +98,7 @@ const TRANSLATIONS = {
     'hero.titleStart': 'Your Minecraft servers,',
     'hero.titleAccent': 'in a single .exe',
     'hero.subtitle':
-      'Create and manage PaperMC, Purpur, Fabric, Forge, NeoForge, or Vanilla servers. Automatic portable Java, Modrinth v2 store, Bedrock Crossplay, and playit.gg tunnel in a 100% native Windows app.',
+      'Create and manage 11 Minecraft server engines via MCJars v2 (including Arclight Fabric), dual Modrinth Mods + Plugins store, zero-virus pure-Go Pinggy.io tunnel, Tailscale & Radmin VPN with 1-click Firewall, and a full Customization Studio in one native Windows .exe.',
     'download.windowsTitle': 'CraftDeck for Windows (64-bit)',
     'download.portable': 'Portable · No installer needed',
     'download.btnPrimary': 'Download executable (.exe)',
@@ -101,24 +110,33 @@ const TRANSLATIONS = {
     'trailer.title': 'See CraftDeck v4.0 in action',
     'features.eyebrow': 'Built for zero-friction hosting',
     'features.title': 'Everything you need, built in',
+    'features.mcjarsTitle': '11 Engines via MCJars API v2',
+    'features.mcjarsDesc':
+      'PaperMC, Purpur, Folia, Spigot, Fabric, Quilt, NeoForge, Forge, Arclight (Fabric/NeoForge/Forge), Mohist, and Vanilla with automatic official API fallback.',
+    'features.modrinthTitle': 'Dual Modrinth v2 (Mods + Plugins)',
+    'features.modrinthDesc':
+      'Detects the exact mod sub-loader on hybrid servers (Arclight/Mohist) and offers a dual Mods & Plugins switcher with SHA-512 verification.',
+    'features.bedrockTitle': '1-Click Bedrock Crossplay',
+    'features.bedrockDesc':
+      'Installs official GeyserMC + Floodgate (SHA-256), detects your UDP 19132 port, and formats ready-to-share invites for PC, mobile, and console.',
+    'features.vpnTitle': 'Tailscale, Radmin VPN & 1-Click Firewall',
+    'features.vpnDesc':
+      'Dedicated panel with MagicDNS, live online peers, official winget installs, WhatsApp/Discord invites, and 1-click Windows Firewall setup.',
+    'features.networkTitle': 'Pure-Go Pinggy.io + playit.gg',
+    'features.networkDesc':
+      'Built-in pure-Go TCP tunnel (0 downloads, 0 antivirus false positives) with a public IP in ~3s, header copy chip, and signed playit.gg CLI.',
+    'features.customTitle': 'Pro Customization Studio',
+    'features.customDesc':
+      '7 themes (incl. OLED & Light), 10 built-in HD wallpapers, free or wallpaper-adaptive accent color, 26 icons, banners, dynamic logo, and JSON profiles.',
     'features.javaTitle': 'Automatic portable Java',
     'features.javaDesc':
       'Detects and installs Adoptium v3 JRE 8, 17, 21, and 25 in 1 click without touching your system PATH.',
-    'features.modrinthTitle': 'Built-in Modrinth v2',
-    'features.modrinthDesc':
-      'Search, install, and update mods or plugins with SHA-512 verification and automatic dependency resolution.',
-    'features.bedrockTitle': '1-Click Bedrock Crossplay',
-    'features.bedrockDesc':
-      'Downloads official GeyserMC + Floodgate (API v2 with SHA-256) so PC, console, and mobile play together.',
-    'features.networkTitle': 'playit.gg Tunnel & UPnP',
-    'features.networkDesc':
-      'Share your server with friends without router port forwarding and copy your public address instantly.',
-    'features.consoleTitle': 'Live Console & Smart Diagnostics',
+    'features.consoleTitle': 'Clean Console, Visual MOTD & Safe Properties',
     'features.consoleDesc':
-      'Real-time RAM/CPU sparklines, quick commands, smart crash diagnostics, and a safe config file editor.',
-    'features.suiteTitle': 'Backups, Discord & 4 Themes',
+      'Universal ANSI stripping across all loaders, visual Minecraft MOTD builder, editable macros, and safe Stop → Save → Restart for server.properties.',
+    'features.suiteTitle': 'Backups, Custom Discord & Sub-Tab UI',
     'features.suiteDesc':
-      'Scheduled ZIP backups, Discord Webhook alerts, Windows System Tray, 4 visual themes, and ES/EN i18n.',
+      'Reorganized faster sub-tab UI, scheduled ZIP backups, custom Discord bot/avatar/template webhooks, Windows System Tray, and ES/EN i18n.',
     'releases.eyebrow': 'Synced with GitHub Releases',
     'releases.title': 'Release history & executables',
     'releases.openGithub': 'Open on GitHub ↗',
