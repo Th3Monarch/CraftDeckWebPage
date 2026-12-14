@@ -12,8 +12,8 @@
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.16);
   --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-muted: #a8b7cc;
+  --text-dim: #94a3b8;
   --accent: #22c55e;
   --accent-bright: #4ade80;
   --accent-soft: rgba(34, 197, 94, 0.15);
@@ -29,13 +29,21 @@ html {
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.55;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
 a {
@@ -869,11 +877,206 @@ button {
 .footer-links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a:hover,
+.footer-link-btn:hover {
+  color: var(--accent-bright);
+}
+
+.footer-link-btn {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 6px 2px;
+}
+
+.footer-disclaimer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+/* ── Cookie Consent Banner (equal Reject / Accept) ──── */
+.cookie-banner {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 70;
+  max-width: 780px;
+  margin: 0 auto;
+  background: rgba(15, 22, 33, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 18px 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.cookie-text {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cookie-text strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.cookie-text p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.cookie-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cookie-btn {
+  min-width: 112px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 11px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid var(--border-strong);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.cookie-btn:hover {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: var(--accent-bright);
+  color: #ecfdf5;
+}
+
+/* ── Legal & 404 Pages ──────────────────────────────── */
+.legal-page {
+  padding: 56px 0 64px;
+  max-width: 840px;
+  display: flex;
+  flex-direction: column;
   gap: 20px;
 }
 
-.footer-links a:hover {
-  color: var(--accent-bright);
+.draft-banner {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fef3c7;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.legal-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.legal-updated {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.legal-card {
+  background: linear-gradient(180deg, #131c2a 0%, #0e1520 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legal-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.legal-card p,
+.legal-card li {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+.legal-card ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legal-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 40px 20px;
+}
+
+.error-icon {
+  border-radius: 18px;
+  box-shadow: 0 16px 48px rgba(34, 197, 94, 0.35);
+}
+
+.error-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.error-desc {
+  max-width: 520px;
+  color: var(--text-muted);
+  font-size: 1.04rem;
+}
+
+.error-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
 }
 
 /* ── Toast ──────────────────────────────────────────── */
@@ -912,8 +1115,26 @@ button {
 }
 
 @media (max-width: 640px) {
+  .container {
+    width: min(1140px, 100% - 32px);
+  }
+  .nav-inner {
+    gap: 10px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-name {
+    font-size: 1.12rem;
+  }
+  #nav-github-link span {
+    display: none;
+  }
+  #nav-github-link {
+    padding: 10px;
+  }
   .hero {
-    padding: 48px 0 28px;
+    padding: 40px 0 28px;
   }
   .bento-grid {
     grid-template-columns: 1fr;
@@ -928,6 +1149,17 @@ button {
   .download-cta-group .btn-primary,
   .download-cta-group .btn-secondary {
     width: 100%;
+    min-height: 48px;
+  }
+  .btn-ghost,
+  .chip-btn {
+    min-height: 44px;
+  }
+  .cookie-actions {
+    width: 100%;
+  }
+  .cookie-btn {
+    flex: 1;
   }
   #nav-download-btn {
     display: none;

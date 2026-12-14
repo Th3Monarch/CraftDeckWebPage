@@ -56,6 +56,12 @@ const TRANSLATIONS = {
     'releases.openGithub': 'Abrir en GitHub ↗',
     'verify.title': 'Verificar integridad del ejecutable (PowerShell)',
     'verify.copy': 'Copiar comando',
+    'footer.repo': 'Repositorio',
+    'footer.issues': 'Reportar un bug',
+    'footer.privacy': 'Privacidad',
+    'footer.terms': 'Términos',
+    'footer.cookies': 'Cookies',
+    'footer.mojang': 'No es un producto oficial de Minecraft. No aprobado ni asociado con Mojang AB ni Microsoft.',
     'dyn.latestLive': 'Última versión publicada: {tag} · {date}',
     'dyn.downloadsCount': '{count} descargas',
     'dyn.downloadDirect': 'Descargar {name}',
@@ -118,6 +124,12 @@ const TRANSLATIONS = {
     'releases.openGithub': 'Open on GitHub ↗',
     'verify.title': 'Verify executable integrity (PowerShell)',
     'verify.copy': 'Copy command',
+    'footer.repo': 'Repository',
+    'footer.issues': 'Report a bug',
+    'footer.privacy': 'Privacy',
+    'footer.terms': 'Terms',
+    'footer.cookies': 'Cookies',
+    'footer.mojang': 'Not an official Minecraft product. Not approved by or associated with Mojang AB or Microsoft.',
     'dyn.latestLive': 'Latest release: {tag} · {date}',
     'dyn.downloadsCount': '{count} downloads',
     'dyn.downloadDirect': 'Download {name}',
@@ -519,6 +531,7 @@ function wireEvents() {
     currentLang = currentLang === 'es' ? 'en' : 'es';
     localStorage.setItem('craftdeck-web-lang', currentLang);
     applyStaticTranslations();
+    window.dispatchEvent(new CustomEvent('craftdeck:lang-changed'));
     if (cachedReleases && cachedReleases.length > 0) {
       renderReleases(cachedReleases);
     } else {
