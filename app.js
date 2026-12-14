@@ -259,47 +259,228 @@ function createDownloadSvg() {
   return svg;
 }
 
-// Safe DOM-only Markdown subset renderer (headings, bullet lists, paragraphs)
+function isSafeHttpUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+// Safe DOM-only inline Markdown renderer (code, links, bold, italic, strikethrough, bare URLs)
+function appendInlineMarkdown(parent, text) {
+  if (!text) return;
+  const tokenRe =
+    /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|~~(.+?)~~|\*([^*\n]+)\*|(https?:\/\/[^\s<)]+[^\s<).,;!?])/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = tokenRe.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+    }
+
+    if (match[1] !== undefined) {
+      const code = document.createElement('code');
+      code.className = 'md-code';
+      code.textContent = match[1];
+      parent.appendChild(code);
+    } else if (match[2] !== undefined && match[3] !== undefined) {
+      const url = match[3];
+      if (isSafeHttpUrl(url)) {
+        const a = document.createElement('a');
+        a.className = 'md-link';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        appendInlineMarkdown(a, match[2]);
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(match[0]));
+      }
+    } else if (match[4] !== undefined) {
+      const strong = document.createElement('strong');
+      appendInlineMarkdown(strong, match[4]);
+      parent.appendChild(strong);
+    } else if (match[5] !== undefined) {
+      const del = document.createElement('del');
+      appendInlineMarkdown(del, match[5]);
+      parent.appendChild(del);
+    } else if (match[6] !== undefined) {
+      const em = document.createElement('em');
+      appendInlineMarkdown(em, match[6]);
+      parent.appendChild(em);
+    } else if (match[7] !== undefined) {
+      const url = match[7];
+      if (isSafeHttpUrl(url)) {
+        const a = document.createElement('a');
+        a.className = 'md-link';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = url;
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(url));
+      }
+    }
+
+    lastIndex = tokenRe.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
+// Safe DOM-only Markdown renderer (headings, rules, code blocks, quotes, nested & ordered lists, inline formatting)
 function renderReleaseNotes(container, body) {
   container.textContent = '';
   if (!body || !body.trim()) {
     const p = document.createElement('p');
+    p.className = 'md-p';
     p.textContent = t('dyn.noNotes');
     container.appendChild(p);
     return;
   }
 
-  const lines = body.replace(/\r/g, '').split('\n');
+  const lines = body.replace(/\r\n?/g, '\n').split('\n');
   let activeList = null;
+  let activeListType = null;
+  let lastTopLi = null;
+  let activeSubList = null;
+  let inCodeBlock = false;
+  let codeLines = [];
+
+  const resetLists = () => {
+    activeList = null;
+    activeListType = null;
+    lastTopLi = null;
+    activeSubList = null;
+  };
 
   for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line) {
-      activeList = null;
+    const trimmed = rawLine.trim();
+
+    if (/^```/.test(trimmed)) {
+      resetLists();
+      if (!inCodeBlock) {
+        inCodeBlock = true;
+        codeLines = [];
+      } else {
+        const pre = document.createElement('pre');
+        pre.className = 'md-pre';
+        const code = document.createElement('code');
+        code.textContent = codeLines.join('\n');
+        pre.appendChild(code);
+        container.appendChild(pre);
+        inCodeBlock = false;
+        codeLines = [];
+      }
       continue;
     }
 
-    if (/^[-*•]\s+/.test(line)) {
-      if (!activeList) {
-        activeList = document.createElement('ul');
+    if (inCodeBlock) {
+      codeLines.push(rawLine);
+      continue;
+    }
+
+    if (!trimmed) {
+      resetLists();
+      continue;
+    }
+
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      resetLists();
+      const hr = document.createElement('hr');
+      hr.className = 'md-hr';
+      container.appendChild(hr);
+      continue;
+    }
+
+    const headingMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+    if (headingMatch) {
+      resetLists();
+      const level = headingMatch[1].length;
+      const tag = level === 1 ? 'h4' : level === 2 ? 'h5' : 'h6';
+      const el = document.createElement(tag);
+      el.className = `md-h${level}`;
+      appendInlineMarkdown(el, headingMatch[2]);
+      container.appendChild(el);
+      continue;
+    }
+
+    const quoteMatch = trimmed.match(/^>\s?(.*)$/);
+    if (quoteMatch) {
+      resetLists();
+      const bq = document.createElement('blockquote');
+      bq.className = 'md-quote';
+      appendInlineMarkdown(bq, quoteMatch[1]);
+      container.appendChild(bq);
+      continue;
+    }
+
+    const ulMatch = rawLine.match(/^(\s*)[-*•]\s+(.+)$/);
+    if (ulMatch) {
+      const indent = ulMatch[1].replace(/\t/g, '  ').length;
+      const itemText = ulMatch[2].trim();
+
+      if (indent >= 2 && lastTopLi) {
+        if (!activeSubList) {
+          activeSubList = document.createElement('ul');
+          activeSubList.className = 'md-ul md-ul-nested';
+          lastTopLi.appendChild(activeSubList);
+        }
+        const subLi = document.createElement('li');
+        appendInlineMarkdown(subLi, itemText);
+        activeSubList.appendChild(subLi);
+      } else {
+        if (!activeList || activeListType !== 'ul') {
+          activeList = document.createElement('ul');
+          activeList.className = 'md-ul';
+          activeListType = 'ul';
+          container.appendChild(activeList);
+        }
+        activeSubList = null;
+        const li = document.createElement('li');
+        appendInlineMarkdown(li, itemText);
+        activeList.appendChild(li);
+        lastTopLi = li;
+      }
+      continue;
+    }
+
+    const olMatch = rawLine.match(/^\s*\d+\.\s+(.+)$/);
+    if (olMatch) {
+      if (!activeList || activeListType !== 'ol') {
+        activeList = document.createElement('ol');
+        activeList.className = 'md-ol';
+        activeListType = 'ol';
         container.appendChild(activeList);
       }
+      activeSubList = null;
       const li = document.createElement('li');
-      li.textContent = line.replace(/^[-*•]\s+/, '').replace(/\*\*(.*?)\*\*/g, '$1');
+      appendInlineMarkdown(li, olMatch[1].trim());
       activeList.appendChild(li);
+      lastTopLi = li;
       continue;
     }
 
-    activeList = null;
+    resetLists();
     const p = document.createElement('p');
-    if (/^#{1,3}\s+/.test(line)) {
-      const strong = document.createElement('strong');
-      strong.textContent = line.replace(/^#{1,3}\s+/, '');
-      p.appendChild(strong);
-    } else {
-      p.textContent = line.replace(/\*\*(.*?)\*\*/g, '$1');
-    }
+    p.className = 'md-p';
+    appendInlineMarkdown(p, trimmed);
     container.appendChild(p);
+  }
+
+  if (inCodeBlock && codeLines.length > 0) {
+    const pre = document.createElement('pre');
+    pre.className = 'md-pre';
+    const code = document.createElement('code');
+    code.textContent = codeLines.join('\n');
+    pre.appendChild(code);
+    container.appendChild(pre);
   }
 }
 
