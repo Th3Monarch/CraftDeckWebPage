@@ -2,7 +2,7 @@
 
 const CONFIG = {
   owner: 'Th3Monarch',
-  repo: 'Local-Minecraft-Installer',
+  repo: 'CraftDeck-V4',
   defaultAssetName: 'MinecraftServerManager.exe',
 };
 
