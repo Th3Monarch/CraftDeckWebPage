@@ -73,6 +73,7 @@
           <a href="#download" data-i18n="nav.download">Descargar</a>
           <a href="#trailer" data-i18n="nav.trailer">Tráiler</a>
           <a href="#features" data-i18n="nav.features">Funciones</a>
+          <a href="#requirements" data-i18n="nav.requirements">Requisitos</a>
           <a href="#community" data-i18n="nav.community">Comunidad</a>
           <a href="#releases" data-i18n="nav.releases">Versiones</a>
         </nav>
@@ -439,6 +440,169 @@
             <p data-i18n="features.suiteDesc">
               Verificación criptográfica fail-closed en descargas, host key SSH verificado, Firewall privado, backups ZIP seguros, webhooks Discord editables e idioma ES/EN.
             </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Project Status, App Footprint & PC Requirements Section -->
+      <section id="requirements" class="section container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="req.eyebrow">Transparencia antes de descargar</span>
+          <h2 class="section-title" data-i18n="req.title">Estado del proyecto, consumo y requisitos de PC</h2>
+        </div>
+
+        <div class="req-notices-grid">
+          <article class="req-card req-card-amber">
+            <div class="req-card-head">
+              <span class="req-pill req-pill-amber" data-i18n="req.betaBadge">Fase de pruebas · Beta activa</span>
+            </div>
+            <h3 data-i18n="req.betaTitle">En evolución constante (puede tener errores)</h3>
+            <p data-i18n="req.betaDesc">
+              CraftDeck todavía se encuentra en desarrollo activo y recibe actualizaciones frecuentes, por lo que puede presentar fallos puntuales. Si encuentras alguno, repórtalo y lo corregimos rápido.
+            </p>
+            <div class="req-links-row">
+              <a
+                class="req-link-chip req-link-dc"
+                href="https://discord.gg/Mw46Dmacma"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="req.reportDiscord"
+              >
+                Reportar en Discord ↗
+              </a>
+              <a
+                class="req-link-chip req-link-gh"
+                href="https://github.com/Th3Monarch/CraftDeck-V4/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="req.reportGithub"
+              >
+                Abrir Issue en GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="req-card req-card-purple">
+            <div class="req-card-head">
+              <span class="req-pill req-pill-purple" data-i18n="req.osBadge">Sistemas operativos</span>
+            </div>
+            <h3 data-i18n="req.osTitle">Disponible en Windows · Linux en desarrollo</h3>
+            <div class="req-os-list">
+              <div class="req-os-row req-os-ready">
+                <div>
+                  <strong data-i18n="req.winName">Windows 10 / 11 (x64)</strong>
+                  <span data-i18n="req.winDesc">Ejecutable .exe nativo portable (WebView2)</span>
+                </div>
+                <span class="req-status-ok" data-i18n="req.winStatus">Disponible</span>
+              </div>
+              <div class="req-os-row req-os-dev">
+                <div>
+                  <strong data-i18n="req.linuxName">Linux (x64)</strong>
+                  <span data-i18n="req.linuxDesc">Base Go multiplataforma en adaptación nativa</span>
+                </div>
+                <span class="req-status-dev" data-i18n="req.linuxStatus">En desarrollo</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="req-footprint-grid">
+          <article class="req-card req-footprint-app">
+            <div class="req-foot-top">
+              <h3 data-i18n="req.appTitle">Consumo de CraftDeck (App)</h3>
+              <span class="req-pill req-pill-emerald">Go + Wails v2</span>
+            </div>
+            <div class="req-metrics-row">
+              <div class="req-metric">
+                <span class="req-metric-label" data-i18n="req.appDiskLabel">Peso en disco</span>
+                <strong class="req-metric-val text-emerald">~15 MB</strong>
+              </div>
+              <div class="req-metric">
+                <span class="req-metric-label" data-i18n="req.appRamLabel">RAM en reposo</span>
+                <strong class="req-metric-val text-emerald">80–180 MB</strong>
+              </div>
+              <div class="req-metric">
+                <span class="req-metric-label" data-i18n="req.appCpuLabel">Uso de CPU</span>
+                <strong class="req-metric-val text-emerald">&lt; 2%</strong>
+              </div>
+            </div>
+            <div class="req-meter-track" aria-hidden="true">
+              <div class="req-meter-fill req-meter-app"></div>
+            </div>
+            <p class="req-foot-note" data-i18n="req.appNote">
+              Interfaz nativa con WebView2 sin el consumo pesado de Electron.
+            </p>
+          </article>
+
+          <article class="req-card req-footprint-srv">
+            <div class="req-foot-top">
+              <h3 data-i18n="req.srvTitle">Consumo del Servidor Minecraft</h3>
+              <span class="req-pill req-pill-amber" data-i18n="req.srvBadge">Carga real</span>
+            </div>
+            <div class="req-metrics-row">
+              <div class="req-metric">
+                <span class="req-metric-label" data-i18n="req.srvRamLabel">RAM asignada</span>
+                <strong class="req-metric-val req-val-amber">2–10 GB+</strong>
+              </div>
+              <div class="req-metric">
+                <span class="req-metric-label" data-i18n="req.srvMinLabel">Mínimo base</span>
+                <strong class="req-metric-val req-val-cyan">2048 MB</strong>
+              </div>
+              <div class="req-metric">
+                <span class="req-metric-label" data-i18n="req.srvDriverLabel">Depende de</span>
+                <strong class="req-metric-val" data-i18n="req.srvDriverVal">Mods / Chunks</strong>
+              </div>
+            </div>
+            <div class="req-meter-track" aria-hidden="true">
+              <div class="req-meter-fill req-meter-srv"></div>
+            </div>
+            <p class="req-foot-note" data-i18n="req.srvNote">
+              Quien consume la RAM y CPU de tu PC es Java ejecutando el mundo, jugadores, plugins y mods (con preset Aikar's Flags incluido).
+            </p>
+          </article>
+        </div>
+
+        <div class="req-tiers-grid">
+          <article class="req-tier">
+            <div class="req-tier-top">
+              <span class="req-tier-ram req-ram-basic">8 GB RAM</span>
+              <span class="req-tier-tag" data-i18n="req.t1Tag">Básico · Amigos</span>
+            </div>
+            <h3 data-i18n="req.t1Title">Vanilla o Paper ligero</h3>
+            <p class="req-tier-use" data-i18n="req.t1Use">Ideal para partidas privadas de 2 a 5 jugadores sin muchos mods.</p>
+            <ul class="req-tier-specs">
+              <li data-i18n="req.t1S1">CPU de 4 núcleos</li>
+              <li data-i18n="req.t1S2">2–3 GB asignados al servidor</li>
+              <li data-i18n="req.t1S3">SSD recomendado</li>
+            </ul>
+          </article>
+
+          <article class="req-tier req-tier-featured">
+            <div class="req-tier-top">
+              <span class="req-tier-ram req-ram-rec">16 GB RAM</span>
+              <span class="req-tier-tag req-tag-rec" data-i18n="req.t2Tag">Recomendado</span>
+            </div>
+            <h3 data-i18n="req.t2Title">Host + Jugar en la misma PC</h3>
+            <p class="req-tier-use" data-i18n="req.t2Use">Para abrir servidor, jugar a la vez, usar plugins y Crossplay Bedrock fluido.</p>
+            <ul class="req-tier-specs">
+              <li data-i18n="req.t2S1">CPU de 6+ núcleos</li>
+              <li data-i18n="req.t2S2">4–6 GB asignados al servidor</li>
+              <li data-i18n="req.t2S3">SSD obligatorio</li>
+            </ul>
+          </article>
+
+          <article class="req-tier">
+            <div class="req-tier-top">
+              <span class="req-tier-ram req-ram-heavy">32 GB RAM</span>
+              <span class="req-tier-tag req-tag-heavy" data-i18n="req.t3Tag">Pesado</span>
+            </div>
+            <h3 data-i18n="req.t3Title">Modpacks e Híbridos</h3>
+            <p class="req-tier-use" data-i18n="req.t3Use">Arclight, Mohist, Forge o NeoForge con colecciones grandes de mods y +10 jugadores.</p>
+            <ul class="req-tier-specs">
+              <li data-i18n="req.t3S1">Buena CPU mononúcleo (single-core)</li>
+              <li data-i18n="req.t3S2">6–10 GB con Aikar's Flags</li>
+              <li data-i18n="req.t3S3">SSD + conexión por Ethernet</li>
+            </ul>
           </article>
         </div>
       </section>
