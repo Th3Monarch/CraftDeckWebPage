@@ -3,7 +3,7 @@
 const CF_API_BASE = 'https://api.curseforge.com/v1';
 const MINECRAFT_GAME_ID = '432';
 const ALLOWED_ACTIONS = new Set(['search', 'mod', 'files', 'file']);
-const ALLOWED_CLASS_IDS = new Set(['5', '6']); // 5 = Bukkit Plugins, 6 = Mods
+const ALLOWED_CLASS_IDS = new Set(['5', '6', '4471', '6945']); // 5 = Plugins, 6 = Mods, 4471 = Modpacks, 6945 = Data Packs
 const ALLOWED_LOADERS = new Set(['1', '4', '5', '6']); // 1 = Forge, 4 = Fabric, 5 = Quilt, 6 = NeoForge
 const ALLOWED_SORT_FIELDS = new Set(['2', '6']); // 2 = Popularity, 6 = TotalDownloads
 const GAME_VERSION_RE = /^[0-9A-Za-z._-]{1,24}$/;
@@ -81,7 +81,7 @@ function buildUpstreamUrl(query) {
     }
 
     const modLoaderType = typeof query.modLoaderType === 'string' ? query.modLoaderType.trim() : '';
-    if (modLoaderType && classId === '6') {
+    if (modLoaderType && (classId === '6' || classId === '4471')) {
       if (!ALLOWED_LOADERS.has(modLoaderType)) {
         return { error: 'Invalid modLoaderType' };
       }
