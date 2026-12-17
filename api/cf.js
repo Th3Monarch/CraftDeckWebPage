@@ -5,7 +5,7 @@ const MINECRAFT_GAME_ID = '432';
 const ALLOWED_ACTIONS = new Set(['search', 'mod', 'files', 'file']);
 const ALLOWED_CLASS_IDS = new Set(['5', '6', '4471', '6945']); // 5 = Plugins, 6 = Mods, 4471 = Modpacks, 6945 = Data Packs
 const ALLOWED_LOADERS = new Set(['1', '4', '5', '6']); // 1 = Forge, 4 = Fabric, 5 = Quilt, 6 = NeoForge
-const ALLOWED_SORT_FIELDS = new Set(['2', '6']); // 2 = Popularity, 6 = TotalDownloads
+const ALLOWED_SORT_FIELDS = new Set(['1', '2', '6']); // 1 = Featured/Relevance, 2 = Popularity, 6 = TotalDownloads
 const GAME_VERSION_RE = /^[0-9A-Za-z._-]{1,24}$/;
 const NUMERIC_ID_RE = /^\d{1,10}$/;
 
