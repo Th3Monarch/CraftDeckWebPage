@@ -27,6 +27,7 @@ const TRANSLATIONS = {
     'download.windowsTitle': 'CraftDeck para Windows (64-bit)',
     'download.portable': 'Portable sin instalador',
     'download.btnPrimary': 'Descargar ejecutable (.exe)',
+    'download.btnPortable': 'Versión Portable (.exe)',
     'download.btnReleases': 'Ver Releases en GitHub',
     'download.btnAll': 'Todas las versiones',
     'download.sourceLabel': 'Fuente oficial:',
@@ -132,6 +133,7 @@ const TRANSLATIONS = {
     'dyn.latestLive': 'Última versión publicada: {tag} · {date}',
     'dyn.downloadsCount': '{count} descargas',
     'dyn.downloadDirect': 'Descargar {name}',
+    'dyn.downloadPortable': 'Portable ({size})',
     'dyn.noReleasesPill': 'Esperando primera publicación en GitHub Releases',
     'dyn.noReleasesNotice':
       'Aún no hay un Release público en {owner}/{repo} (o el repositorio es privado). En cuanto publiques un tag (por ejemplo v4.0.0) en modo público, esta página detectará automáticamente el ejecutable .exe aquí.',
@@ -162,6 +164,7 @@ const TRANSLATIONS = {
     'download.windowsTitle': 'CraftDeck for Windows (64-bit)',
     'download.portable': 'Portable · No installer needed',
     'download.btnPrimary': 'Download executable (.exe)',
+    'download.btnPortable': 'Portable version (.exe)',
     'download.btnReleases': 'Open GitHub Releases',
     'download.btnAll': 'All releases',
     'download.sourceLabel': 'Official source:',
@@ -267,6 +270,7 @@ const TRANSLATIONS = {
     'dyn.latestLive': 'Latest release: {tag} · {date}',
     'dyn.downloadsCount': '{count} downloads',
     'dyn.downloadDirect': 'Download {name}',
+    'dyn.downloadPortable': 'Portable ({size})',
     'dyn.noReleasesPill': 'Waiting for first public GitHub Release',
     'dyn.noReleasesNotice':
       'No public release was found yet for {owner}/{repo} (or the repo is currently private). Once you publish a public tag (e.g. v4.0.0), this page will automatically surface the .exe download here.',
@@ -339,11 +343,22 @@ function pickPrimaryAsset(assets) {
   if (!Array.isArray(assets) || assets.length === 0) return null;
   const exes = assets.filter((a) => /\.exe$/i.test(a.name));
   if (exes.length > 0) {
-    return exes.find((a) => /craftdeck|minecraftservermanager/i.test(a.name)) || exes[0];
+    return (
+      exes.find((a) => /setup.*\.exe$/i.test(a.name)) ||
+      exes.find((a) => /craftdeck|minecraftservermanager/i.test(a.name)) ||
+      exes[0]
+    );
   }
   const zips = assets.filter((a) => /\.(zip|msi)$/i.test(a.name));
   if (zips.length > 0) return zips[0];
   return assets.find((a) => !/\.(sha256|txt|sig)$/i.test(a.name)) || assets[0];
+}
+
+function pickPortableAsset(assets, primary) {
+  if (!Array.isArray(assets) || assets.length === 0) return null;
+  const exes = assets.filter((a) => /\.exe$/i.test(a.name) && (!primary || a.name !== primary.name));
+  if (exes.length === 0) return null;
+  return exes.find((a) => /portable/i.test(a.name)) || exes.find((a) => /craftdeck/i.test(a.name)) || exes[0];
 }
 
 function extractSha256FromBody(body) {
@@ -662,6 +677,7 @@ function renderReleases(releases) {
 
   const latest = valid.find((r) => !r.prerelease) || valid[0];
   const primaryAsset = pickPrimaryAsset(latest.assets);
+  const portableAsset = pickPortableAsset(latest.assets, primaryAsset);
 
   const navBadge = document.getElementById('nav-version-badge');
   const statusText = document.getElementById('release-status-text');
@@ -671,6 +687,8 @@ function renderReleases(releases) {
   const heroDownloads = document.getElementById('hero-asset-downloads');
   const primaryBtn = document.getElementById('primary-download-btn');
   const primaryLabel = document.getElementById('primary-download-label');
+  const portableBtn = document.getElementById('portable-download-btn');
+  const portableLabel = document.getElementById('portable-download-label');
   const navDownloadBtn = document.getElementById('nav-download-btn');
   const psCmd = document.getElementById('ps-verify-cmd');
   const notice = document.getElementById('release-notice');
@@ -701,6 +719,16 @@ function renderReleases(releases) {
     if (primaryBtn) primaryBtn.href = latest.html_url || RELEASES_URL;
     if (primaryLabel) primaryLabel.textContent = t('download.btnReleases');
     if (navDownloadBtn) navDownloadBtn.href = latest.html_url || RELEASES_URL;
+  }
+
+  if (portableBtn && portableLabel) {
+    if (portableAsset) {
+      portableBtn.href = portableAsset.browser_download_url;
+      portableLabel.textContent = t('dyn.downloadPortable', { size: formatBytes(portableAsset.size) });
+      portableBtn.classList.remove('hidden');
+    } else {
+      portableBtn.classList.add('hidden');
+    }
   }
 
   currentSha256 = extractSha256FromBody(latest.body);
