@@ -88,7 +88,7 @@ function buildUpstreamUrl(query) {
       params.set('modLoaderType', modLoaderType);
     }
 
-    return { action, url: `${CF_API_BASE}/mods/search?${params.toString()}` };
+    return { action, classId, url: `${CF_API_BASE}/mods/search?${params.toString()}` };
   }
 
   const modId = String(query.modId || '').trim();
@@ -185,6 +185,11 @@ module.exports = async function handler(req, res) {
       if (gameId !== 432) {
         return res.status(403).json({ error: 'Resource is not a Minecraft project' });
       }
+    }
+
+    if (built.action === 'search' && payload && Array.isArray(payload.data)) {
+      const expectedClass = Number(built.classId);
+      payload.data = payload.data.filter((item) => Number(item && item.classId) === expectedClass);
     }
 
     res.setHeader('Cache-Control', 'public, s-maxage=180, stale-while-revalidate=60');
