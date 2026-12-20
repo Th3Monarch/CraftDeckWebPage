@@ -1,22 +1,14 @@
-# CraftDeck Web — Página Oficial de Descargas
+# CraftDeck Web — Portal Oficial
 
-Sitio web estático para descargar los ejecutables oficiales de **CraftDeck (Minecraft Server Manager v4.0)** directamente desde **GitHub Releases**.
+Sitio web estático oficial para descargar **CraftDeck (v4.1.0)** para Windows y Linux (`x86_64` Beta) directamente desde **GitHub Releases**.
 
 ## Características
-- **Sincronización en vivo con GitHub Releases API**: detecta automáticamente la última versión de `Th3Monarch/CraftDeck-V4`, selecciona el ejecutable `.exe` de Windows, muestra tamaño, descargas, changelog y verifica SHA-256.
-- **Tráiler oficial 1080p 60 fps** integrado en la página (`assets/craftdeck-trailer.mp4`).
-- **Bilingüe ES / EN** con selector instantáneo y persistencia en `localStorage`.
-- **100% estático y sin dependencias**: listo para **GitHub Pages**, **Vercel**, **Netlify** o **Cloudflare Pages** (incluye `.github/workflows/pages.yml`).
+- **Fuente única de verdad (`release-config.js`)**: centraliza versión, enlaces oficiales, redes y assets de respaldo (`v4.1.0`), sincronizándose en vivo con la API pública de GitHub Releases (`Th3Monarch/CraftDeck-V4`).
+- **Capturas reales de la aplicación** optimizadas en WebP (`assets/screenshots/`) y fondos del Estudio de Personalización (`assets/themes/`).
+- **Selector de SO y verificación SHA-256** para Windows (Setup `.exe` / Portable `.exe` + PowerShell) y Linux (`x86_64` Beta `.AppImage` / `.deb` + `sha256sum`).
+- **Tráiler oficial 1080p 60 fps** bajo demanda (`assets/craftdeck-trailer.mp4`).
+- **Bilingüe ES / EN** con persistencia en `localStorage` (`craftdeck-web-lang`) y banner de consentimiento de cookies.
+- **Cero dependencias de build**: listo para **Vercel** (incluye funciones serverless en `api/` intactas) y **GitHub Pages** (`.github/workflows/pages.yml`).
 
-## Configurar el repositorio de Releases
-Edita la constante `CONFIG` al inicio de `app.js`:
-
-```js
-const CONFIG = {
-  owner: 'Th3Monarch',
-  repo: 'CraftDeck-V4',
-  defaultAssetName: 'MinecraftServerManager.exe',
-};
-```
-
-> **Nota**: Para que los visitantes puedan consultar la API de GitHub Releases sin iniciar sesión, el repositorio `CraftDeck-V4` debe ser **público** y tener al menos un Release publicado con el ejecutable `.exe` adjunto.
+## Actualizar versión de respaldo
+Edita `fallbackRelease` en `release-config.js`. La página se sincroniza automáticamente con el último release público en GitHub.

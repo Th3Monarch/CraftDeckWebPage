@@ -3,33 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CraftDeck v4.0.5 — Descargar Gestor de Servidores Minecraft (Windows y Linux)</title>
+    <title>CraftDeck v4.1.0 — Gestor de Servidores Minecraft para Windows y Linux</title>
     <meta
       name="description"
-      content="Descarga CraftDeck v4.0.5 para Windows (.exe) y Linux (.AppImage y .deb). 11 motores vía MCJars v2 (incluido Arclight Fabric), tienda dual Modrinth y CurseForge, modpacks, datapacks, Pinggy.io en Go puro, Tailscale/Radmin VPN + Firewall 1-clic y Estudio de Personalización."
+      content="CraftDeck v4.1.0 es un gestor open source (GPLv3) de servidores Minecraft para Windows y Linux (x86_64 Beta). 11 motores MCJars v2, Modrinth y CurseForge, Java portable, Bedrock Crossplay, túnel Pinggy/playit.gg, Tailscale/Radmin VPN, backups y Asistente IA."
     />
     <link rel="canonical" href="https://craftdeck-minecraft.vercel.app/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="CraftDeck" />
     <meta property="og:url" content="https://craftdeck-minecraft.vercel.app/" />
-    <meta property="og:title" content="CraftDeck v4.0.3 — Tus servidores de Minecraft en un solo .exe" />
+    <meta property="og:title" content="CraftDeck v4.1.0 — Tu Servidor de Minecraft. Tus Reglas. Un Solo Panel." />
     <meta
       property="og:description"
-      content="Descarga oficial desde GitHub Releases. 11 motores MCJars v2, Arclight Fabric, Modrinth dual Mods+Plugins, Pinggy.io en Go puro (0 virus), Tailscale/Radmin VPN y 7 temas con 10 fondos."
+      content="Crea, configura, administra y personaliza servidores Minecraft desde una aplicación nativa para Windows y Linux (Beta). 11 motores, Modrinth/CurseForge, Crossplay Bedrock y código abierto GPLv3."
     />
     <meta property="og:image" content="https://craftdeck-minecraft.vercel.app/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CraftDeck v4.0.3 — Gestor local de servidores Minecraft para Windows" />
+    <meta property="og:image:alt" content="CraftDeck v4.1.0 — Gestor de servidores Minecraft para Windows y Linux" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CraftDeck v4.0.3 — Tus servidores de Minecraft en un solo .exe" />
+    <meta name="twitter:title" content="CraftDeck v4.1.0 — Tu Servidor de Minecraft. Tus Reglas. Un Solo Panel." />
     <meta
       name="twitter:description"
-      content="11 motores MCJars v2, Arclight Fabric, Modrinth dual, Pinggy.io en Go puro (0 virus), Tailscale/Radmin VPN y personalización total en un solo .exe nativo."
+      content="11 motores MCJars v2, Modrinth & CurseForge, Bedrock Crossplay, Pinggy/playit.gg, Tailscale/Radmin VPN, backups ZIP y Asistente IA en una app nativa GPLv3."
     />
     <meta name="twitter:image" content="https://craftdeck-minecraft.vercel.app/assets/og-cover.jpg" />
-    <meta name="theme-color" content="#06090e" />
+    <meta name="theme-color" content="#090b0f" />
 
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
@@ -37,6 +40,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
 
+    <link rel="preload" as="image" href="assets/screenshots/console-dashboard.webp" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -44,16 +48,118 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "CraftDeck",
+            "applicationCategory": "GameApplication",
+            "applicationSubCategory": "Minecraft Server Manager",
+            "operatingSystem": "Windows 10, Windows 11, Linux x86_64",
+            "softwareVersion": "4.1.0",
+            "url": "https://craftdeck-minecraft.vercel.app/",
+            "downloadUrl": "https://github.com/Th3Monarch/CraftDeck-V4/releases/latest",
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "description": "Aplicación de escritorio nativa y de código abierto para crear, configurar y administrar servidores locales de Minecraft con 11 motores, Modrinth y CurseForge, Bedrock Crossplay, túneles de red, backups y Asistente IA.",
+            "image": "https://craftdeck-minecraft.vercel.app/assets/screenshots/console-dashboard.webp",
+            "author": {
+              "@type": "Person",
+              "name": "Manuel Guia (Th3Monarch)",
+              "url": "https://github.com/Th3Monarch"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Qué es CraftDeck?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CraftDeck es una aplicación de escritorio nativa construida con Go, Wails v2 y TypeScript para crear, configurar y administrar servidores locales de Minecraft desde una sola interfaz."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿CraftDeck es gratis?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. CraftDeck es gratuito y de código abierto bajo la licencia GNU GPLv3. Puedes descargarlo desde GitHub Releases sin coste ni suscripciones."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Necesito conocimientos técnicos para usarlo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. El asistente guiado de 3 pasos descarga el motor, verifica o instala Java portable de Adoptium automáticamente y prepara el servidor sin escribir archivos start.bat ni comandos manuales."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Puedo instalar mods y plugins?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Incluye integración con Modrinth v2 y CurseForge para instalar mods, plugins, modpacks y datapacks con selector dual en servidores híbridos como Arclight y Mohist."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Pueden conectarse jugadores de Java y Bedrock?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. CraftDeck instala GeyserMC y Floodgate oficiales en 1 clic con verificación SHA-256 y ayuda a configurar el puerto UDP 19132 para jugadores de PC, móvil y consola."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Puedo gestionar un servidor sin hosting externo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. El servidor se ejecuta en tu propia PC y puedes compartirlo sin abrir puertos en el router mediante Pinggy.io integrado en Go puro, playit.gg, Tailscale o Radmin VPN."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué sistemas operativos son compatibles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CraftDeck está disponible para Windows 10/11 (x64) como instalador Setup o binario portable, y para Linux (x86_64) en fase Beta mediante paquetes .AppImage y .deb."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿CraftDeck sigue en beta?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. CraftDeck se encuentra en fase de pruebas (beta activa) con actualizaciones frecuentes, por lo que puede presentar fallos puntuales que puedes reportar en Discord o GitHub Issues."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <!-- Ambient Backdrop -->
+    <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Saltar al contenido principal</a>
+
+    <!-- Subtle Ambient Backdrop -->
     <div class="bg-ambient" aria-hidden="true">
       <div class="bg-glow-top"></div>
       <div class="bg-glow-side"></div>
       <div class="bg-grid"></div>
     </div>
 
-    <!-- Sticky Glass Header -->
+    <!-- 1. Navigation Bar -->
     <header class="navbar">
       <div class="container nav-inner">
         <a href="#top" class="brand" aria-label="CraftDeck Inicio">
@@ -61,21 +167,20 @@
             src="assets/appicon-96.webp"
             alt="Logotipo de CraftDeck"
             class="brand-icon"
-            width="38"
-            height="38"
+            width="34"
+            height="34"
             decoding="async"
           />
           <span class="brand-name">CraftDeck</span>
-          <span id="nav-version-badge" class="version-pill">v4.0.3</span>
+          <span id="nav-version-badge" class="version-pill">v4.1.0</span>
         </a>
 
         <nav class="nav-links" aria-label="Navegación principal">
-          <a href="#download" data-i18n="nav.download">Descargar</a>
-          <a href="#trailer" data-i18n="nav.trailer">Tráiler</a>
           <a href="#features" data-i18n="nav.features">Funciones</a>
-          <a href="#requirements" data-i18n="nav.requirements">Requisitos</a>
-          <a href="#community" data-i18n="nav.community">Comunidad</a>
-          <a href="#releases" data-i18n="nav.releases">Versiones</a>
+          <a href="#how-it-works" data-i18n="nav.how">Cómo funciona</a>
+          <a href="#engines" data-i18n="nav.engines">Motores</a>
+          <a href="https://github.com/Th3Monarch/CraftDeck-V4#readme" target="_blank" rel="noopener noreferrer" data-i18n="nav.docs">Documentación</a>
+          <a href="#releases" data-i18n="nav.changelog">Changelog</a>
         </nav>
 
         <div class="nav-actions">
@@ -84,155 +189,278 @@
             class="btn-ghost btn-lang"
             type="button"
             aria-label="Cambiar idioma"
+            data-i18n-aria="a11y.langToggle"
           >
             <span id="lang-label">ES</span>
           </button>
-          <a
-            id="nav-discord-link"
-            class="btn-ghost btn-discord-ghost"
-            href="https://discord.gg/Mw46Dmacma"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Comunidad de Discord de CraftDeck"
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path
-                d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"
-              />
-            </svg>
-            <span>Discord</span>
-          </a>
+
           <a
             id="nav-github-link"
             class="btn-ghost"
             href="https://github.com/Th3Monarch/CraftDeck-V4"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Repositorio en GitHub"
+            aria-label="GitHub"
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"
-              />
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
             </svg>
             <span>GitHub</span>
           </a>
-          <a id="nav-download-btn" class="btn-secondary btn-sm" href="#download" data-i18n="nav.cta">
-            Descargar .exe
+
+          <a id="nav-download-btn" class="btn-primary btn-sm" href="#download-hub" data-i18n="nav.download">
+            Descargar
           </a>
+
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Abrir menú"
+            data-i18n-aria="a11y.menuOpen"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
 
-    <main id="top">
-      <!-- Hero & Live GitHub Releases Download Hub -->
-      <section id="download" class="hero container">
-        <div id="release-status-pill" class="status-pill">
-          <span class="status-dot"></span>
-          <span id="release-status-text" data-i18n="hero.checking">
-            Consultando GitHub Releases...
-          </span>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-drawer hidden" aria-label="Menú móvil">
+      <a href="#features" data-mobile-link data-i18n="nav.features">Funciones</a>
+      <a href="#how-it-works" data-mobile-link data-i18n="nav.how">Cómo funciona</a>
+      <a href="#engines" data-mobile-link data-i18n="nav.engines">Motores</a>
+      <a href="#showcase" data-mobile-link data-i18n="nav.showcase">Vista previa</a>
+      <a href="#requirements" data-mobile-link data-i18n="nav.requirements">Requisitos</a>
+      <a href="https://github.com/Th3Monarch/CraftDeck-V4#readme" target="_blank" rel="noopener noreferrer" data-mobile-link data-i18n="nav.docs">Documentación</a>
+      <a href="#releases" data-mobile-link data-i18n="nav.changelog">Changelog</a>
+      <a href="#faq" data-mobile-link data-i18n="nav.faq">FAQ</a>
+      <div class="mobile-drawer-footer">
+        <a href="#download-hub" class="btn-primary" data-mobile-link data-i18n="hero.ctaPrimary">Descargar CraftDeck</a>
+        <a href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-mobile-link>Discord</a>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- 2. Hero Section -->
+      <section id="top" class="hero container">
+        <div class="hero-pills">
+          <div id="release-status-pill" class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="release-status-text" data-i18n="hero.statusFallback">v4.1.0 · GitHub Releases</span>
+          </div>
+          <span class="beta-pill" data-i18n="hero.betaBadge">Beta activa</span>
         </div>
 
         <h1 class="hero-title">
-          <span data-i18n="hero.titleStart">Tus servidores de Minecraft,</span>
-          <span class="text-emerald" data-i18n="hero.titleAccent">en un solo .exe</span>
+          <span data-i18n="hero.titleStart">Tu Servidor de Minecraft.</span>
+          <span class="text-emerald" data-i18n="hero.titleAccent">Tus Reglas. Un Solo Panel.</span>
         </h1>
 
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Crea y administra servidores con 11 motores vía MCJars v2 (incluido Arclight Fabric), tienda dual Modrinth Mods + Plugins,
-          túnel Pinggy.io en Go puro (0 virus), Tailscale &amp; Radmin VPN con Firewall 1-clic y Estudio de Personalización en un solo .exe nativo para Windows.
+          Crea, configura, administra y personaliza tus servidores de Minecraft desde una potente aplicación de escritorio.
         </p>
 
-        <!-- Primary Smart Download Card -->
-        <div class="download-card">
-          <div class="download-card-main">
-            <div class="download-meta-block">
-              <div class="download-os-row">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" class="os-icon" aria-hidden="true">
+        <div class="hero-actions">
+          <a href="#download-hub" class="btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="hero.ctaPrimary">Descargar CraftDeck</span>
+          </a>
+          <a href="#features" class="btn-secondary btn-lg" data-i18n="hero.ctaSecondary">
+            Explorar funciones
+          </a>
+        </div>
+
+        <div class="hero-meta-strip">
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.55 10.35 4.5v7.1H3V5.55Zm8.4-1.2L21 3v8.6h-9.6V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.4 0H21V21l-9.6-1.35V12.6Z" />
+            </svg>
+            <span>Windows 10/11 (x64)</span>
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <polyline points="7 10 10 13 7 16" />
+              <line x1="12" y1="16" x2="17" y2="16" />
+            </svg>
+            <span data-i18n="hero.metaLinux">Linux x86_64 (Beta)</span>
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span data-i18n="hero.metaLicense">Open Source · GPLv3</span>
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+            </svg>
+            <span>ES · EN · PT · FR · DE</span>
+          </span>
+        </div>
+
+        <!-- Real Application Hero Preview -->
+        <div class="app-window hero-preview">
+          <div class="app-window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="window-title">
+              <img src="assets/appicon-96.webp" alt="" width="16" height="16" decoding="async" style="border-radius:4px" />
+              <span>CraftDeck — Live Server Dashboard</span>
+            </div>
+            <span class="window-badge" data-i18n="hero.previewBadge">Captura real</span>
+          </div>
+          <div class="app-window-media">
+            <img
+              src="assets/screenshots/console-dashboard.webp"
+              alt="Interfaz real de CraftDeck mostrando un servidor PaperMC en línea con telemetría de RAM, CPU y consola en vivo"
+              width="1280"
+              height="658"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Integrated OS-Tabbed Download Hub -->
+        <div id="download-hub" class="download-hub">
+          <div class="download-hub-top">
+            <div class="os-tabs" role="tablist" aria-label="Sistema operativo">
+              <button
+                id="os-tab-windows"
+                class="os-tab"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="os-panel-windows"
+                data-os-tab="windows"
+              >
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
                   <path d="M3 5.55 10.35 4.5v7.1H3V5.55Zm8.4-1.2L21 3v8.6h-9.6V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.4 0H21V21l-9.6-1.35V12.6Z" />
                 </svg>
-                <span class="download-os-title" data-i18n="download.windowsTitle">
-                  CraftDeck para Windows (64-bit)
-                </span>
-                <span id="hero-tag-badge" class="tag-badge">Latest</span>
-              </div>
-
-              <div id="hero-asset-meta" class="download-asset-meta">
-                <span id="hero-asset-name" class="mono">CraftDeck V4.0.3.exe</span>
-                <span class="meta-sep">·</span>
-                <span id="hero-asset-size">~14.6 MB</span>
-                <span class="meta-sep">·</span>
-                <span id="hero-asset-downloads" data-i18n="download.portable">Portable sin instalador</span>
-              </div>
+                <span>Windows (x64)</span>
+              </button>
+              <button
+                id="os-tab-linux"
+                class="os-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="os-panel-linux"
+                data-os-tab="linux"
+              >
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <polyline points="7 10 10 13 7 16" />
+                  <line x1="12" y1="16" x2="17" y2="16" />
+                </svg>
+                <span>Linux (x86_64)</span>
+                <span class="os-tab-badge">Beta</span>
+              </button>
             </div>
 
-            <div class="download-cta-group">
+            <div class="download-release-meta">
+              <span id="hero-tag-badge" class="tag-badge">v4.1.0</span>
+              <span id="hero-release-date">—</span>
+            </div>
+          </div>
+
+          <!-- Windows Panel -->
+          <div id="os-panel-windows" class="download-panel" role="tabpanel" aria-labelledby="os-tab-windows">
+            <div class="download-panel-info">
+              <div class="download-panel-title" data-i18n="download.winTitle">CraftDeck para Windows 10 / 11 (64-bit)</div>
+              <div class="download-asset-meta">
+                <span id="win-asset-name" class="mono">CraftDeck-Setup-v4.1.0.exe</span>
+                <span class="meta-sep">·</span>
+                <span id="win-asset-size" class="mono">5.59 MB</span>
+                <span class="meta-sep">·</span>
+                <span id="win-asset-downloads" data-i18n="download.winSub">Instalador Setup + Portable</span>
+              </div>
+            </div>
+            <div class="download-panel-actions">
               <a
-                id="primary-download-btn"
+                id="win-primary-btn"
                 class="btn-primary btn-lg"
                 href="https://github.com/Th3Monarch/CraftDeck-V4/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span id="primary-download-label" data-i18n="download.btnPrimary">
-                  Descargar ejecutable (.exe)
-                </span>
+                <span id="win-primary-label" data-i18n="download.btnWinSetup">Descargar Setup (.exe)</span>
               </a>
-
               <a
-                id="portable-download-btn"
-                class="btn-secondary btn-lg hidden"
+                id="win-portable-btn"
+                class="btn-secondary btn-lg"
                 href="https://github.com/Th3Monarch/CraftDeck-V4/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span id="portable-download-label" data-i18n="download.btnPortable">
-                  Versión Portable (.exe)
-                </span>
-              </a>
-
-              <a
-                id="linux-appimage-btn"
-                class="btn-secondary btn-lg hidden"
-                href="https://github.com/Th3Monarch/CraftDeck-V4/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span id="linux-appimage-label" data-i18n="download.btnLinuxAppImage">
-                  Linux (.AppImage)
-                </span>
-              </a>
-
-              <a
-                id="linux-deb-btn"
-                class="btn-secondary btn-lg hidden"
-                href="https://github.com/Th3Monarch/CraftDeck-V4/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span id="linux-deb-label" data-i18n="download.btnLinuxDeb">
-                  Linux (.deb)
-                </span>
-              </a>
-
-              <a href="#releases" class="btn-secondary btn-lg" data-i18n="download.btnAll">
-                Todas las versiones
+                <span id="win-portable-label" data-i18n="download.btnWinPortable">Portable (.exe)</span>
               </a>
             </div>
           </div>
 
-          <!-- Extra Download Footer: Live Release Info, Refresh & Checksum -->
-          <div class="download-card-footer">
-            <div class="footer-stat">
-              <span class="stat-label" data-i18n="download.sourceLabel">Fuente oficial:</span>
+          <!-- Linux Panel -->
+          <div id="os-panel-linux" class="download-panel hidden" role="tabpanel" aria-labelledby="os-tab-linux">
+            <div class="download-panel-info">
+              <div class="download-panel-title" data-i18n="download.linuxTitle">CraftDeck para Linux (x86_64 · Beta)</div>
+              <div class="download-asset-meta">
+                <span id="linux-asset-name" class="mono">CraftDeck-v4.1.0-linux-x86_64.AppImage</span>
+                <span class="meta-sep">·</span>
+                <span id="linux-asset-size" class="mono">7.00 MB</span>
+                <span class="meta-sep">·</span>
+                <span id="linux-asset-downloads" data-i18n="download.linuxSub">AppImage universal + .deb</span>
+              </div>
+            </div>
+            <div class="download-panel-actions">
               <a
-                id="source-repo-link"
+                id="linux-appimage-btn"
+                class="btn-primary btn-lg"
+                href="https://github.com/Th3Monarch/CraftDeck-V4/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="linux-appimage-label" data-i18n="download.btnLinuxAppImage">Descargar .AppImage</span>
+              </a>
+              <a
+                id="linux-deb-btn"
+                class="btn-secondary btn-lg"
+                href="https://github.com/Th3Monarch/CraftDeck-V4/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span id="linux-deb-label" data-i18n="download.btnLinuxDeb">Paquete .deb</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="download-hub-footer">
+            <div class="footer-stat">
+              <span data-i18n="download.sourceLabel">Fuente oficial:</span>
+              <a
                 class="mono link-subtle"
                 href="https://github.com/Th3Monarch/CraftDeck-V4/releases"
                 target="_blank"
@@ -243,337 +471,747 @@
             </div>
 
             <div class="footer-actions">
-              <button id="copy-sha-btn" class="chip-btn hidden" type="button">
+              <button id="copy-sha-btn" class="chip-btn" type="button">
                 <span>SHA-256:</span>
-                <code id="hero-sha-preview">—</code>
+                <code id="hero-sha-preview">7d7ad30cce65…</code>
               </button>
+              <a
+                id="sha-sums-link"
+                class="chip-btn"
+                href="https://github.com/Th3Monarch/CraftDeck-V4/releases/download/v4.1.0/SHA256SUMS.txt"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SHA256SUMS.txt ↗
+              </a>
+              <a href="#releases" class="chip-btn" data-i18n="download.btnAll">Ver historial</a>
               <button id="refresh-releases-btn" class="chip-btn" type="button" data-i18n="download.refresh">
-                ↻ Actualizar release
+                ↻ Actualizar
               </button>
             </div>
           </div>
 
-          <!-- Notice Banner when repo is private / no release published yet -->
           <div id="release-notice" class="release-notice hidden" role="status">
-            <span class="notice-icon" aria-hidden="true">ℹ</span>
+            <span class="notice-icon" aria-hidden="true">!</span>
             <p id="release-notice-text"></p>
           </div>
         </div>
+      </section>
 
-        <!-- 11-Engine MCJars v2 Official Bar -->
-        <div class="loaders-strip" aria-label="Motores soportados">
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#0E2925" />
-              <polygon points="24,8 35,16 35,32 24,40 13,32 13,16" fill="#10B981" />
-              <polygon points="24,8 35,16 24,22 13,16" fill="#6EE7B7" />
-              <polygon points="24,22 35,16 35,32 24,40" fill="#059669" />
-            </svg>
-            <span>PaperMC</span>
+      <!-- Supported Engines Strip (11 Verified MCJars v2 Engines) -->
+      <section id="engines" class="engines-band section-tight">
+        <div class="container">
+          <div class="engines-header">
+            <div>
+              <span class="eyebrow" data-i18n="engines.eyebrow">Motores compatibles</span>
+              <h2 class="engines-title" data-i18n="engines.title">11 motores vía MCJars API v2</h2>
+            </div>
+            <span class="engines-badge mono">MC 1.8 → 26.4</span>
           </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#221338" />
-              <rect x="12" y="9" width="24" height="30" rx="4" stroke="#3B2054" stroke-width="4" fill="#9333EA" />
-              <rect x="16" y="13" width="16" height="22" rx="2" fill="#C084FC" />
-            </svg>
-            <span>Purpur</span>
+
+          <div class="engines-grid">
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#0E2925" />
+                <polygon points="24,8 35,16 35,32 24,40 13,32 13,16" fill="#10B981" />
+                <polygon points="24,8 35,16 24,22 13,16" fill="#6EE7B7" />
+                <polygon points="24,22 35,16 35,32 24,40" fill="#059669" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">PaperMC</span>
+                <span class="engine-type" data-i18n="engines.pluginsRec">Plugins · Recomendado</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#221338" />
+                <rect x="12" y="9" width="24" height="30" rx="4" stroke="#3B2054" stroke-width="4" fill="#9333EA" />
+                <rect x="16" y="13" width="16" height="22" rx="2" fill="#C084FC" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Purpur</span>
+                <span class="engine-type" data-i18n="engines.pluginsAdv">Plugins · Avanzado</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#0A2922" />
+                <path d="M13 31C13 20 23 12 35 12C35 24 27 35 16 35C14.3 35 13 33.4 13 31Z" fill="#34D399" />
+                <path d="M15 33L31 17" stroke="#064E3B" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Folia</span>
+                <span class="engine-type" data-i18n="engines.pluginsMulti">Plugins · Multihilo</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#2B210B" />
+                <path d="M14 21H30C33 21 35 23 35 26V31H29V27H14V21Z" fill="#FACC15" />
+                <circle cx="32" cy="36" r="3" fill="#38BDF8" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Spigot</span>
+                <span class="engine-type" data-i18n="engines.pluginsClassic">Plugins · Clásico</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#2C2111" />
+                <path d="M15 13C15 11.3 16.3 10 18 10H31C32.7 10 34 11.3 34 13V33C34 35.2 32.2 37 30 37H14C12.9 37 12 36.1 12 35C12 33.9 12.9 33 14 33H15V13Z" fill="#FDE68A" />
+                <rect x="14" y="32" width="18" height="5" rx="2.5" fill="#F59E0B" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Fabric</span>
+                <span class="engine-type" data-i18n="engines.modsLight">Mods · Ligero</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#231233" />
+                <rect x="12" y="12" width="11" height="11" rx="2" fill="#C084FC" />
+                <rect x="25" y="12" width="11" height="11" rx="2" fill="#E879F9" />
+                <rect x="12" y="25" width="11" height="11" rx="2" fill="#A855F7" />
+                <rect x="25" y="25" width="11" height="11" rx="2" fill="#7E22CE" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Quilt</span>
+                <span class="engine-type" data-i18n="engines.modsComm">Mods · Comunidad</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#301A0F" />
+                <path d="M26 9L13 26H23L21 39L35 21H25L26 9Z" fill="#F97316" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">NeoForge</span>
+                <span class="engine-type" data-i18n="engines.modsModern">Mods · Moderno</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#1E243C" />
+                <path d="M10 16H38V21C38 24 35 26 31 26H28V31H34V36H14V31H20V26H17C13 26 10 24 10 21V16Z" fill="#94A3B8" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Forge</span>
+                <span class="engine-type" data-i18n="engines.modsClassic">Mods · Clásico</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#0B2430" />
+                <path d="M14 35V22C14 16.5 18.5 12 24 12C29.5 12 34 16.5 34 22V35" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" />
+                <polygon points="24,18 29,25 24,32 19,25" fill="#E0F2FE" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Arclight</span>
+                <span class="engine-type">Fabric / Neo / Forge</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#2E1019" />
+                <path d="M13 35V14L24 25L35 14V35" stroke="#FB7185" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Mohist</span>
+                <span class="engine-type" data-i18n="engines.hybrid">Híbrido · Mods+Plugins</span>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="48" height="48" rx="11" fill="#132A1E" />
+                <polygon points="24,10 38,17.5 24,25 10,17.5" fill="#4ADE80" />
+                <polygon points="10,17.5 24,25 24,38 10,30.5" fill="#7C5438" />
+                <polygon points="38,17.5 24,25 24,38 38,30.5" fill="#5E3E28" />
+              </svg>
+              <div class="engine-info">
+                <span class="engine-name">Vanilla</span>
+                <span class="engine-type" data-i18n="engines.vanilla">Oficial Mojang</span>
+              </div>
+            </div>
           </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#0A2922" />
-              <path d="M13 31C13 20 23 12 35 12C35 24 27 35 16 35C14.3 35 13 33.4 13 31Z" fill="#34D399" />
-              <path d="M15 33L31 17" stroke="#064E3B" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
-            <span>Folia</span>
-          </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#2B210B" />
-              <path d="M14 21H30C33 21 35 23 35 26V31H29V27H14V21Z" fill="#FACC15" />
-              <circle cx="32" cy="36" r="3" fill="#38BDF8" />
-            </svg>
-            <span>Spigot</span>
-          </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#2C2111" />
-              <path d="M15 13C15 11.3 16.3 10 18 10H31C32.7 10 34 11.3 34 13V33C34 35.2 32.2 37 30 37H14C12.9 37 12 36.1 12 35C12 33.9 12.9 33 14 33H15V13Z" fill="#FDE68A" />
-              <rect x="14" y="32" width="18" height="5" rx="2.5" fill="#F59E0B" />
-            </svg>
-            <span>Fabric</span>
-          </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#231233" />
-              <rect x="12" y="12" width="11" height="11" rx="2" fill="#C084FC" />
-              <rect x="25" y="12" width="11" height="11" rx="2" fill="#E879F9" />
-              <rect x="12" y="25" width="11" height="11" rx="2" fill="#A855F7" />
-              <rect x="25" y="25" width="11" height="11" rx="2" fill="#7E22CE" />
-            </svg>
-            <span>Quilt</span>
-          </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#301A0F" />
-              <path d="M26 9L13 26H23L21 39L35 21H25L26 9Z" fill="#F97316" />
-            </svg>
-            <span>NeoForge</span>
-          </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#1E243C" />
-              <path d="M10 16H38V21C38 24 35 26 31 26H28V31H34V36H14V31H20V26H17C13 26 10 24 10 21V16Z" fill="#94A3B8" />
-            </svg>
-            <span>Forge</span>
-          </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#0B2430" />
-              <path d="M14 35V22C14 16.5 18.5 12 24 12C29.5 12 34 16.5 34 22V35" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" />
-              <polygon points="24,18 29,25 24,32 19,25" fill="#E0F2FE" />
-            </svg>
-            <span>Arclight (Fabric/Neo/Forge)</span>
-          </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#2E1019" />
-              <path d="M13 35V14L24 25L35 14V35" stroke="#FB7185" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Mohist</span>
-          </div>
-          <div class="loader-chip">
-            <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
-              <rect width="48" height="48" rx="12" fill="#132A1E" />
-              <polygon points="24,10 38,17.5 24,25 10,17.5" fill="#4ADE80" />
-              <polygon points="10,17.5 24,25 24,38 10,30.5" fill="#7C5438" />
-              <polygon points="38,17.5 24,25 24,38 38,30.5" fill="#5E3E28" />
-            </svg>
-            <span>Vanilla</span>
-          </div>
-          <div class="loader-chip loader-chip-ver">
-            <span class="mono">MC 1.8 → 26.4 · MCJars v2</span>
-          </div>
+
+          <p class="engines-note" data-i18n="engines.note">
+            Con respaldo automático a APIs oficiales y verificación criptográfica fail-closed (SHA-256 / SHA-1 / MD5) en cada descarga.
+          </p>
         </div>
       </section>
 
-      <!-- Official HD Trailer Section -->
-      <section id="trailer" class="section container">
+      <!-- 3. Product Showcase (Real App Screenshots + Trailer) -->
+      <section id="showcase" class="section container reveal">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="trailer.eyebrow">Tráiler oficial · 1080p 60fps</span>
-          <h2 class="section-title" data-i18n="trailer.title">Mira CraftDeck v4.0 en acción</h2>
+          <span class="eyebrow" data-i18n="showcase.eyebrow">Producto real</span>
+          <h2 class="section-title" data-i18n="showcase.title">Conoce CraftDeck por dentro</h2>
+          <p class="section-desc" data-i18n="showcase.desc">
+            Capturas reales extraídas de la aplicación de escritorio, sin maquetas inventadas.
+          </p>
         </div>
 
-        <div class="video-window">
-          <div class="video-chrome">
-            <div class="chrome-left">
+        <div class="showcase-tabs" role="tablist" aria-label="Vistas de la aplicación">
+          <button
+            id="sc-tab-console"
+            class="showcase-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="sc-panel-console"
+            data-showcase-tab="console"
+            data-i18n="showcase.tabConsole"
+          >
+            Consola y gestión
+          </button>
+          <button
+            id="sc-tab-wizard"
+            class="showcase-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="sc-panel-wizard"
+            data-showcase-tab="wizard"
+            data-i18n="showcase.tabWizard"
+          >
+            Asistente y config
+          </button>
+          <button
+            id="sc-tab-addons"
+            class="showcase-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="sc-panel-addons"
+            data-showcase-tab="addons"
+            data-i18n="showcase.tabAddons"
+          >
+            Mods, plugins y Crossplay
+          </button>
+          <button
+            id="sc-tab-network"
+            class="showcase-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="sc-panel-network"
+            data-showcase-tab="network"
+            data-i18n="showcase.tabNetwork"
+          >
+            Red, backups y temas
+          </button>
+          <button
+            id="sc-tab-trailer"
+            class="showcase-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="sc-panel-trailer"
+            data-showcase-tab="trailer"
+            data-i18n="showcase.tabTrailer"
+          >
+            Tráiler oficial
+          </button>
+        </div>
+
+        <!-- Panel 1: Console & Management -->
+        <div id="sc-panel-console" class="showcase-panel" role="tabpanel" aria-labelledby="sc-tab-console">
+          <div class="app-window">
+            <div class="app-window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="window-title">CraftDeck — Consola en vivo y telemetría</span>
+              <span class="window-badge">PaperMC 26.3</span>
+            </div>
+            <div class="app-window-media">
               <img
-                src="assets/appicon-96.webp"
-                alt=""
-                aria-hidden="true"
-                width="22"
-                height="22"
+                src="assets/screenshots/console-dashboard.webp"
+                alt="Consola en vivo de CraftDeck con métricas de memoria RAM, carga de CPU y comandos rápidos"
+                width="1280"
+                height="658"
                 loading="lazy"
                 decoding="async"
-                class="chrome-icon"
               />
-              <span class="chrome-title">CraftDeck v4.0 — Tráiler Oficial</span>
             </div>
-            <div class="chrome-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+          </div>
+          <div class="showcase-caption-bar">
+            <div>
+              <h3 data-i18n="showcase.consoleTitle">Control total del servidor y consola limpia</h3>
+              <p data-i18n="showcase.consoleDesc">
+                Monitorea estado, memoria RAM, CPU y jugadores conectados mientras ejecutas comandos o revisas filtros INFO/WARN/ERROR sin códigos ANSI rotos.
+              </p>
             </div>
+            <ul class="showcase-highlights">
+              <li data-i18n="showcase.consoleH1">Telemetría SVG en tiempo real (RAM / CPU / PID)</li>
+              <li data-i18n="showcase.consoleH2">Macros editables e historial de comandos</li>
+              <li data-i18n="showcase.consoleH3">Diagnóstico inteligente de crashes y logs</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Panel 2: Wizard & Config -->
+        <div id="sc-panel-wizard" class="showcase-panel hidden" role="tabpanel" aria-labelledby="sc-tab-wizard">
+          <div class="showcase-sub-toggle">
+            <button type="button" class="showcase-sub-btn is-active" data-wizard-view="engines" data-i18n="showcase.wizSubEngines">
+              Paso 1 · Motores
+            </button>
+            <button type="button" class="showcase-sub-btn" data-wizard-view="config" data-i18n="showcase.wizSubConfig">
+              Paso 3 · RAM y puerto
+            </button>
+          </div>
+          <div class="app-window">
+            <div class="app-window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span id="wizard-window-title" class="window-title">CraftDeck — Asistente de creación (1/3)</span>
+              <span class="window-badge">11 motores</span>
+            </div>
+            <div class="app-window-media">
+              <img
+                id="wizard-view-engines"
+                src="assets/screenshots/server-wizard.webp"
+                alt="Asistente de creación de CraftDeck mostrando los 11 motores de Minecraft disponibles"
+                width="1280"
+                height="658"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="wizard-view-config"
+                class="hidden"
+                src="assets/screenshots/server-config.webp"
+                alt="Paso 3 del asistente de CraftDeck para elegir nombre, carpeta, icono, memoria RAM y puerto"
+                width="1280"
+                height="658"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="showcase-caption-bar">
+            <div>
+              <h3 data-i18n="showcase.wizardTitle">Creación y configuración guiada en 3 pasos</h3>
+              <p data-i18n="showcase.wizardDesc">
+                Selecciona tu motor, versión de Minecraft, RAM asignada, puerto e icono personalizado. El guardado de server.properties protege tus cambios con Detener → Guardar → Reiniciar.
+              </p>
+            </div>
+            <ul class="showcase-highlights">
+              <li data-i18n="showcase.wizardH1">MCJars v2 + respaldo automático oficial</li>
+              <li data-i18n="showcase.wizardH2">Alertas de builds experimentales / snapshots</li>
+              <li data-i18n="showcase.wizardH3">Editor visual MOTD y control de EULA</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Panel 3: Addons & Crossplay -->
+        <div id="sc-panel-addons" class="showcase-panel hidden" role="tabpanel" aria-labelledby="sc-tab-addons">
+          <div class="app-window">
+            <div class="app-window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="window-title">CraftDeck — Plugins, Mods y Bedrock Crossplay</span>
+              <span class="window-badge">GeyserMC + Floodgate</span>
+            </div>
+            <div class="app-window-media">
+              <img
+                src="assets/screenshots/addons-crossplay.webp"
+                alt="Pestaña de plugins de CraftDeck mostrando Geyser-Spigot y floodgate-spigot instalados con controles de activación"
+                width="1280"
+                height="658"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="showcase-caption-bar">
+            <div>
+              <h3 data-i18n="showcase.addonsTitle">Modrinth, CurseForge y Crossplay en 1 clic</h3>
+              <p data-i18n="showcase.addonsDesc">
+                Gestiona mods, plugins, modpacks multi-versión y datapacks. Activa o desactiva archivos .jar con un interruptor y habilita Bedrock Crossplay con GeyserMC + Floodgate oficiales.
+              </p>
+            </div>
+            <ul class="showcase-highlights">
+              <li data-i18n="showcase.addonsH1">Selector dual Mods / Plugins en híbridos</li>
+              <li data-i18n="showcase.addonsH2">Verificación SHA-512 y dependencias automáticas</li>
+              <li data-i18n="showcase.addonsH3">Aviso preventivo para puerto UDP 19132</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Panel 4: Network, Backups & Themes -->
+        <div id="sc-panel-network" class="showcase-panel hidden" role="tabpanel" aria-labelledby="sc-tab-network">
+          <div class="app-window">
+            <div class="app-window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="window-title">CraftDeck — Red Local, VPN y Firewall</span>
+              <span class="window-badge">Tailscale / Radmin / Pinggy</span>
+            </div>
+            <div class="app-window-media">
+              <img
+                src="assets/screenshots/network-vpn.webp"
+                alt="Panel Red y Auto de CraftDeck con LAN, UDP Bedrock, UPnP, Tailscale, Radmin VPN y Firewall de Windows en 1 clic"
+                width="1280"
+                height="658"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="showcase-caption-bar">
+            <div>
+              <h3 data-i18n="showcase.networkTitle">Conectividad sin fricción, backups y automatización</h3>
+              <p data-i18n="showcase.networkDesc">
+                Comparte tu servidor vía Pinggy.io (Go puro), playit.gg, Tailscale o Radmin VPN con Firewall en 1 clic. Incluye backups ZIP seguros con restauración, clonado de instancias y webhooks de Discord.
+              </p>
+            </div>
+            <ul class="showcase-highlights">
+              <li data-i18n="showcase.networkH1">Invitaciones listas para Java y Bedrock</li>
+              <li data-i18n="showcase.networkH2">Backups ZIP transaccionales y anti-symlinks</li>
+              <li data-i18n="showcase.networkH3">7 temas y 10 fondos HD integrados</li>
+            </ul>
           </div>
 
-          <div class="video-frame">
-            <video
-              controls
-              playsinline
-              preload="none"
-              poster="assets/trailer-poster.webp"
-              aria-label="Tráiler oficial de CraftDeck v4.0"
-            >
-              <source src="assets/craftdeck-trailer.mp4" type="video/mp4" />
-            </video>
+          <!-- Genuine Built-in Wallpaper Thumbnails from app/frontend/public/wallpapers/ -->
+          <div class="themes-strip">
+            <div class="themes-strip-head">
+              <strong data-i18n="showcase.themesTitle">Fondos integrados del Estudio de Personalización</strong>
+              <span data-i18n="showcase.themesMeta">4 de 10 fondos HD incluidos en la app</span>
+            </div>
+            <div class="themes-grid">
+              <figure class="theme-thumb">
+                <img src="assets/themes/emerald.webp" alt="Fondo Esmeralda integrado en CraftDeck" width="480" height="270" loading="lazy" decoding="async" />
+                <figcaption>Emerald</figcaption>
+              </figure>
+              <figure class="theme-thumb">
+                <img src="assets/themes/amethyst.webp" alt="Fondo Amatista integrado en CraftDeck" width="480" height="270" loading="lazy" decoding="async" />
+                <figcaption>Amethyst</figcaption>
+              </figure>
+              <figure class="theme-thumb">
+                <img src="assets/themes/crimson.webp" alt="Fondo Carmesí integrado en CraftDeck" width="480" height="270" loading="lazy" decoding="async" />
+                <figcaption>Crimson</figcaption>
+              </figure>
+              <figure class="theme-thumb">
+                <img src="assets/themes/diamond.webp" alt="Fondo Diamante integrado en CraftDeck" width="480" height="270" loading="lazy" decoding="async" />
+                <figcaption>Diamond</figcaption>
+              </figure>
+            </div>
           </div>
+        </div>
+
+        <!-- Panel 5: Official Trailer -->
+        <div id="sc-panel-trailer" class="showcase-panel hidden" role="tabpanel" aria-labelledby="sc-tab-trailer">
+          <div class="app-window">
+            <div class="app-window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="window-title">CraftDeck — Tráiler oficial (1080p 60fps)</span>
+              <span class="window-badge">MP4 · HD</span>
+            </div>
+            <div class="video-frame">
+              <video
+                id="official-trailer-video"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/trailer-poster.webp"
+                aria-label="Tráiler oficial de CraftDeck"
+              >
+                <source src="assets/craftdeck-trailer.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+          <div class="showcase-caption-bar">
+            <div>
+              <h3 data-i18n="showcase.trailerTitle">Tráiler oficial de presentación</h3>
+              <p data-i18n="showcase.trailerDesc">
+                Un recorrido rápido de 30 segundos en 1080p por las principales capacidades de CraftDeck.
+              </p>
+            </div>
+            <ul class="showcase-highlights">
+              <li data-i18n="showcase.trailerH1">Reproducción bajo demanda (preload optimizado)</li>
+              <li data-i18n="showcase.trailerH2">Resolución 1920×1080 · 60 fps</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="showcase-note" data-i18n="showcase.note">
+          Nota: Las capturas provienen de grabaciones reales de la serie v4.x (v4.0.3). Las vistas de Backups y Estudio de Personalización usan las imágenes de tema incluidas en la app.
+        </p>
+      </section>
+
+      <!-- 4. Features Section -->
+      <section id="features" class="section container reveal">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="features.eyebrow">Capacidades verificadas</span>
+          <h2 class="section-title" data-i18n="features.title">Todo lo que necesitas para administrar tu servidor</h2>
+          <p class="section-desc" data-i18n="features.desc">
+            Funcionalidades reales implementadas en CraftDeck v4.1.0, sin rellenos ni promesas infladas.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f1Title">11 motores vía MCJars v2</h3>
+            <p data-i18n="features.f1Desc">
+              PaperMC, Purpur, Folia, Spigot, Fabric, Quilt, NeoForge, Forge, Arclight (Fabric/Neo/Forge), Mohist y Vanilla desde MC 1.8 hasta 26.4.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f2Title">Modrinth y CurseForge integrados</h3>
+            <p data-i18n="features.f2Desc">
+              Instala mods, plugins, modpacks multi-versión y datapacks. Selector dual en híbridos con SHA-512 y resolución de dependencias.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                <line x1="6" y1="1" x2="6" y2="4" />
+                <line x1="10" y1="1" x2="10" y2="4" />
+                <line x1="14" y1="1" x2="14" y2="4" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f3Title">Java portable automático</h3>
+            <p data-i18n="features.f3Desc">
+              Detecta tu Java instalado y descarga Eclipse Temurin JRE 8, 17, 21 o 25 desde Adoptium v3 con SHA-256 sin tocar tu PATH del sistema.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="3" />
+                <line x1="6" y1="12" x2="10" y2="12" />
+                <line x1="8" y1="10" x2="8" y2="14" />
+                <circle cx="15" cy="11" r="1" fill="currentColor" />
+                <circle cx="17" cy="13" r="1" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f4Title">Crossplay Java + Bedrock</h3>
+            <p data-i18n="features.f4Desc">
+              Instala GeyserMC y Floodgate oficiales en 1 clic (SHA-256), detecta el puerto UDP 19132 y genera invitaciones para PC, móvil y consola.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f5Title">Conectividad sin abrir puertos</h3>
+            <p data-i18n="features.f5Desc">
+              Túnel Pinggy.io integrado en Go puro, playit.gg firmado, Tailscale, Radmin VPN, UPnP y reglas de Windows Firewall en 1 clic.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f6Title">Backups seguros y mundos</h3>
+            <p data-i18n="features.f6Desc">
+              Respaldos ZIP transaccionales con restauración validada, clonado de instancias, tareas programadas y reinicio rápido de Nether/End.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f7Title">Asistente IA integrado (0 MB RAM)</h3>
+            <p data-i18n="features.f7Desc">
+              7 modelos en la nube vía Cloudflare Workers AI con acciones seguras de 1 clic, guía offline automática y soporte opcional para Ollama/LM Studio.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-discord" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f8Title">Discord Webhook, OAuth2 y Rich Presence</h3>
+            <p data-i18n="features.f8Desc">
+              Alertas editables por webhook, inicio de sesión OAuth2 PKCE sin guardar tokens en disco y Rich Presence nativo con controles de privacidad.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.f9Title">Temas, perfiles y 5 idiomas</h3>
+            <p data-i18n="features.f9Desc">
+              7 temas visuales, 10 fondos HD, 26 iconos, perfiles JSON y traducción completa (989 claves) en Español, English, Português, Français y Deutsch.
+            </p>
+          </article>
         </div>
       </section>
 
-      <!-- Bento Features Showcase -->
-      <section id="features" class="section container">
+      <!-- 5. How It Works (3 Steps) -->
+      <section id="how-it-works" class="section container reveal">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="features.eyebrow">Diseñado para jugar sin fricción</span>
-          <h2 class="section-title" data-i18n="features.title">Todo lo que necesitas, incluido</h2>
+          <span class="eyebrow" data-i18n="how.eyebrow">En menos de 3 minutos</span>
+          <h2 class="section-title" data-i18n="how.title">Cómo funciona</h2>
+          <p class="section-desc" data-i18n="how.desc">
+            Pensado para que cualquiera pueda levantar y compartir un mundo sin peleas técnicas.
+          </p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card">
-            <div class="bento-icon bento-emerald">⚡</div>
-            <h3 data-i18n="features.mcjarsTitle">11 Motores vía MCJars API v2</h3>
-            <p data-i18n="features.mcjarsDesc">
-              PaperMC, Purpur, Folia, Spigot, Fabric, Quilt, NeoForge, Forge, Arclight (Fabric/NeoForge/Forge), Mohist y Vanilla con respaldo automático a APIs oficiales.
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num-row">
+              <span class="step-num">01</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <h3 data-i18n="how.s1Title">Crea tu servidor</h3>
+            <p data-i18n="how.s1Desc">
+              Abre CraftDeck, pulsa en Nuevo, elige la versión de Minecraft y asigna memoria RAM. La app verifica o instala el Java portable adecuado automáticamente.
             </p>
           </article>
 
-          <article class="bento-card">
-            <div class="bento-icon bento-green">🧩</div>
-            <h3 data-i18n="features.modrinthTitle">Modrinth v2 Dual (Mods + Plugins)</h3>
-            <p data-i18n="features.modrinthDesc">
-              En servidores híbridos (Arclight/Mohist) detecta el sub-loader exacto y ofrece selector dual Mods y Plugins con SHA-512 y dependencias automáticas.
+          <article class="step-card">
+            <div class="step-num-row">
+              <span class="step-num">02</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <h3 data-i18n="how.s2Title">Configura motor, mods y plugins</h3>
+            <p data-i18n="how.s2Desc">
+              Elige PaperMC, Purpur, Fabric, Forge o cualquiera de los 11 motores. Añade mods, plugins, modpacks o GeyserMC para Bedrock desde la tienda integrada.
             </p>
           </article>
 
-          <article class="bento-card">
-            <div class="bento-icon bento-cyan">🎮</div>
-            <h3 data-i18n="features.bedrockTitle">Bedrock Crossplay en 1 clic</h3>
-            <p data-i18n="features.bedrockDesc">
-              Instala GeyserMC + Floodgate oficiales (SHA-256), detecta tu puerto UDP 19132 y muestra invitaciones listas para PC, móvil y consola.
-            </p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon bento-indigo">🔒</div>
-            <h3 data-i18n="features.vpnTitle">Tailscale, Radmin VPN y Firewall 1-clic</h3>
-            <p data-i18n="features.vpnDesc">
-              Panel dedicado con MagicDNS, amigos en línea, instalación oficial winget, invitaciones copiables para WhatsApp/Discord y apertura de Windows Firewall en 1 clic.
-            </p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon bento-amber">🌐</div>
-            <h3 data-i18n="features.networkTitle">Pinggy.io en Go puro + playit.gg</h3>
-            <p data-i18n="features.networkDesc">
-              Túnel TCP sin abrir puertos integrado en Go puro (0 descargas, 0 alertas de antivirus) con IP pública en ~3 s, chip en cabecera y soporte playit.gg CLI firmado.
-            </p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon bento-purple">🎨</div>
-            <h3 data-i18n="features.customTitle">Estudio de Personalización Pro</h3>
-            <p data-i18n="features.customDesc">
-              7 temas (incl. OLED y Claro), 10 fondos HD integrados, color de acento libre o adaptativo al fondo, 26 iconos, banners, logo dinámico y perfiles JSON.
-            </p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon bento-green">☕</div>
-            <h3 data-i18n="features.javaTitle">Java portable automático</h3>
-            <p data-i18n="features.javaDesc">
-              Detecta e instala JRE 8, 17, 21 y 25 desde Adoptium v3 en 1 clic sin modificar las variables de tu Windows.
-            </p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon bento-cyan">📊</div>
-            <h3 data-i18n="features.consoleTitle">Consola limpia, MOTD y server.properties seguro</h3>
-            <p data-i18n="features.consoleDesc">
-              Limpieza universal de códigos ANSI en todos los loaders, editor MOTD visual, macros editables y guardado seguro con Detener → Guardar → Reiniciar.
-            </p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon bento-indigo">🛡️</div>
-            <h3 data-i18n="features.suiteTitle">Seguridad verificada, Backups y alertas Discord</h3>
-            <p data-i18n="features.suiteDesc">
-              Verificación criptográfica fail-closed en descargas, host key SSH verificado, Firewall privado, backups ZIP seguros, webhooks Discord editables e idioma ES/EN.
+          <article class="step-card">
+            <div class="step-num-row">
+              <span class="step-num">03</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <h3 data-i18n="how.s3Title">Conecta y juega</h3>
+            <p data-i18n="how.s3Desc">
+              Inicia el servidor y comparte la invitación desde LAN, Pinggy.io, playit.gg, Tailscale o Radmin VPN con Firewall configurado en 1 clic.
             </p>
           </article>
         </div>
       </section>
 
-      <!-- Project Status, App Footprint & PC Requirements Section -->
-      <section id="requirements" class="section container">
+      <!-- 6. Compatibility & Requirements -->
+      <section id="requirements" class="section container reveal">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="req.eyebrow">Transparencia antes de descargar</span>
-          <h2 class="section-title" data-i18n="req.title">Estado del proyecto, consumo y requisitos de PC</h2>
+          <span class="eyebrow" data-i18n="req.eyebrow">Datos verificados</span>
+          <h2 class="section-title" data-i18n="req.title">Compatibilidad y requisitos</h2>
+          <p class="section-desc" data-i18n="req.desc">
+            CraftDeck es ligero; la mayor parte del consumo de RAM y CPU depende del servidor Java y tus mods.
+          </p>
         </div>
 
-        <div class="req-notices-grid">
-          <article class="req-card req-card-amber">
+        <div class="req-top-grid">
+          <article class="req-card">
             <div class="req-card-head">
-              <span class="req-pill req-pill-amber" data-i18n="req.betaBadge">Fase de pruebas · Beta activa</span>
+              <h3 data-i18n="req.osTitle">Sistemas operativos compatibles</h3>
+              <span class="req-pill req-pill-emerald">x86_64</span>
             </div>
-            <h3 data-i18n="req.betaTitle">En evolución constante (puede tener errores)</h3>
-            <p data-i18n="req.betaDesc">
-              CraftDeck todavía se encuentra en desarrollo activo y recibe actualizaciones frecuentes, por lo que puede presentar fallos puntuales. Si encuentras alguno, repórtalo y lo corregimos rápido.
-            </p>
-            <div class="req-links-row">
-              <a
-                class="req-link-chip req-link-dc"
-                href="https://discord.gg/Mw46Dmacma"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="req.reportDiscord"
-              >
-                Reportar en Discord ↗
-              </a>
-              <a
-                class="req-link-chip req-link-gh"
-                href="https://github.com/Th3Monarch/CraftDeck-V4/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="req.reportGithub"
-              >
-                Abrir Issue en GitHub ↗
-              </a>
-            </div>
-          </article>
-
-          <article class="req-card req-card-purple">
-            <div class="req-card-head">
-              <span class="req-pill req-pill-purple" data-i18n="req.osBadge">Sistemas operativos</span>
-            </div>
-            <h3 data-i18n="req.osTitle">Disponible en Windows · Linux en desarrollo</h3>
             <div class="req-os-list">
-              <div class="req-os-row req-os-ready">
+              <div class="req-os-row">
                 <div>
                   <strong data-i18n="req.winName">Windows 10 / 11 (x64)</strong>
-                  <span data-i18n="req.winDesc">Ejecutable .exe nativo portable (WebView2)</span>
+                  <span data-i18n="req.winDesc">Instalador Setup multilenguaje NSIS (5.59 MB) o Portable .exe (16.02 MB · WebView2)</span>
                 </div>
                 <span class="req-status-ok" data-i18n="req.winStatus">Disponible</span>
               </div>
-              <div class="req-os-row req-os-dev">
+              <div class="req-os-row">
                 <div>
-                  <strong data-i18n="req.linuxName">Linux (x64)</strong>
-                  <span data-i18n="req.linuxDesc">Base Go multiplataforma en adaptación nativa</span>
+                  <strong data-i18n="req.linuxName">Linux (x86_64)</strong>
+                  <span data-i18n="req.linuxDesc">.AppImage (7.00 MB, auto-actualizable) y .deb (5.67 MB) · Ubuntu 22.04+, Debian 12+, Mint 22+, Fedora 39+, Arch (libgtk-3-0, libwebkit2gtk-4.1-0)</span>
                 </div>
-                <span class="req-status-dev" data-i18n="req.linuxStatus">En desarrollo</span>
+                <span class="req-status-beta" data-i18n="req.linuxStatus">Beta</span>
               </div>
+            </div>
+          </article>
+
+          <article class="req-card">
+            <div class="req-card-head">
+              <h3 data-i18n="req.javaTitle">Compatibilidad con Java (Adoptium v3)</h3>
+              <span class="req-pill req-pill-cyan" data-i18n="req.javaBadge">Auto-portable</span>
+            </div>
+            <p data-i18n="req.javaDesc">
+              Instalación portable en 1 clic con verificación SHA-256 sin modificar las variables de entorno de tu sistema.
+            </p>
+            <div class="java-versions-grid">
+              <div class="java-chip"><strong>JRE 8</strong><span>MC 1.8 – 1.16</span></div>
+              <div class="java-chip"><strong>JRE 17</strong><span>MC 1.17 – 1.20.4</span></div>
+              <div class="java-chip"><strong>JRE 21</strong><span>MC 1.20.5 – 1.21.x</span></div>
+              <div class="java-chip"><strong>JRE 25</strong><span>MC 26.x</span></div>
             </div>
           </article>
         </div>
 
         <div class="req-footprint-grid">
-          <article class="req-card req-footprint-app">
-            <div class="req-foot-top">
+          <article class="req-card">
+            <div class="req-card-head">
               <h3 data-i18n="req.appTitle">Consumo de CraftDeck (App)</h3>
               <span class="req-pill req-pill-emerald">Go + Wails v2</span>
             </div>
             <div class="req-metrics-row">
               <div class="req-metric">
                 <span class="req-metric-label" data-i18n="req.appDiskLabel">Peso en disco</span>
-                <strong class="req-metric-val text-emerald">~15 MB</strong>
+                <strong class="req-metric-val req-val-emerald">5.6–16 MB</strong>
               </div>
               <div class="req-metric">
                 <span class="req-metric-label" data-i18n="req.appRamLabel">RAM en reposo</span>
-                <strong class="req-metric-val text-emerald">80–180 MB</strong>
+                <strong class="req-metric-val req-val-emerald">80–180 MB</strong>
               </div>
               <div class="req-metric">
                 <span class="req-metric-label" data-i18n="req.appCpuLabel">Uso de CPU</span>
-                <strong class="req-metric-val text-emerald">&lt; 2%</strong>
+                <strong class="req-metric-val req-val-emerald">&lt; 2%</strong>
               </div>
             </div>
             <div class="req-meter-track" aria-hidden="true">
               <div class="req-meter-fill req-meter-app"></div>
             </div>
-            <p class="req-foot-note" data-i18n="req.appNote">
-              Interfaz nativa con WebView2 sin el consumo pesado de Electron.
-            </p>
+            <p data-i18n="req.appNote">Interfaz nativa sobre WebView2 / WebKitGTK sin el consumo pesado de Electron.</p>
           </article>
 
-          <article class="req-card req-footprint-srv">
-            <div class="req-foot-top">
-              <h3 data-i18n="req.srvTitle">Consumo del Servidor Minecraft</h3>
-              <span class="req-pill req-pill-amber" data-i18n="req.srvBadge">Carga real</span>
+          <article class="req-card">
+            <div class="req-card-head">
+              <h3 data-i18n="req.srvTitle">Carga del Servidor Minecraft (Java)</h3>
+              <span class="req-pill req-pill-amber" data-i18n="req.srvBadge">Configurable</span>
             </div>
             <div class="req-metrics-row">
               <div class="req-metric">
@@ -592,8 +1230,8 @@
             <div class="req-meter-track" aria-hidden="true">
               <div class="req-meter-fill req-meter-srv"></div>
             </div>
-            <p class="req-foot-note" data-i18n="req.srvNote">
-              Quien consume la RAM y CPU de tu PC es Java ejecutando el mundo, jugadores, plugins y mods (con preset Aikar's Flags incluido).
+            <p data-i18n="req.srvNote">
+              Incluye preset Aikar's Flags para optimizar la recolección de basura en Java según la carga real de tu mundo.
             </p>
           </article>
         </div>
@@ -601,11 +1239,11 @@
         <div class="req-tiers-grid">
           <article class="req-tier">
             <div class="req-tier-top">
-              <span class="req-tier-ram req-ram-basic">8 GB RAM</span>
-              <span class="req-tier-tag" data-i18n="req.t1Tag">Básico · Amigos</span>
+              <span class="req-tier-ram">8 GB RAM</span>
+              <span class="req-tier-tag" data-i18n="req.t1Tag">Mínimo / Amigos</span>
             </div>
             <h3 data-i18n="req.t1Title">Vanilla o Paper ligero</h3>
-            <p class="req-tier-use" data-i18n="req.t1Use">Ideal para partidas privadas de 2 a 5 jugadores sin muchos mods.</p>
+            <p class="req-tier-use" data-i18n="req.t1Use">Partidas privadas de 2 a 5 jugadores sin colecciones grandes de mods.</p>
             <ul class="req-tier-specs">
               <li data-i18n="req.t1S1">CPU de 4 núcleos</li>
               <li data-i18n="req.t1S2">2–3 GB asignados al servidor</li>
@@ -615,25 +1253,25 @@
 
           <article class="req-tier req-tier-featured">
             <div class="req-tier-top">
-              <span class="req-tier-ram req-ram-rec">16 GB RAM</span>
-              <span class="req-tier-tag req-tag-rec" data-i18n="req.t2Tag">Recomendado</span>
+              <span class="req-tier-ram">16 GB RAM</span>
+              <span class="req-tier-tag" data-i18n="req.t2Tag">Recomendado</span>
             </div>
-            <h3 data-i18n="req.t2Title">Host + Jugar en la misma PC</h3>
-            <p class="req-tier-use" data-i18n="req.t2Use">Para abrir servidor, jugar a la vez, usar plugins y Crossplay Bedrock fluido.</p>
+            <h3 data-i18n="req.t2Title">Host + jugar en la misma PC</h3>
+            <p class="req-tier-use" data-i18n="req.t2Use">Para abrir el servidor, jugar a la vez, usar plugins y Bedrock Crossplay fluido.</p>
             <ul class="req-tier-specs">
               <li data-i18n="req.t2S1">CPU de 6+ núcleos</li>
               <li data-i18n="req.t2S2">4–6 GB asignados al servidor</li>
-              <li data-i18n="req.t2S3">SSD obligatorio</li>
+              <li data-i18n="req.t2S3">SSD recomendado</li>
             </ul>
           </article>
 
           <article class="req-tier">
             <div class="req-tier-top">
-              <span class="req-tier-ram req-ram-heavy">32 GB RAM</span>
-              <span class="req-tier-tag req-tag-heavy" data-i18n="req.t3Tag">Pesado</span>
+              <span class="req-tier-ram">32 GB RAM</span>
+              <span class="req-tier-tag" data-i18n="req.t3Tag">Avanzado / Modpacks</span>
             </div>
-            <h3 data-i18n="req.t3Title">Modpacks e Híbridos</h3>
-            <p class="req-tier-use" data-i18n="req.t3Use">Arclight, Mohist, Forge o NeoForge con colecciones grandes de mods y +10 jugadores.</p>
+            <h3 data-i18n="req.t3Title">Modpacks e híbridos</h3>
+            <p class="req-tier-use" data-i18n="req.t3Use">Arclight, Mohist, Forge o NeoForge con modpacks exigentes y 10+ jugadores.</p>
             <ul class="req-tier-specs">
               <li data-i18n="req.t3S1">Buena CPU mononúcleo (single-core)</li>
               <li data-i18n="req.t3S2">6–10 GB con Aikar's Flags</li>
@@ -643,57 +1281,92 @@
         </div>
       </section>
 
-      <!-- Official Discord Community Section -->
-      <section id="community" class="section container">
-        <div class="community-card">
-          <div class="community-main">
-            <div class="community-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
-                <path
-                  d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"
-                />
-              </svg>
+      <!-- 7. Trust & Transparency -->
+      <section id="trust" class="section container reveal">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="trust.eyebrow">Confianza y transparencia</span>
+          <h2 class="section-title" data-i18n="trust.title">Código abierto, verificable y directo</h2>
+          <p class="section-desc" data-i18n="trust.desc">
+            Audita el código fuente, comprueba la firma SHA-256 de cada ejecutable y consulta las limitaciones actuales antes de instalar.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card">
+            <span class="req-pill req-pill-emerald">GNU GPLv3</span>
+            <h3 data-i18n="trust.osTitle">Open source y sin costes ocultos</h3>
+            <p data-i18n="trust.osDesc">
+              Todo el código fuente en Go, TypeScript, HTML y CSS es público bajo GNU GPLv3. La marca y assets visuales conservan sus derechos en TRADEMARK.md.
+            </p>
+            <div class="trust-links">
+              <a class="trust-link-chip" href="https://github.com/Th3Monarch/CraftDeck-V4" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="trust-link-chip" href="https://github.com/Th3Monarch/CraftDeck-V4/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="trust.licenseLink">Licencia GPLv3 ↗</a>
+              <a class="trust-link-chip" href="https://github.com/Th3Monarch/CraftDeck-V4/blob/main/TRADEMARK.md" target="_blank" rel="noopener noreferrer">TRADEMARK.md ↗</a>
             </div>
-            <div class="community-copy">
-              <span class="eyebrow" data-i18n="community.eyebrow">Comunidad oficial</span>
-              <h2 class="section-title" data-i18n="community.title">Únete al Discord oficial de CraftDeck</h2>
-              <p class="community-desc" data-i18n="community.desc">
-                Resuelve dudas sobre Minecraft y CraftDeck con nuestro asistente IA 24/7, abre tickets de soporte, comparte tus servidores y entérate antes que nadie de cada actualización.
-              </p>
-              <div class="community-chips">
-                <span class="community-chip" data-i18n="community.chipSupport">Soporte por tickets</span>
-                <span class="community-chip" data-i18n="community.chipAi">Asistente IA 24/7</span>
-                <span class="community-chip" data-i18n="community.chipUpdates">Novedades y betas</span>
+          </article>
+
+          <article class="trust-card">
+            <span class="req-pill req-pill-cyan" data-i18n="trust.docsBadge">Documentación y releases</span>
+            <h3 data-i18n="trust.docsTitle">Historial y guías oficiales</h3>
+            <p data-i18n="trust.docsDesc">
+              Consulta el README técnico, el registro de cambios completo y los archivos SHA256SUMS.txt publicados en cada versión.
+            </p>
+            <div class="trust-links">
+              <a class="trust-link-chip" href="https://github.com/Th3Monarch/CraftDeck-V4#readme" target="_blank" rel="noopener noreferrer" data-i18n="trust.readmeLink">Documentación ↗</a>
+              <a class="trust-link-chip" href="https://github.com/Th3Monarch/CraftDeck-V4/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md ↗</a>
+              <a class="trust-link-chip" href="https://github.com/Th3Monarch/CraftDeck-V4/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md ↗</a>
+              <a class="trust-link-chip" href="#releases" data-i18n="trust.historyLink">Ver releases</a>
+            </div>
+          </article>
+
+          <article class="trust-card trust-card-amber">
+            <span class="req-pill req-pill-amber" data-i18n="trust.betaBadge">Limitaciones beta</span>
+            <h3 data-i18n="trust.betaTitle">Fase de pruebas activa</h3>
+            <p data-i18n="trust.betaDesc">
+              Puede presentar fallos puntuales en versiones experimentales de Minecraft o plugins recién actualizados. En GNOME sin AppIndicator pide confirmación al cerrar servidores activos; en Linux requiere libgtk-3-0 y libwebkit2gtk-4.1-0.
+            </p>
+            <div class="trust-links">
+              <a class="trust-link-chip" href="https://github.com/Th3Monarch/CraftDeck-V4/issues" target="_blank" rel="noopener noreferrer" data-i18n="trust.issuesLink">GitHub Issues ↗</a>
+              <a class="trust-link-chip" href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive SHA-256 Verification Box -->
+        <div class="verify-box">
+          <div class="verify-head">
+            <div class="verify-title-group">
+              <span class="verify-title" data-i18n="verify.title">Verificar integridad SHA-256</span>
+              <div class="verify-tabs" role="tablist" aria-label="Comando por sistema operativo">
+                <button id="verify-tab-windows" class="verify-tab" type="button" role="tab" aria-selected="true" data-verify-tab="windows">PowerShell</button>
+                <button id="verify-tab-linux" class="verify-tab" type="button" role="tab" aria-selected="false" data-verify-tab="linux">Linux</button>
               </div>
             </div>
+            <div class="footer-actions">
+              <a
+                id="verify-sums-link"
+                class="chip-btn"
+                href="https://github.com/Th3Monarch/CraftDeck-V4/releases/download/v4.1.0/SHA256SUMS.txt"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SHA256SUMS.txt ↗
+              </a>
+              <button id="copy-ps-btn" class="chip-btn" type="button" data-i18n="verify.copy">Copiar comando</button>
+            </div>
           </div>
-          <div class="community-cta">
-            <a
-              class="btn-discord btn-lg"
-              href="https://discord.gg/Mw46Dmacma"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"
-                />
-              </svg>
-              <span data-i18n="community.cta">Unirse a Discord</span>
-            </a>
-          </div>
+          <pre class="verify-code"><code id="ps-verify-cmd">Get-FileHash ".\CraftDeck-Setup-v4.1.0.exe" -Algorithm SHA256</code></pre>
         </div>
       </section>
 
-      <!-- Live GitHub Releases List -->
-      <section id="releases" class="section container">
+      <!-- Changelog & Live GitHub Releases Archive -->
+      <section id="releases" class="section container reveal">
         <div class="section-head section-head-row">
           <div>
             <span class="eyebrow" data-i18n="releases.eyebrow">Sincronizado con GitHub Releases</span>
-            <h2 class="section-title" data-i18n="releases.title">Historial de versiones y ejecutables</h2>
+            <h2 class="section-title" data-i18n="releases.title">Changelog y descargas oficiales</h2>
           </div>
           <a
-            id="all-releases-link"
             class="btn-secondary"
             href="https://github.com/Th3Monarch/CraftDeck-V4/releases"
             target="_blank"
@@ -704,6 +1377,38 @@
           </a>
         </div>
 
+        <!-- Verified v4.1.0 Highlights (from commit b89522e) -->
+        <div id="v410-highlights" class="whatsnew-grid">
+          <article class="whatsnew-card">
+            <span class="req-pill req-pill-cyan" data-i18n="wn.c1Badge">0 MB RAM</span>
+            <h3 data-i18n="wn.c1Title">Asistente IA y acciones 1-clic</h3>
+            <p data-i18n="wn.c1Desc">
+              7 modelos en Cloudflare Workers AI (Llama 4 Scout 17B por defecto), 8 acciones con confirmación 1-clic, Guía Instantánea offline y soporte opcional Ollama/LM Studio (127.0.0.1).
+            </p>
+          </article>
+          <article class="whatsnew-card">
+            <span class="req-pill req-pill-emerald" data-i18n="wn.c2Badge">989 claves</span>
+            <h3 data-i18n="wn.c2Title">5 idiomas e instalador multilenguaje</h3>
+            <p data-i18n="wn.c2Desc">
+              Interfaz traducida al 100% en ES, EN, PT, FR y DE. Setup NSIS multilenguaje en Windows y detección automática de idioma ($LANG en Linux) en el primer arranque.
+            </p>
+          </article>
+          <article class="whatsnew-card">
+            <span class="req-pill req-pill-discord" data-i18n="wn.c3Badge">OAuth2 PKCE</span>
+            <h3 data-i18n="wn.c3Title">Discord Login y Rich Presence nativo</h3>
+            <p data-i18n="wn.c3Desc">
+              Inicio de sesión seguro sin guardar tokens en disco y Rich Presence nativo por IPC (Windows Named Pipe / Linux Unix Socket, incl. Flatpak y Snap) sin exponer IPs.
+            </p>
+          </article>
+          <article class="whatsnew-card">
+            <span class="req-pill req-pill-amber" data-i18n="wn.c4Badge">Fix v4.1.0</span>
+            <h3 data-i18n="wn.c4Title">Modpacks multi-versión y comunidad</h3>
+            <p data-i18n="wn.c4Desc">
+              Selector explícito de versión de Minecraft para Modrinth y CurseForge (loader + mc → mc → loader → todas) con re-verificación de Java y enlaces oficiales de redes sociales.
+            </p>
+          </article>
+        </div>
+
         <div id="releases-list" class="releases-list">
           <div class="release-skeleton">
             <div class="skel-bar skel-w-40"></div>
@@ -711,74 +1416,223 @@
             <div class="skel-bar skel-w-60"></div>
           </div>
         </div>
+      </section>
 
-        <!-- PowerShell SHA-256 Verification Tip -->
-        <div class="verify-box">
-          <div class="verify-head">
-            <span class="verify-title" data-i18n="verify.title">Verificar integridad del ejecutable (PowerShell)</span>
-            <button id="copy-ps-btn" class="chip-btn" type="button" data-i18n="verify.copy">Copiar comando</button>
+      <!-- 8. Interactive FAQ -->
+      <section id="faq" class="section container reveal">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="faq.eyebrow">Preguntas frecuentes</span>
+          <h2 class="section-title" data-i18n="faq.title">Resolvemos tus dudas</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item" data-open="true">
+            <button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-a1">
+              <span data-i18n="faq.q1">¿Qué es CraftDeck?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="faq-a1" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faq.a1">
+                  CraftDeck es una aplicación de escritorio nativa construida con Go, Wails v2 y TypeScript para crear, configurar, personalizar y administrar servidores locales de Minecraft desde una sola interfaz, sin archivos .bat ni Electron pesado.
+                </p>
+              </div>
+            </div>
           </div>
-          <pre class="verify-code"><code id="ps-verify-cmd">Get-FileHash ".\CraftDeck V4.0.3.exe" -Algorithm SHA256</code></pre>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-a2">
+              <span data-i18n="faq.q2">¿CraftDeck es gratis?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="faq-a2" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faq.a2">
+                  Sí. Es 100% gratuito y de código abierto bajo la licencia GNU GPLv3. Todas las descargas oficiales están disponibles directamente en GitHub Releases sin suscripciones ni pagos ocultos.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-a3">
+              <span data-i18n="faq.q3">¿Necesito conocimientos técnicos?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="faq-a3" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faq.a3">
+                  No. El asistente guiado de 3 pasos te ayuda a elegir motor, versión y RAM, descarga el Java portable correcto de Adoptium automáticamente y prepara el servidor por ti. También incluye un Asistente IA con acciones confirmables en 1 clic.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-a4">
+              <span data-i18n="faq.q4">¿Puedo instalar mods y plugins?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="faq-a4" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faq.a4">
+                  Sí. CraftDeck integra Modrinth v2 y CurseForge para instalar mods, plugins, modpacks y datapacks. En servidores híbridos como Arclight o Mohist ofrece un selector dual de Mods y Plugins con verificación SHA-512 y resolución de dependencias.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-a5">
+              <span data-i18n="faq.q5">¿Pueden conectarse jugadores de Java y Bedrock?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="faq-a5" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faq.a5">
+                  Sí. Desde la pestaña de Plugins puedes instalar GeyserMC y Floodgate oficiales en 1 clic (con verificación SHA-256) y preparar el puerto UDP 19132 para que jugadores de PC, móvil y consola entren a tu servidor Java.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-a6">
+              <span data-i18n="faq.q6">¿Puedo gestionar un servidor sin hosting externo?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="faq-a6" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faq.a6">
+                  Sí. Tu servidor corre localmente en tu propia PC. Para compartirlo con amigos sin abrir puertos en el router puedes usar Pinggy.io integrado en Go puro, playit.gg, Tailscale o Radmin VPN, además de UPnP opcional.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-a7">
+              <span data-i18n="faq.q7">¿Qué sistemas operativos son compatibles?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="faq-a7" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faq.a7">
+                  Windows 10/11 (x64) está disponible como instalador Setup (NSIS) y binario portable (.exe). Linux (x86_64) está disponible en fase Beta como .AppImage universal y paquete .deb para Ubuntu, Debian y Linux Mint (requiere libgtk-3-0 y libwebkit2gtk-4.1-0).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-a8">
+              <span data-i18n="faq.q8">¿CraftDeck sigue en beta?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="faq-a8" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faq.a8">
+                  Sí. CraftDeck sigue en beta activa y recibe actualizaciones frecuentes, por lo que pueden aparecer errores puntuales o incompatibilidades con builds experimentales de Minecraft. Si encuentras un fallo, repórtalo en nuestro Discord o abriendo un Issue en GitHub.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Final CTA -->
+      <section id="get-started" class="section container reveal">
+        <div class="final-cta">
+          <span class="eyebrow" data-i18n="cta.eyebrow">Gratis · Open Source · GPLv3</span>
+          <h2 data-i18n="cta.title">Tu Próximo Mundo de Minecraft Empieza Aquí.</h2>
+          <p data-i18n="cta.desc">Todo lo que necesitas para administrar tu servidor de Minecraft, en un solo lugar.</p>
+          <div class="final-cta-actions">
+            <a href="#download-hub" class="btn-primary btn-lg" data-i18n="cta.btnPrimary">Obtener CraftDeck</a>
+            <a href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer" class="btn-discord btn-lg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
+              </svg>
+              <span data-i18n="cta.btnDiscord">Unirse a Discord</span>
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
+    <!-- 10. Footer -->
     <footer class="footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <img
-            src="assets/appicon-96.webp"
-            alt=""
-            aria-hidden="true"
-            width="28"
-            height="28"
-            loading="lazy"
-            decoding="async"
-            class="brand-icon"
-          />
-          <span><strong>CraftDeck</strong> · GNU GPLv3 · Go + Wails v2</span>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="#top" class="footer-brand">
+              <img src="assets/appicon-96.webp" alt="Logotipo de CraftDeck" width="28" height="28" loading="lazy" decoding="async" class="brand-icon" />
+              <span class="brand-name">CraftDeck</span>
+              <span id="footer-version-badge" class="version-pill">v4.1.0</span>
+            </a>
+            <p class="footer-tagline" data-i18n="footer.tagline">
+              Gestor local y open source de servidores Minecraft para Windows y Linux (Beta), construido con Go y Wails v2.
+            </p>
+            <div class="footer-socials">
+              <a class="social-link" href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" /></svg>
+              </a>
+              <a class="social-link" href="https://github.com/Th3Monarch/CraftDeck-V4" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" /></svg>
+              </a>
+              <a class="social-link" href="https://www.youtube.com/@craftdeckv4" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" /></svg>
+              </a>
+              <a class="social-link" href="https://www.tiktok.com/@craftdeck.v4" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.99a6.34 6.34 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.25 6.34 6.34 0 0 0 9.49 21.6a6.34 6.34 0 0 0 6.34-6.34V8.69a8.26 8.26 0 0 0 4.83 1.56V6.81a4.82 4.82 0 0 1-1.07-.12Z" /></svg>
+              </a>
+              <a class="social-link" href="https://www.instagram.com/craftdeckv4/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4.5" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footer.colProduct">Producto</h3>
+            <ul>
+              <li><a href="#download-hub" data-i18n="nav.download">Descargar</a></li>
+              <li><a href="#features" data-i18n="nav.features">Funciones</a></li>
+              <li><a href="#how-it-works" data-i18n="nav.how">Cómo funciona</a></li>
+              <li><a href="#engines" data-i18n="nav.engines">Motores</a></li>
+              <li><a href="#requirements" data-i18n="nav.requirements">Requisitos</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footer.colResources">Recursos</h3>
+            <ul>
+              <li><a href="https://github.com/Th3Monarch/CraftDeck-V4" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://github.com/Th3Monarch/CraftDeck-V4#readme" target="_blank" rel="noopener noreferrer" data-i18n="nav.docs">Documentación</a></li>
+              <li><a href="#releases" data-i18n="nav.changelog">Changelog</a></li>
+              <li><a href="https://github.com/Th3Monarch/CraftDeck-V4/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issues">Reportar un bug</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footer.colLegal">Legal y contacto</h3>
+            <ul>
+              <li><a href="privacidad.html" data-i18n="footer.privacy">Política de privacidad</a></li>
+              <li><a href="terminos.html" data-i18n="footer.terms">Términos de uso</a></li>
+              <li><button type="button" class="footer-link-btn" data-open-cookie-settings data-i18n="footer.cookies">Preferencias de cookies</button></li>
+              <li><a href="mailto:craftdeckv4@gmail.com">craftdeckv4@gmail.com</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-links">
-          <a
-            href="https://discord.gg/Mw46Dmacma"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="footer.discord"
-          >
-            Discord
-          </a>
-          <a
-            href="https://github.com/Th3Monarch/CraftDeck-V4"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="footer.repo"
-          >
-            Repositorio
-          </a>
-          <a
-            href="https://github.com/Th3Monarch/CraftDeck-V4/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Releases
-          </a>
-          <a
-            href="https://github.com/Th3Monarch/CraftDeck-V4/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="footer.issues"
-          >
-            Reportar un bug
-          </a>
-          <a href="privacidad.html" data-i18n="footer.privacy">Privacidad</a>
-          <a href="terminos.html" data-i18n="footer.terms">Términos</a>
-          <button type="button" class="footer-link-btn" data-open-cookie-settings data-i18n="footer.cookies">
-            Cookies
-          </button>
+
+        <div class="footer-bottom">
+          <div class="footer-bottom-row">
+            <span>© 2026 Manuel Guia (Th3Monarch) · GNU GPLv3</span>
+            <span>craftdeck-minecraft.vercel.app</span>
+          </div>
+          <p class="footer-disclaimer" data-i18n="footer.mojang">
+            No es un producto oficial de Minecraft. No aprobado ni asociado con Mojang AB ni Microsoft.
+          </p>
         </div>
-      </div>
-      <div class="container footer-disclaimer" data-i18n="footer.mojang">
-        No es un producto oficial de Minecraft. No aprobado ni asociado con Mojang AB ni Microsoft.
       </div>
     </footer>
 
