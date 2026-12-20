@@ -11,11 +11,21 @@ const MAX_MSG_CHARS = 1500;
 const MAX_CONTEXT_CHARS = 5200;
 const UPSTREAM_TIMEOUT_MS = 16_000;
 const TOTAL_BUDGET_MS = 38_000;
+const BLOCKED_FREE_MODELS = new Set([
+  'google/gemma-4-26b-a4b-it:free',
+  'google/gemma-4-31b-it:free',
+  'prime-intellect/intellect-4:free',
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'recursive/flint-v1.1:free',
+  'scaledown/toolcall:free',
+  'scaledown/toolcall-fast:free',
+]);
 const FALLBACK_FREE_MODELS = [
   DEFAULT_FREE_MODEL,
-  'google/gemma-4-31b-it:free',
-  'nvidia/nemotron-3.5-lightning:free',
   'z-ai/glm-5.3:free',
+  'nvidia/nemotron-3.5-super-vl:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'liquid/lfm-3-1.7b:free',
 ];
 
 // In-memory sliding-window rate limits per Vercel warm instance
@@ -126,7 +136,7 @@ async function handleListModels(res) {
 
     for (const item of list) {
       const id = item && typeof item.id === 'string' ? item.id.trim() : '';
-      if (!isAllowedFreeModel(id) || seen.has(id)) continue;
+      if (!isAllowedFreeModel(id) || BLOCKED_FREE_MODELS.has(id) || seen.has(id)) continue;
       seen.add(id);
       models.push({
         id,
@@ -367,10 +377,11 @@ module.exports = async function handler(req, res) {
   const systemMessage = { role: 'system', content: buildSystemMessage(lang, body.systemContext) };
   const upstreamMessages = [systemMessage, ...cleanMessages];
 
+  const effectiveModel = BLOCKED_FREE_MODELS.has(requestedModel) ? DEFAULT_FREE_MODEL : requestedModel;
   const seenModels = new Set();
   const modelsToTry = [];
-  for (const candidate of [requestedModel, ...FALLBACK_FREE_MODELS]) {
-    if (!candidate || seenModels.has(candidate)) continue;
+  for (const candidate of [effectiveModel, ...FALLBACK_FREE_MODELS]) {
+    if (!candidate || BLOCKED_FREE_MODELS.has(candidate) || seenModels.has(candidate)) continue;
     seenModels.add(candidate);
     modelsToTry.push(candidate);
     if (modelsToTry.length >= 3) break;
