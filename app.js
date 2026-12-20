@@ -28,6 +28,8 @@ const TRANSLATIONS = {
     'download.portable': 'Portable sin instalador',
     'download.btnPrimary': 'Descargar ejecutable (.exe)',
     'download.btnPortable': 'Versión Portable (.exe)',
+    'download.btnLinuxAppImage': 'Linux (.AppImage)',
+    'download.btnLinuxDeb': 'Linux (.deb)',
     'download.btnReleases': 'Ver Releases en GitHub',
     'download.btnAll': 'Todas las versiones',
     'download.sourceLabel': 'Fuente oficial:',
@@ -72,13 +74,13 @@ const TRANSLATIONS = {
     'req.reportDiscord': 'Reportar en Discord ↗',
     'req.reportGithub': 'Abrir Issue en GitHub ↗',
     'req.osBadge': 'Sistemas operativos',
-    'req.osTitle': 'Disponible en Windows · Linux en desarrollo',
+    'req.osTitle': 'Disponible en Windows y Linux (x86_64)',
     'req.winName': 'Windows 10 / 11 (x64)',
-    'req.winDesc': 'Ejecutable .exe nativo portable (WebView2)',
+    'req.winDesc': 'Instalador NSIS y ejecutable portable (.exe · WebView2)',
     'req.winStatus': 'Disponible',
-    'req.linuxName': 'Linux (x64)',
-    'req.linuxDesc': 'Base Go multiplataforma en adaptación nativa',
-    'req.linuxStatus': 'En desarrollo',
+    'req.linuxName': 'Linux (x86_64)',
+    'req.linuxDesc': 'Paquete universal .AppImage (auto-actualizable) y .deb para Ubuntu/Debian/Mint',
+    'req.linuxStatus': 'Beta disponible',
     'req.appTitle': 'Consumo de CraftDeck (App)',
     'req.appDiskLabel': 'Peso en disco',
     'req.appRamLabel': 'RAM en reposo',
@@ -134,6 +136,8 @@ const TRANSLATIONS = {
     'dyn.downloadsCount': '{count} descargas',
     'dyn.downloadDirect': 'Descargar {name}',
     'dyn.downloadPortable': 'Portable ({size})',
+    'dyn.downloadLinuxAppImage': 'Linux AppImage ({size})',
+    'dyn.downloadLinuxDeb': 'Linux .deb ({size})',
     'dyn.noReleasesPill': 'Esperando primera publicación en GitHub Releases',
     'dyn.noReleasesNotice':
       'Aún no hay un Release público en {owner}/{repo} (o el repositorio es privado). En cuanto publiques un tag (por ejemplo v4.0.0) en modo público, esta página detectará automáticamente el ejecutable .exe aquí.',
@@ -165,6 +169,8 @@ const TRANSLATIONS = {
     'download.portable': 'Portable · No installer needed',
     'download.btnPrimary': 'Download executable (.exe)',
     'download.btnPortable': 'Portable version (.exe)',
+    'download.btnLinuxAppImage': 'Linux (.AppImage)',
+    'download.btnLinuxDeb': 'Linux (.deb)',
     'download.btnReleases': 'Open GitHub Releases',
     'download.btnAll': 'All releases',
     'download.sourceLabel': 'Official source:',
@@ -213,9 +219,9 @@ const TRANSLATIONS = {
     'req.winName': 'Windows 10 / 11 (x64)',
     'req.winDesc': 'Portable native .exe executable (WebView2)',
     'req.winStatus': 'Available',
-    'req.linuxName': 'Linux (x64)',
-    'req.linuxDesc': 'Cross-platform Go foundation under native adaptation',
-    'req.linuxStatus': 'In development',
+    'req.linuxName': 'Linux (x86_64)',
+    'req.linuxDesc': 'Universal .AppImage (auto-updating) and .deb package for Ubuntu/Debian/Mint',
+    'req.linuxStatus': 'Beta available',
     'req.appTitle': 'CraftDeck App Footprint',
     'req.appDiskLabel': 'Binary size',
     'req.appRamLabel': 'Idle RAM',
@@ -271,6 +277,8 @@ const TRANSLATIONS = {
     'dyn.downloadsCount': '{count} downloads',
     'dyn.downloadDirect': 'Download {name}',
     'dyn.downloadPortable': 'Portable ({size})',
+    'dyn.downloadLinuxAppImage': 'Linux AppImage ({size})',
+    'dyn.downloadLinuxDeb': 'Linux .deb ({size})',
     'dyn.noReleasesPill': 'Waiting for first public GitHub Release',
     'dyn.noReleasesNotice':
       'No public release was found yet for {owner}/{repo} (or the repo is currently private). Once you publish a public tag (e.g. v4.0.0), this page will automatically surface the .exe download here.',
@@ -359,6 +367,16 @@ function pickPortableAsset(assets, primary) {
   const exes = assets.filter((a) => /\.exe$/i.test(a.name) && (!primary || a.name !== primary.name));
   if (exes.length === 0) return null;
   return exes.find((a) => /portable/i.test(a.name)) || exes.find((a) => /craftdeck/i.test(a.name)) || exes[0];
+}
+
+function pickLinuxAppImageAsset(assets) {
+  if (!Array.isArray(assets) || assets.length === 0) return null;
+  return assets.find((a) => /\.appimage$/i.test(a.name) && !/(arm64|aarch64)/i.test(a.name)) || null;
+}
+
+function pickLinuxDebAsset(assets) {
+  if (!Array.isArray(assets) || assets.length === 0) return null;
+  return assets.find((a) => /\.deb$/i.test(a.name) && !/(arm64|aarch64)/i.test(a.name)) || null;
 }
 
 function extractSha256FromBody(body) {
@@ -678,6 +696,8 @@ function renderReleases(releases) {
   const latest = valid.find((r) => !r.prerelease) || valid[0];
   const primaryAsset = pickPrimaryAsset(latest.assets);
   const portableAsset = pickPortableAsset(latest.assets, primaryAsset);
+  const linuxAppImage = pickLinuxAppImageAsset(latest.assets);
+  const linuxDeb = pickLinuxDebAsset(latest.assets);
 
   const navBadge = document.getElementById('nav-version-badge');
   const statusText = document.getElementById('release-status-text');
@@ -728,6 +748,30 @@ function renderReleases(releases) {
       portableBtn.classList.remove('hidden');
     } else {
       portableBtn.classList.add('hidden');
+    }
+  }
+
+  const linuxAppImageBtn = document.getElementById('linux-appimage-btn');
+  const linuxAppImageLabel = document.getElementById('linux-appimage-label');
+  if (linuxAppImageBtn && linuxAppImageLabel) {
+    if (linuxAppImage) {
+      linuxAppImageBtn.href = linuxAppImage.browser_download_url;
+      linuxAppImageLabel.textContent = t('dyn.downloadLinuxAppImage', { size: formatBytes(linuxAppImage.size) });
+      linuxAppImageBtn.classList.remove('hidden');
+    } else {
+      linuxAppImageBtn.classList.add('hidden');
+    }
+  }
+
+  const linuxDebBtn = document.getElementById('linux-deb-btn');
+  const linuxDebLabel = document.getElementById('linux-deb-label');
+  if (linuxDebBtn && linuxDebLabel) {
+    if (linuxDeb) {
+      linuxDebBtn.href = linuxDeb.browser_download_url;
+      linuxDebLabel.textContent = t('dyn.downloadLinuxDeb', { size: formatBytes(linuxDeb.size) });
+      linuxDebBtn.classList.remove('hidden');
+    } else {
+      linuxDebBtn.classList.add('hidden');
     }
   }
 
