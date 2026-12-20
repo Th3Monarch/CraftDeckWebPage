@@ -460,8 +460,104 @@ body.drawer-open .navbar {
   font-size: 0.78rem;
   font-weight: 600;
   border-color: var(--border-default);
-  min-width: 44px;
+  min-width: 62px;
   height: 36px;
+  padding: 0 10px;
+  gap: 5px;
+}
+
+.lang-picker {
+  position: relative;
+}
+
+.lang-chevron {
+  transition: transform 0.16s ease;
+  opacity: 0.75;
+}
+
+#lang-toggle[aria-expanded="true"] .lang-chevron {
+  transform: rotate(180deg);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 158px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: rgba(18, 22, 31, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-xs);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.lang-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.lang-option[aria-selected="true"] {
+  background: var(--emerald-soft);
+  color: var(--emerald-300);
+  border: 1px solid var(--emerald-border);
+  padding: 8px 10px;
+}
+
+.lang-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  width: 24px;
+  color: var(--text-tertiary);
+}
+
+.lang-option[aria-selected="true"] .lang-code {
+  color: var(--emerald-400);
+}
+
+.mobile-lang-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mobile-lang-pill {
+  height: 40px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.mobile-lang-pill[aria-pressed="true"] {
+  color: var(--emerald-300);
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
 }
 
 .btn-discord {
@@ -2711,9 +2807,13 @@ html.js-ready .reveal.is-visible {
     gap: 6px;
   }
   .btn-lang {
-    min-width: 38px;
+    min-width: 56px;
     height: 38px;
-    padding: 0 8px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .btn-lang svg:first-child {
+    display: none;
   }
   .mobile-menu-btn {
     width: 38px;

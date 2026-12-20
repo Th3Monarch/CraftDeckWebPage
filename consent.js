@@ -39,10 +39,13 @@ function loadAnalyticsIfPermitted() {
   document.head.appendChild(script);
 }
 
+const SUPPORTED_CONSENT_LANGS = ['es', 'en', 'pt', 'fr', 'de'];
+
 function getLang() {
-  const saved = localStorage.getItem('craftdeck-web-lang');
-  if (saved === 'en' || saved === 'es') return saved;
-  return document.documentElement.lang === 'en' ? 'en' : 'es';
+  const saved = (localStorage.getItem('craftdeck-web-lang') || '').trim().toLowerCase().slice(0, 2);
+  if (SUPPORTED_CONSENT_LANGS.includes(saved)) return saved;
+  const htmlLang = (document.documentElement.lang || '').trim().toLowerCase().slice(0, 2);
+  return SUPPORTED_CONSENT_LANGS.includes(htmlLang) ? htmlLang : 'es';
 }
 
 function copyFor(lang) {
@@ -53,6 +56,33 @@ function copyFor(lang) {
       policy: 'Privacy policy',
       reject: 'Reject',
       accept: 'Accept',
+    };
+  }
+  if (lang === 'pt') {
+    return {
+      title: 'Preferências de cookies e análise',
+      body: 'Usamos apenas armazenamento essencial do navegador para lembrar seu idioma. A análise opcional só é carregada se você clicar em Aceitar.',
+      policy: 'Política de privacidade',
+      reject: 'Rejeitar',
+      accept: 'Aceitar',
+    };
+  }
+  if (lang === 'fr') {
+    return {
+      title: 'Préférences de cookies et d’analyse',
+      body: 'Nous utilisons uniquement le stockage essentiel du navigateur pour mémoriser votre langue. L’analyse optionnelle ne se charge que si vous cliquez sur Accepter.',
+      policy: 'Politique de confidentialité',
+      reject: 'Refuser',
+      accept: 'Accepter',
+    };
+  }
+  if (lang === 'de') {
+    return {
+      title: 'Cookie- und Analyse-Einstellungen',
+      body: 'Wir nutzen nur notwendigen Browser-Speicher für deine Sprachwahl. Optionale Nutzungsanalysen werden erst geladen, wenn du auf Akzeptieren klickst.',
+      policy: 'Datenschutzerklärung',
+      reject: 'Ablehnen',
+      accept: 'Akzeptieren',
     };
   }
   return {
