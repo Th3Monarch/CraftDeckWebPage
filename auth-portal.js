@@ -185,6 +185,7 @@ async function setupLoginPage() {
   let mfaChallengeActive = false;
   let handoffDispatched = false;
   let activeMfaFactorId = '';
+  let justSignedUp = false;
 
   const loginPrimaryPanel = $('login-primary-panel');
   const mfaChallengeForm = $('form-mfa-challenge');
@@ -207,7 +208,7 @@ async function setupLoginPage() {
       submitDesktopHandoff(session, activeHandoff);
       return;
     }
-    window.location.replace('/account');
+    window.location.replace(justSignedUp ? '/account?welcome=2fa' : '/account');
   };
 
   const handleAuthenticated = async (session) => {
@@ -428,6 +429,7 @@ async function setupLoginPage() {
         });
         if (error) throw error;
         if (data && data.session) {
+          justSignedUp = true;
           handleAuthenticated(data.session);
         } else {
           setBanner('auth-status', 'Cuenta creada. Revisa tu correo para confirmarla e iniciar sesión.', 'ok');
@@ -538,6 +540,70 @@ async function setupAccountPage() {
   const mfaDisableStepupForm = $('form-mfa-disable-stepup');
   const mfaDisableCodeInput = $('mfa-disable-code');
 
+  const mfaWelcomeModal = $('mfa-welcome-modal');
+  const mfaWelcomeEnableBtn = $('btn-mfa-welcome-enable');
+  const mfaWelcomeLaterBtn = $('btn-mfa-welcome-later');
+  const mfaCardEl = $('card-mfa');
+  const mfaDismissKey = `craftdeck_mfa_prompt_dismissed_${user.id}`;
+  let welcomeModalChecked = false;
+
+  const isMfaPromptDismissed = () => {
+    try {
+      return localStorage.getItem(mfaDismissKey) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  const dismissMfaPrompt = () => {
+    try {
+      localStorage.setItem(mfaDismissKey, '1');
+    } catch {
+      // ignore storage errors
+    }
+    mfaWelcomeModal?.classList.add('hidden');
+  };
+
+  const shouldPromptNewAccountMfa = (hasVerifiedMfa) => {
+    if (hasVerifiedMfa || isMfaPromptDismissed()) return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('welcome') === '2fa') return true;
+    const createdAtMs = Date.parse(String(user.created_at || ''));
+    if (!Number.isNaN(createdAtMs)) {
+      const ageMs = Date.now() - createdAtMs;
+      if (ageMs >= 0 && ageMs <= 15 * 60 * 1000) return true;
+    }
+    return false;
+  };
+
+  const stripWelcomeQuery = () => {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('welcome')) {
+        url.searchParams.delete('welcome');
+        const nextSearch = url.searchParams.toString();
+        window.history.replaceState({}, '', url.pathname + (nextSearch ? `?${nextSearch}` : '') + url.hash);
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  mfaWelcomeLaterBtn?.addEventListener('click', dismissMfaPrompt);
+  mfaWelcomeModal?.addEventListener('click', (ev) => {
+    if (ev.target === mfaWelcomeModal) dismissMfaPrompt();
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && mfaWelcomeModal && !mfaWelcomeModal.classList.contains('hidden')) {
+      dismissMfaPrompt();
+    }
+  });
+  mfaWelcomeEnableBtn?.addEventListener('click', () => {
+    dismissMfaPrompt();
+    mfaCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    mfaStartBtn?.click();
+  });
+
   const loadMfaStatus = async () => {
     try {
       const { data: factors, error } = await supabase.auth.mfa.listFactors();
@@ -558,6 +624,7 @@ async function setupAccountPage() {
         mfaActivePanel?.classList.remove('hidden');
         mfaDisableStepupForm?.classList.add('hidden');
         mfaDisableBtn?.classList.remove('hidden');
+        mfaWelcomeModal?.classList.add('hidden');
       } else {
         if (mfaStatusChip) {
           mfaStatusChip.textContent = 'Desactivada';
@@ -567,6 +634,14 @@ async function setupAccountPage() {
         mfaStartBtn?.classList.remove('hidden');
         mfaActivePanel?.classList.add('hidden');
         mfaDisableStepupForm?.classList.add('hidden');
+        if (!welcomeModalChecked) {
+          welcomeModalChecked = true;
+          if (shouldPromptNewAccountMfa(false)) {
+            stripWelcomeQuery();
+            mfaWelcomeModal?.classList.remove('hidden');
+            window.setTimeout(() => mfaWelcomeEnableBtn?.focus(), 60);
+          }
+        }
       }
       if (currentProfile) renderBadges($('acc-badges'), currentProfile, Boolean(verifiedMfaFactorId));
     } catch {

@@ -128,7 +128,7 @@
             </button>
           </section>
 
-          <section class="account-card">
+          <section id="card-mfa" class="account-card">
             <h2>Autenticación en 2 pasos (2FA)</h2>
             <p>Protege tu cuenta gratis con Google Authenticator, Authy o 1Password (TOTP).</p>
             <div class="mfa-status-row">
@@ -205,6 +205,32 @@
         </div>
       </div>
     </main>
+
+    <div id="mfa-welcome-modal" class="mfa-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mfa-welcome-title">
+      <div class="mfa-modal-card">
+        <div class="mfa-modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <span class="badge-chip badge-chip--emerald">¡Cuenta creada con éxito!</span>
+        <h2 id="mfa-welcome-title">Protege tu Cuenta CraftDeck con 2FA</h2>
+        <p>
+          Activa la verificación en 2 pasos gratis con <strong>Google Authenticator</strong>,
+          <strong>Authy</strong> o <strong>1Password</strong> en menos de 1 minuto para mantener tu
+          perfil y tu sincronización en la nube protegidos.
+        </p>
+        <div class="mfa-modal-actions">
+          <button id="btn-mfa-welcome-enable" type="button" class="auth-submit">
+            Activar 2FA ahora
+          </button>
+          <button id="btn-mfa-welcome-later" type="button" class="btn-ghost btn-sm">
+            Más tarde
+          </button>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="auth-portal.js"></script>
   </body>
