@@ -403,7 +403,7 @@ async function setupLoginPage() {
       return;
     }
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${siteUrl}/account`,
+      redirectTo: `${siteUrl}/account?recovery=1`,
     });
     if (error) {
       setBanner('auth-status', error.message, 'err');
@@ -470,6 +470,10 @@ async function setupAccountPage() {
   } catch {
     // ignore MFA check error on initial load
   }
+
+  let recoveryMode =
+    new URLSearchParams(window.location.search).get('recovery') === '1' ||
+    window.location.hash.includes('type=recovery');
 
   const user = sessionData.session.user;
   $('acc-email').textContent = user.email || '';
@@ -565,7 +569,7 @@ async function setupAccountPage() {
   };
 
   const shouldPromptNewAccountMfa = (hasVerifiedMfa) => {
-    if (hasVerifiedMfa || isMfaPromptDismissed()) return false;
+    if (recoveryMode || hasVerifiedMfa || isMfaPromptDismissed()) return false;
     const params = new URLSearchParams(window.location.search);
     if (params.get('welcome') === '2fa') return true;
     const createdAtMs = Date.parse(String(user.created_at || ''));
@@ -808,6 +812,73 @@ async function setupAccountPage() {
   };
 
   await Promise.all([loadProfile(), loadSyncStatus(), loadMfaStatus()]);
+
+  // Password change & recovery flow
+  const pwCardEl = $('card-password');
+  const pwFormEl = $('form-change-password');
+  const pwNewInput = $('pw-new');
+  const pwConfirmInput = $('pw-new-confirm');
+  const pwSaveBtn = $('btn-pw-save');
+
+  const stripRecoveryQuery = () => {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('recovery')) {
+        url.searchParams.delete('recovery');
+        const nextSearch = url.searchParams.toString();
+        window.history.replaceState({}, '', url.pathname + (nextSearch ? `?${nextSearch}` : '') + url.hash);
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const activateRecoveryHighlight = () => {
+    recoveryMode = true;
+    mfaWelcomeModal?.classList.add('hidden');
+    stripRecoveryQuery();
+    setBanner('account-status', 'Enlace de recuperación verificado. Elige tu nueva contraseña abajo.', 'info');
+    pwCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => pwNewInput?.focus(), 120);
+  };
+
+  supabase.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      activateRecoveryHighlight();
+    }
+  });
+
+  if (recoveryMode) {
+    activateRecoveryHighlight();
+  }
+
+  pwFormEl?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    hideBanner('account-status');
+    const newPw = String(pwNewInput?.value || '');
+    const confirmPw = String(pwConfirmInput?.value || '');
+    if (newPw.length < 8) {
+      setBanner('account-status', 'La nueva contraseña debe tener al menos 8 caracteres.', 'warn');
+      return;
+    }
+    if (newPw !== confirmPw) {
+      setBanner('account-status', 'Las contraseñas no coinciden.', 'warn');
+      return;
+    }
+    if (pwSaveBtn) pwSaveBtn.disabled = true;
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPw });
+      if (error) throw error;
+      if (pwNewInput) pwNewInput.value = '';
+      if (pwConfirmInput) pwConfirmInput.value = '';
+      recoveryMode = false;
+      setBanner('account-status', 'Contraseña actualizada correctamente.', 'ok');
+    } catch (err) {
+      setBanner('account-status', err.message || 'No se pudo actualizar la contraseña.', 'err');
+    } finally {
+      if (pwSaveBtn) pwSaveBtn.disabled = false;
+    }
+  });
 
   // Update profile
   $('form-profile')?.addEventListener('submit', async (ev) => {
