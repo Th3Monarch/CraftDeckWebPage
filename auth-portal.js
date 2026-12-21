@@ -165,6 +165,22 @@ function renderBadges(container, profile, mfaEnabled = false) {
 }
 
 async function setupLoginPage() {
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('deleted') === '1') {
+      setBanner(
+        'auth-status',
+        'Tu Cuenta CraftDeck fue eliminada permanentemente. Puedes crear una nueva cuenta cuando quieras.',
+        'info',
+      );
+      url.searchParams.delete('deleted');
+      const nextSearch = url.searchParams.toString();
+      window.history.replaceState({}, '', url.pathname + (nextSearch ? `?${nextSearch}` : '') + url.hash);
+    }
+  } catch {
+    // ignore
+  }
+
   const handoff = captureDesktopHandoffParams();
   if (handoff) {
     const banner = $('desktop-handoff-banner');
@@ -1000,6 +1016,118 @@ async function setupAccountPage() {
   $('btn-sign-out')?.addEventListener('click', async () => {
     await supabase.auth.signOut();
     window.location.replace('/login');
+  });
+
+  // Self-service account deletion (Danger Zone)
+  const deleteOpenBtn = $('btn-delete-account-open');
+  const deleteModal = $('delete-account-modal');
+  const deleteForm = $('form-delete-account');
+  const deleteConfirmInput = $('delete-confirm-input');
+  const deleteConfirmBtn = $('btn-delete-account-confirm');
+  const deleteCancelBtn = $('btn-delete-account-cancel');
+  const deleteMfaGroup = $('delete-mfa-group');
+  const deleteMfaInput = $('delete-mfa-code');
+
+  const closeDeleteModal = () => {
+    deleteModal?.classList.add('hidden');
+    if (deleteConfirmInput) deleteConfirmInput.value = '';
+    if (deleteMfaInput) deleteMfaInput.value = '';
+    if (deleteConfirmBtn) deleteConfirmBtn.disabled = true;
+    hideBanner('delete-modal-status');
+  };
+
+  deleteOpenBtn?.addEventListener('click', async () => {
+    hideBanner('account-status');
+    hideBanner('delete-modal-status');
+    if (deleteConfirmInput) deleteConfirmInput.value = '';
+    if (deleteMfaInput) {
+      deleteMfaInput.value = '';
+      deleteMfaInput.required = false;
+    }
+    if (deleteConfirmBtn) deleteConfirmBtn.disabled = true;
+    deleteMfaGroup?.classList.add('hidden');
+
+    if (verifiedMfaFactorId) {
+      try {
+        const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (!aal || aal.currentLevel !== 'aal2') {
+          deleteMfaGroup?.classList.remove('hidden');
+          if (deleteMfaInput) deleteMfaInput.required = true;
+        }
+      } catch {
+        deleteMfaGroup?.classList.remove('hidden');
+        if (deleteMfaInput) deleteMfaInput.required = true;
+      }
+    }
+
+    deleteModal?.classList.remove('hidden');
+    window.setTimeout(() => deleteConfirmInput?.focus(), 60);
+  });
+
+  deleteConfirmInput?.addEventListener('input', () => {
+    const ok = String(deleteConfirmInput.value || '').trim().toUpperCase() === 'ELIMINAR';
+    if (deleteConfirmBtn) deleteConfirmBtn.disabled = !ok;
+  });
+
+  deleteCancelBtn?.addEventListener('click', closeDeleteModal);
+  deleteModal?.addEventListener('click', (ev) => {
+    if (ev.target === deleteModal) closeDeleteModal();
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && deleteModal && !deleteModal.classList.contains('hidden')) {
+      closeDeleteModal();
+    }
+  });
+
+  deleteForm?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    hideBanner('delete-modal-status');
+    if (String(deleteConfirmInput?.value || '').trim().toUpperCase() !== 'ELIMINAR') {
+      setBanner('delete-modal-status', 'Escribe exactamente ELIMINAR para confirmar.', 'warn');
+      return;
+    }
+
+    if (deleteConfirmBtn) deleteConfirmBtn.disabled = true;
+    try {
+      const mfaRequiredVisible = deleteMfaGroup && !deleteMfaGroup.classList.contains('hidden');
+      if (mfaRequiredVisible) {
+        const code = String(deleteMfaInput?.value || '').replace(/\s+/g, '');
+        if (!/^\d{6}$/.test(code) || !verifiedMfaFactorId) {
+          setBanner('delete-modal-status', 'Introduce un código 2FA válido de 6 dígitos.', 'warn');
+          return;
+        }
+        const { error: mfaErr } = await supabase.auth.mfa.challengeAndVerify({
+          factorId: verifiedMfaFactorId,
+          code,
+        });
+        if (mfaErr) throw mfaErr;
+      }
+
+      const { error } = await supabase.rpc('delete_my_account');
+      if (error) {
+        if (String(error.message || '').includes('MFA_REQUIRED')) {
+          deleteMfaGroup?.classList.remove('hidden');
+          if (deleteMfaInput) deleteMfaInput.required = true;
+          setBanner('delete-modal-status', 'Confirma con tu código 2FA de 6 dígitos para eliminar la cuenta.', 'warn');
+          window.setTimeout(() => deleteMfaInput?.focus(), 60);
+          return;
+        }
+        throw error;
+      }
+
+      try {
+        localStorage.removeItem(mfaDismissKey);
+      } catch {
+        // ignore
+      }
+      await supabase.auth.signOut({ scope: 'local' });
+      window.location.replace('/login?deleted=1');
+    } catch (err) {
+      setBanner('delete-modal-status', err.message || 'No se pudo eliminar la cuenta.', 'err');
+    } finally {
+      const ok = String(deleteConfirmInput?.value || '').trim().toUpperCase() === 'ELIMINAR';
+      if (deleteConfirmBtn) deleteConfirmBtn.disabled = !ok;
+    }
   });
 }
 

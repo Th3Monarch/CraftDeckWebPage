@@ -234,6 +234,17 @@
               </button>
             </form>
           </section>
+
+          <section id="card-danger-zone" class="account-card account-card--danger">
+            <h2>Eliminar cuenta</h2>
+            <p>
+              Elimina permanentemente tu perfil, la vinculación de Minecraft y tus preferencias
+              sincronizadas en la nube. <strong>Tus servidores y mundos locales en tu PC NO se borran.</strong>
+            </p>
+            <button id="btn-delete-account-open" type="button" class="btn-danger-outline">
+              Eliminar mi cuenta
+            </button>
+          </section>
         </div>
       </div>
     </main>
@@ -261,6 +272,59 @@
             Más tarde
           </button>
         </div>
+      </div>
+    </div>
+
+    <div id="delete-account-modal" class="mfa-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+      <div class="mfa-modal-card mfa-modal-card--danger">
+        <div class="mfa-modal-icon mfa-modal-icon--danger" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 9v4" />
+            <path d="M12 17h.01" />
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          </svg>
+        </div>
+        <span class="badge-chip badge-chip--danger">Acción irreversible</span>
+        <h2 id="delete-modal-title">¿Eliminar tu Cuenta CraftDeck?</h2>
+        <p>
+          Se borrarán de forma permanente tu perfil, tus badges, tu vínculo de Minecraft y las
+          preferencias sincronizadas en la nube. Tus servidores locales de Minecraft en tu PC seguirán intactos.
+        </p>
+        <div id="delete-modal-status" class="status-banner hidden" style="width: 100%;" role="alert"></div>
+        <form id="form-delete-account" class="auth-form" style="width: 100%; text-align: left;" autocomplete="off">
+          <div class="field">
+            <label for="delete-confirm-input">Escribe <strong>ELIMINAR</strong> para confirmar:</label>
+            <input
+              id="delete-confirm-input"
+              type="text"
+              placeholder="ELIMINAR"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <div id="delete-mfa-group" class="field hidden">
+            <label for="delete-mfa-code">Código 2FA de 6 dígitos (Google Authenticator)</label>
+            <input
+              id="delete-mfa-code"
+              class="mfa-code-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              placeholder="000000"
+              autocomplete="one-time-code"
+            />
+          </div>
+          <div class="mfa-modal-actions">
+            <button id="btn-delete-account-confirm" type="submit" class="btn-danger-solid" disabled>
+              Eliminar cuenta permanentemente
+            </button>
+            <button id="btn-delete-account-cancel" type="button" class="btn-ghost btn-sm">
+              Cancelar
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
