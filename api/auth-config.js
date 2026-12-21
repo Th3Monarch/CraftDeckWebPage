@@ -1,6 +1,8 @@
 'use strict';
 
 const ALLOWED_ORIGINS = new Set([
+  'https://craftdeck.space',
+  'https://www.craftdeck.space',
   'https://craftdeck-minecraft.vercel.app',
   'http://127.0.0.1:42891',
   'http://localhost:42891',
@@ -12,7 +14,7 @@ function applyCors(req, res) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   } else {
-    res.setHeader('Access-Control-Allow-Origin', 'https://craftdeck-minecraft.vercel.app');
+    res.setHeader('Access-Control-Allow-Origin', 'https://craftdeck.space');
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -39,7 +41,7 @@ module.exports = function handler(req, res) {
     configured,
     supabaseUrl: configured ? supabaseUrl : '',
     supabasePublishableKey: configured ? supabasePublishableKey : '',
-    siteUrl: 'https://craftdeck-minecraft.vercel.app',
+    siteUrl: 'https://craftdeck.space',
     providers: ['email', 'google', 'discord'],
   });
 };

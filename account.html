@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mi Cuenta — CraftDeck</title>
     <meta name="description" content="Administra tu perfil CraftDeck, vincula tu cuenta de Minecraft, gestiona el canal Beta y revisa tu sincronización en la nube." />
-    <link rel="canonical" href="https://craftdeck-minecraft.vercel.app/account" />
+    <link rel="canonical" href="https://craftdeck.space/account" />
     <meta name="theme-color" content="#090b0f" />
 
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -126,6 +126,81 @@
             <button id="btn-clear-sync" type="button" class="btn-danger-outline hidden">
               Borrar datos sincronizados
             </button>
+          </section>
+
+          <section class="account-card">
+            <h2>Autenticación en 2 pasos (2FA)</h2>
+            <p>Protege tu cuenta gratis con Google Authenticator, Authy o 1Password (TOTP).</p>
+            <div class="mfa-status-row">
+              <span id="mfa-status-chip" class="badge-chip">Desactivada</span>
+              <span id="mfa-status-text" style="font-size: 0.85rem; color: var(--text-secondary);">
+                Comprobando estado...
+              </span>
+            </div>
+
+            <button id="btn-mfa-start" type="button" class="auth-submit hidden">
+              Activar 2FA con Google Authenticator
+            </button>
+
+            <div id="mfa-enroll-panel" class="mfa-enroll-panel hidden">
+              <div class="mfa-qr-wrap">
+                <img id="mfa-qr-img" alt="Código QR 2FA" width="188" height="188" />
+              </div>
+              <div class="field">
+                <label>¿No puedes escanear el QR? Usa esta clave manual:</label>
+                <div class="mfa-secret-row">
+                  <code id="mfa-secret-code" class="mfa-secret-code"></code>
+                  <button id="btn-mfa-copy-secret" type="button" class="btn-secondary btn-sm">Copiar clave</button>
+                </div>
+              </div>
+              <form id="form-mfa-enroll-verify" class="auth-form" autocomplete="one-time-code">
+                <div class="field">
+                  <label for="mfa-enroll-code">Código de 6 dígitos de tu app</label>
+                  <input
+                    id="mfa-enroll-code"
+                    class="mfa-code-input"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    placeholder="000000"
+                    required
+                  />
+                </div>
+                <div class="inline-row">
+                  <button id="btn-mfa-enroll-confirm" type="submit" class="auth-submit">
+                    Confirmar y activar 2FA
+                  </button>
+                  <button id="btn-mfa-enroll-cancel" type="button" class="btn-secondary btn-sm">
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div id="mfa-active-panel" class="mfa-active-panel hidden">
+              <form id="form-mfa-disable-stepup" class="auth-form hidden" autocomplete="one-time-code">
+                <div class="field">
+                  <label for="mfa-disable-code">Ingresa tu código 2FA actual para desactivarlo</label>
+                  <input
+                    id="mfa-disable-code"
+                    class="mfa-code-input"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    placeholder="000000"
+                    required
+                  />
+                </div>
+                <button id="btn-mfa-disable-confirm" type="submit" class="btn-danger-outline">
+                  Confirmar desactivación
+                </button>
+              </form>
+              <button id="btn-mfa-disable" type="button" class="btn-danger-outline">
+                Desactivar 2FA
+              </button>
+            </div>
           </section>
         </div>
       </div>

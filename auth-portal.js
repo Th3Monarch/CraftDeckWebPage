@@ -125,7 +125,7 @@ function safeAvatarUrl(raw) {
   return 'assets/appicon-96.webp';
 }
 
-function renderBadges(container, profile) {
+function renderBadges(container, profile, mfaEnabled = false) {
   container.textContent = '';
   const items = [];
   const roleMap = {
@@ -137,6 +137,9 @@ function renderBadges(container, profile) {
   const roleInfo = roleMap[profile.role] || roleMap.user;
   items.push(roleInfo);
 
+  if (mfaEnabled) {
+    items.push({ label: '2FA Activo', cls: 'badge-chip--emerald' });
+  }
   if (profile.discord_id) {
     items.push({ label: 'Discord vinculado', cls: 'badge-chip--discord' });
   }
@@ -179,7 +182,19 @@ async function setupLoginPage() {
     return;
   }
 
-  const handleAuthenticated = (session) => {
+  let mfaChallengeActive = false;
+  let handoffDispatched = false;
+  let activeMfaFactorId = '';
+
+  const loginPrimaryPanel = $('login-primary-panel');
+  const mfaChallengeForm = $('form-mfa-challenge');
+  const mfaLoginInput = $('mfa-login-code');
+  const mfaLoginVerifyBtn = $('btn-mfa-login-verify');
+  const mfaLoginCancelBtn = $('btn-mfa-login-cancel');
+
+  const dispatchPostAuth = (session) => {
+    if (handoffDispatched) return;
+    handoffDispatched = true;
     const activeHandoff = captureDesktopHandoffParams();
     if (activeHandoff) {
       setBanner('auth-status', 'Sesión iniciada. Conectando con CraftDeck Desktop...', 'ok');
@@ -195,15 +210,77 @@ async function setupLoginPage() {
     window.location.replace('/account');
   };
 
+  const handleAuthenticated = async (session) => {
+    if (mfaChallengeActive || handoffDispatched) return;
+    try {
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aal && aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
+        const { data: factors } = await supabase.auth.mfa.listFactors();
+        const verified = factors && Array.isArray(factors.totp)
+          ? factors.totp.find((f) => f.status === 'verified')
+          : null;
+        if (verified && verified.id) {
+          mfaChallengeActive = true;
+          activeMfaFactorId = verified.id;
+          loginPrimaryPanel?.classList.add('hidden');
+          mfaChallengeForm?.classList.remove('hidden');
+          setBanner('auth-status', 'Tu cuenta tiene 2FA activo. Introduce el código de 6 dígitos de tu app autenticadora.', 'info');
+          window.setTimeout(() => mfaLoginInput?.focus(), 60);
+          return;
+        }
+      }
+    } catch {
+      // Fallback safely if MFA check is unavailable
+    }
+    dispatchPostAuth(session);
+  };
+
+  mfaChallengeForm?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    hideBanner('auth-status');
+    const code = String(mfaLoginInput?.value || '').replace(/\s+/g, '');
+    if (!/^\d{6}$/.test(code)) {
+      setBanner('auth-status', 'Introduce un código válido de 6 dígitos.', 'warn');
+      return;
+    }
+    if (mfaLoginVerifyBtn) mfaLoginVerifyBtn.disabled = true;
+    try {
+      const { error } = await supabase.auth.mfa.challengeAndVerify({
+        factorId: activeMfaFactorId,
+        code,
+      });
+      if (error) throw error;
+      const { data: freshData } = await supabase.auth.getSession();
+      mfaChallengeActive = false;
+      activeMfaFactorId = '';
+      mfaChallengeForm.classList.add('hidden');
+      dispatchPostAuth((freshData && freshData.session) || null);
+    } catch (err) {
+      setBanner('auth-status', err.message || 'Código 2FA inválido o expirado.', 'err');
+    } finally {
+      if (mfaLoginVerifyBtn) mfaLoginVerifyBtn.disabled = false;
+    }
+  });
+
+  mfaLoginCancelBtn?.addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    mfaChallengeActive = false;
+    activeMfaFactorId = '';
+    if (mfaLoginInput) mfaLoginInput.value = '';
+    mfaChallengeForm?.classList.add('hidden');
+    loginPrimaryPanel?.classList.remove('hidden');
+    hideBanner('auth-status');
+  });
+
   const { data: sessionData } = await supabase.auth.getSession();
   if (sessionData && sessionData.session) {
-    handleAuthenticated(sessionData.session);
+    await handleAuthenticated(sessionData.session);
     return;
   }
 
   supabase.auth.onAuthStateChange((event, session) => {
     if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session) {
-      handleAuthenticated(session);
+      void handleAuthenticated(session);
     }
   });
 
@@ -382,8 +459,22 @@ async function setupAccountPage() {
     return;
   }
 
+  try {
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal && aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
+      window.location.replace('/login');
+      return;
+    }
+  } catch {
+    // ignore MFA check error on initial load
+  }
+
   const user = sessionData.session.user;
   $('acc-email').textContent = user.email || '';
+
+  let verifiedMfaFactorId = '';
+  let pendingMfaFactorId = '';
+  let currentProfile = null;
 
   const renderProfile = (profile) => {
     const fallbackName = user.email ? user.email.split('@')[0] : 'Jugador';
@@ -401,7 +492,7 @@ async function setupAccountPage() {
     $('toggle-beta-channel').checked = Boolean(profile.beta_channel);
     $('acc-plan-chip').textContent = `Plan ${String(profile.plan || 'free').toUpperCase()}`;
     $('acc-quota-chip').textContent = `IA: ${String(profile.ai_quota_tier || 'standard')}`;
-    renderBadges($('acc-badges'), profile);
+    renderBadges($('acc-badges'), profile, Boolean(verifiedMfaFactorId));
 
     const mcPreview = $('mc-linked-preview');
     const mcUnlink = $('btn-mc-unlink');
@@ -417,7 +508,6 @@ async function setupAccountPage() {
     }
   };
 
-  let currentProfile = null;
   const loadProfile = async () => {
     const { data, error } = await supabase
       .from('profiles')
@@ -431,6 +521,193 @@ async function setupAccountPage() {
     currentProfile = data;
     renderProfile(data);
   };
+
+  const mfaStatusChip = $('mfa-status-chip');
+  const mfaStatusText = $('mfa-status-text');
+  const mfaStartBtn = $('btn-mfa-start');
+  const mfaEnrollPanel = $('mfa-enroll-panel');
+  const mfaQrImg = $('mfa-qr-img');
+  const mfaSecretCode = $('mfa-secret-code');
+  const mfaCopyBtn = $('btn-mfa-copy-secret');
+  const mfaEnrollForm = $('form-mfa-enroll-verify');
+  const mfaEnrollCodeInput = $('mfa-enroll-code');
+  const mfaEnrollConfirmBtn = $('btn-mfa-enroll-confirm');
+  const mfaEnrollCancelBtn = $('btn-mfa-enroll-cancel');
+  const mfaActivePanel = $('mfa-active-panel');
+  const mfaDisableBtn = $('btn-mfa-disable');
+  const mfaDisableStepupForm = $('form-mfa-disable-stepup');
+  const mfaDisableCodeInput = $('mfa-disable-code');
+
+  const loadMfaStatus = async () => {
+    try {
+      const { data: factors, error } = await supabase.auth.mfa.listFactors();
+      if (error) throw error;
+      const verified = factors && Array.isArray(factors.totp)
+        ? factors.totp.find((f) => f.status === 'verified')
+        : null;
+      verifiedMfaFactorId = verified ? verified.id : '';
+
+      if (verifiedMfaFactorId) {
+        if (mfaStatusChip) {
+          mfaStatusChip.textContent = 'Activa';
+          mfaStatusChip.className = 'badge-chip badge-chip--emerald';
+        }
+        if (mfaStatusText) mfaStatusText.textContent = 'Tu cuenta está protegida con Google Authenticator.';
+        mfaStartBtn?.classList.add('hidden');
+        mfaEnrollPanel?.classList.add('hidden');
+        mfaActivePanel?.classList.remove('hidden');
+        mfaDisableStepupForm?.classList.add('hidden');
+        mfaDisableBtn?.classList.remove('hidden');
+      } else {
+        if (mfaStatusChip) {
+          mfaStatusChip.textContent = 'Desactivada';
+          mfaStatusChip.className = 'badge-chip';
+        }
+        if (mfaStatusText) mfaStatusText.textContent = 'Añade una capa extra gratis con códigos de 6 dígitos.';
+        mfaStartBtn?.classList.remove('hidden');
+        mfaActivePanel?.classList.add('hidden');
+        mfaDisableStepupForm?.classList.add('hidden');
+      }
+      if (currentProfile) renderBadges($('acc-badges'), currentProfile, Boolean(verifiedMfaFactorId));
+    } catch {
+      if (mfaStatusText) mfaStatusText.textContent = 'No se pudo comprobar el estado de 2FA.';
+    }
+  };
+
+  mfaStartBtn?.addEventListener('click', async () => {
+    hideBanner('account-status');
+    mfaStartBtn.disabled = true;
+    try {
+      const { data: existing } = await supabase.auth.mfa.listFactors();
+      const unverified = existing && Array.isArray(existing.totp)
+        ? existing.totp.filter((f) => f.status === 'unverified')
+        : [];
+      for (const f of unverified) {
+        await supabase.auth.mfa.unenroll({ factorId: f.id });
+      }
+      const { data, error } = await supabase.auth.mfa.enroll({
+        factorType: 'totp',
+        friendlyName: 'CraftDeck Authenticator',
+        issuer: 'CraftDeck',
+      });
+      if (error) throw error;
+      if (!data || !data.id || !data.totp) {
+        throw new Error('Supabase no devolvió los datos TOTP esperados.');
+      }
+      pendingMfaFactorId = data.id;
+      const qr = String(data.totp.qr_code || '');
+      if (qr.startsWith('data:image/svg+xml')) {
+        mfaQrImg.src = qr;
+      } else {
+        mfaQrImg.removeAttribute('src');
+      }
+      mfaSecretCode.textContent = String(data.totp.secret || '');
+      if (mfaEnrollCodeInput) mfaEnrollCodeInput.value = '';
+      mfaStartBtn.classList.add('hidden');
+      mfaEnrollPanel?.classList.remove('hidden');
+      setBanner('account-status', 'Escanea el código QR con Google Authenticator e ingresa el código de 6 dígitos.', 'info');
+      window.setTimeout(() => mfaEnrollCodeInput?.focus(), 60);
+    } catch (err) {
+      setBanner('account-status', err.message || 'No se pudo iniciar la configuración de 2FA.', 'err');
+    } finally {
+      mfaStartBtn.disabled = false;
+    }
+  });
+
+  mfaCopyBtn?.addEventListener('click', async () => {
+    const secret = String(mfaSecretCode?.textContent || '').trim();
+    if (!secret) return;
+    try {
+      await navigator.clipboard.writeText(secret);
+      setBanner('account-status', 'Clave secreta copiada al portapapeles.', 'ok');
+    } catch {
+      setBanner('account-status', 'Copia manualmente la clave secreta.', 'warn');
+    }
+  });
+
+  mfaEnrollCancelBtn?.addEventListener('click', async () => {
+    hideBanner('account-status');
+    if (pendingMfaFactorId) {
+      try {
+        await supabase.auth.mfa.unenroll({ factorId: pendingMfaFactorId });
+      } catch {
+        // ignore
+      }
+      pendingMfaFactorId = '';
+    }
+    mfaEnrollPanel?.classList.add('hidden');
+    mfaStartBtn?.classList.remove('hidden');
+  });
+
+  mfaEnrollForm?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    hideBanner('account-status');
+    const code = String(mfaEnrollCodeInput?.value || '').replace(/\s+/g, '');
+    if (!/^\d{6}$/.test(code)) {
+      setBanner('account-status', 'Introduce un código válido de 6 dígitos.', 'warn');
+      return;
+    }
+    if (!pendingMfaFactorId) return;
+    if (mfaEnrollConfirmBtn) mfaEnrollConfirmBtn.disabled = true;
+    try {
+      const { error } = await supabase.auth.mfa.challengeAndVerify({
+        factorId: pendingMfaFactorId,
+        code,
+      });
+      if (error) throw error;
+      pendingMfaFactorId = '';
+      setBanner('account-status', '¡2FA con Google Authenticator activado correctamente!', 'ok');
+      await loadMfaStatus();
+    } catch (err) {
+      setBanner('account-status', err.message || 'Código inválido. Verifica la hora de tu teléfono y reintenta.', 'err');
+    } finally {
+      if (mfaEnrollConfirmBtn) mfaEnrollConfirmBtn.disabled = false;
+    }
+  });
+
+  mfaDisableBtn?.addEventListener('click', async () => {
+    hideBanner('account-status');
+    if (!verifiedMfaFactorId) return;
+    try {
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aal && aal.currentLevel === 'aal2') {
+        const { error } = await supabase.auth.mfa.unenroll({ factorId: verifiedMfaFactorId });
+        if (error) throw error;
+        setBanner('account-status', '2FA desactivado para tu cuenta.', 'info');
+        await loadMfaStatus();
+        return;
+      }
+      mfaDisableBtn.classList.add('hidden');
+      mfaDisableStepupForm?.classList.remove('hidden');
+      window.setTimeout(() => mfaDisableCodeInput?.focus(), 60);
+    } catch (err) {
+      setBanner('account-status', err.message || 'No se pudo desactivar 2FA.', 'err');
+    }
+  });
+
+  mfaDisableStepupForm?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    hideBanner('account-status');
+    const code = String(mfaDisableCodeInput?.value || '').replace(/\s+/g, '');
+    if (!/^\d{6}$/.test(code) || !verifiedMfaFactorId) {
+      setBanner('account-status', 'Introduce un código válido de 6 dígitos.', 'warn');
+      return;
+    }
+    try {
+      const { error: verErr } = await supabase.auth.mfa.challengeAndVerify({
+        factorId: verifiedMfaFactorId,
+        code,
+      });
+      if (verErr) throw verErr;
+      const { error } = await supabase.auth.mfa.unenroll({ factorId: verifiedMfaFactorId });
+      if (error) throw error;
+      if (mfaDisableCodeInput) mfaDisableCodeInput.value = '';
+      setBanner('account-status', '2FA desactivado para tu cuenta.', 'info');
+      await loadMfaStatus();
+    } catch (err) {
+      setBanner('account-status', err.message || 'Código 2FA inválido.', 'err');
+    }
+  });
 
   const loadSyncStatus = async () => {
     const { data, error } = await supabase
@@ -455,7 +732,7 @@ async function setupAccountPage() {
     clearBtn?.classList.remove('hidden');
   };
 
-  await Promise.all([loadProfile(), loadSyncStatus()]);
+  await Promise.all([loadProfile(), loadSyncStatus(), loadMfaStatus()]);
 
   // Update profile
   $('form-profile')?.addEventListener('submit', async (ev) => {
