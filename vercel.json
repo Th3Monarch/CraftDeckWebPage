@@ -1,7 +1,26 @@
 {
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html"
+    }
+  ],
   "functions": {
     "api/ai.js": {
       "maxDuration": 60
+    },
+    "api/updates.js": {
+      "maxDuration": 15
+    },
+    "api/minecraft-profile.js": {
+      "maxDuration": 15
+    },
+    "api/auth-config.js": {
+      "maxDuration": 10
     }
   },
   "headers": [

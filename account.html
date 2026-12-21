@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Cuenta — CraftDeck</title>
+    <meta name="description" content="Administra tu perfil CraftDeck, vincula tu cuenta de Minecraft, gestiona el canal Beta y revisa tu sincronización en la nube." />
+    <link rel="canonical" href="https://craftdeck-minecraft.vercel.app/account" />
+    <meta name="theme-color" content="#090b0f" />
+
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="auth-portal.css" />
+  </head>
+  <body data-page="account">
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="bg-glow-top"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="CraftDeck Inicio">
+          <img
+            src="assets/appicon-96.webp"
+            alt="Logotipo de CraftDeck"
+            class="brand-icon"
+            width="34"
+            height="34"
+            decoding="async"
+          />
+          <span class="brand-name">CraftDeck</span>
+        </a>
+        <div class="nav-actions">
+          <a href="index.html" class="btn-secondary btn-sm">← Descargas</a>
+          <button id="btn-sign-out" type="button" class="btn-ghost btn-sm">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-page auth-page--account">
+      <div class="account-shell">
+        <div id="account-status" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+        <section class="account-hero" aria-label="Resumen de cuenta">
+          <div class="account-identity">
+            <img id="acc-avatar" class="account-avatar" src="assets/appicon-96.webp" alt="Avatar" width="64" height="64" />
+            <div>
+              <h1 id="acc-display-name">Cargando perfil...</h1>
+              <div id="acc-email" class="account-email">—</div>
+              <div id="acc-badges" class="badge-row"></div>
+            </div>
+          </div>
+          <div class="inline-row">
+            <span id="acc-plan-chip" class="badge-chip badge-chip--emerald">Plan Free</span>
+            <span id="acc-quota-chip" class="badge-chip">IA: Standard</span>
+          </div>
+        </section>
+
+        <div class="account-grid">
+          <section class="account-card">
+            <h2>Perfil público</h2>
+            <p>Así aparecerás dentro de CraftDeck Desktop y en funciones comunitarias.</p>
+            <form id="form-profile" class="auth-form">
+              <div class="field">
+                <label for="prof-display-name">Nombre visible</label>
+                <input id="prof-display-name" type="text" maxlength="48" placeholder="Tu nombre" />
+              </div>
+              <div class="field">
+                <label for="prof-username">Usuario único (@handle)</label>
+                <input id="prof-username" type="text" minlength="3" maxlength="24" placeholder="ej. Steve_Builder" />
+                <span class="field-hint">De 3 a 24 caracteres: letras, números, punto, guion o guion bajo.</span>
+              </div>
+              <button type="submit" class="auth-submit">Guardar perfil</button>
+            </form>
+          </section>
+
+          <section class="account-card">
+            <h2>Cuenta de Minecraft</h2>
+            <p>Vincula tu jugador mediante la API oficial de Mojang para mostrar tu avatar real en CraftDeck.</p>
+            <div id="mc-linked-preview" class="mc-preview hidden">
+              <img id="mc-head-img" src="assets/appicon-96.webp" alt="Skin Minecraft" width="48" height="48" />
+              <div class="mc-preview-meta">
+                <span id="mc-linked-name" class="mc-preview-name">—</span>
+                <span id="mc-linked-uuid" class="mc-preview-uuid">—</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="mc-username-input">Nombre de jugador (Java Edition)</label>
+              <div class="inline-row">
+                <input id="mc-username-input" type="text" maxlength="16" placeholder="ej. Notch" />
+                <button id="btn-mc-verify" type="button" class="btn-secondary btn-sm">Verificar y vincular</button>
+              </div>
+            </div>
+            <button id="btn-mc-unlink" type="button" class="btn-danger-outline hidden">Desvincular Minecraft</button>
+          </section>
+
+          <section class="account-card">
+            <h2>Canal de actualizaciones</h2>
+            <p>Activa el canal Beta para recibir versiones anticipadas desde la app con verificación SHA-256.</p>
+            <label class="toggle-line" for="toggle-beta-channel">
+              <div>
+                <div style="font-weight: 600; font-size: 0.92rem; color: var(--text-primary);">Recibir canal Beta</div>
+                <div style="font-size: 0.8rem; color: var(--text-tertiary);">Alterna entre releases estables y builds Beta</div>
+              </div>
+              <input id="toggle-beta-channel" type="checkbox" />
+            </label>
+          </section>
+
+          <section class="account-card">
+            <h2>Sincronización en la nube</h2>
+            <p>Guarda solo preferencias ligeras (tema, colores, idioma y macros). Nunca se suben mundos ni API keys.</p>
+            <div id="sync-status-text" style="font-size: 0.88rem; color: var(--text-secondary);">
+              Comprobando estado...
+            </div>
+            <button id="btn-clear-sync" type="button" class="btn-danger-outline hidden">
+              Borrar datos sincronizados
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="auth-portal.js"></script>
+  </body>
+</html>
