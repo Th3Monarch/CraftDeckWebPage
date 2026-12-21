@@ -67,7 +67,9 @@
           </div>
         </section>
 
-        <div class="account-grid">
+        <section class="account-section" aria-label="Perfil y vinculación">
+          <div class="account-section-title">Perfil y vinculación</div>
+          <div class="account-grid">
           <section class="account-card">
             <h2>Perfil público</h2>
             <p>Así aparecerás dentro de CraftDeck Desktop y en funciones comunitarias.</p>
@@ -104,6 +106,12 @@
             </div>
             <button id="btn-mc-unlink" type="button" class="btn-danger-outline hidden">Desvincular Minecraft</button>
           </section>
+          </div>
+        </section>
+
+        <section class="account-section" aria-label="Preferencias y actualizaciones">
+          <div class="account-section-title">Preferencias y actualizaciones</div>
+          <div class="account-grid">
 
           <section class="account-card">
             <h2>Canal de actualizaciones</h2>
@@ -127,6 +135,12 @@
               Borrar datos sincronizados
             </button>
           </section>
+          </div>
+        </section>
+
+        <section class="account-section" aria-label="Seguridad y cuenta">
+          <div class="account-section-title">Seguridad y cuenta</div>
+          <div class="account-grid">
 
           <section id="card-mfa" class="account-card">
             <h2>Autenticación en 2 pasos (2FA)</h2>
@@ -234,18 +248,21 @@
               </button>
             </form>
           </section>
+          </div>
 
-          <section id="card-danger-zone" class="account-card account-card--danger">
-            <h2>Eliminar cuenta</h2>
-            <p>
-              Elimina permanentemente tu perfil, la vinculación de Minecraft y tus preferencias
-              sincronizadas en la nube. <strong>Tus servidores y mundos locales en tu PC NO se borran.</strong>
-            </p>
+          <section id="card-danger-zone" class="account-card account-card--danger account-card--danger-row">
+            <div class="danger-zone-copy">
+              <h2>Eliminar cuenta</h2>
+              <p>
+                Elimina permanentemente tu perfil, la vinculación de Minecraft y tus preferencias
+                sincronizadas en la nube. <strong>Tus servidores y mundos locales en tu PC NO se borran.</strong>
+              </p>
+            </div>
             <button id="btn-delete-account-open" type="button" class="btn-danger-outline">
               Eliminar mi cuenta
             </button>
           </section>
-        </div>
+        </section>
       </div>
     </main>
 
