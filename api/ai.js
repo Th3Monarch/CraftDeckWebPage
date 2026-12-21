@@ -1,5 +1,7 @@
 'use strict';
 
+const crypto = require('crypto');
+
 const DEFAULT_MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
 
 const CURATED_MODELS = [
@@ -71,12 +73,27 @@ const TOTAL_BUDGET_MS = 35_000;
 
 // In-memory sliding-window rate limits per Vercel warm instance
 const MINUTE_WINDOW_MS = 60_000;
-const MINUTE_MAX_REQ = 20;
 const DAY_WINDOW_MS = 24 * 60 * 60_000;
-const DAY_MAX_REQ = 120;
+const SUPABASE_AUTH_TIMEOUT_MS = 3_000;
+const AUTH_CACHE_TTL_MS = 60_000;
+const AUTH_CACHE_MAX_ENTRIES = 500;
+
+const QUOTA_TIERS = {
+  anonymous: { minuteMax: 15, dayMax: 80 },
+  standard: { minuteMax: 25, dayMax: 180 },
+  plus: { minuteMax: 40, dayMax: 400 },
+  unlimited: { minuteMax: 60, dayMax: 1500 },
+};
 
 const minuteHits = new Map();
 const dayHits = new Map();
+const authCache = new Map();
+
+function getSupabaseConfig() {
+  const url = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const publishableKey = (process.env.SUPABASE_PUBLISHABLE_KEY || '').trim();
+  return { url, publishableKey, configured: Boolean(url && publishableKey) };
+}
 
 function getClientIp(req) {
   const xff = req.headers['x-forwarded-for'];
@@ -86,33 +103,177 @@ function getClientIp(req) {
   return (req.socket && req.socket.remoteAddress) || 'unknown';
 }
 
-function hitBucket(map, ip, windowMs, maxReq) {
+function decodeJwtExpMs(token) {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return 0;
+    const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padLen = (4 - (b64.length % 4)) % 4;
+    const payload = JSON.parse(Buffer.from(b64 + '='.repeat(padLen), 'base64').toString('utf8'));
+    if (payload && typeof payload.exp === 'number' && Number.isFinite(payload.exp)) {
+      return payload.exp * 1000;
+    }
+  } catch {
+    return 0;
+  }
+  return 0;
+}
+
+function resolveEffectiveTier(profile) {
+  if (!profile || typeof profile !== 'object') return 'standard';
+  const aiTier = String(profile.ai_quota_tier || '').toLowerCase().trim();
+  const role = String(profile.role || '').toLowerCase().trim();
+  const plan = String(profile.plan || '').toLowerCase().trim();
+
+  if (aiTier === 'unlimited' || role === 'staff' || role === 'founder' || plan === 'pro') {
+    return 'unlimited';
+  }
+  if (aiTier === 'plus' || role === 'beta_tester' || plan === 'supporter') {
+    return 'plus';
+  }
+  return 'standard';
+}
+
+function pruneAuthCache(now) {
+  if (authCache.size <= AUTH_CACHE_MAX_ENTRIES) return;
+  for (const [k, entry] of authCache.entries()) {
+    if (now > entry.expiresAt) authCache.delete(k);
+  }
+  if (authCache.size > AUTH_CACHE_MAX_ENTRIES) {
+    const oldest = authCache.keys().next().value;
+    if (oldest) authCache.delete(oldest);
+  }
+}
+
+async function resolveAccountQuota(req) {
+  const anon = { authenticated: false, userId: '', tier: 'anonymous', role: 'anonymous', plan: 'free' };
+  const authHeader = req.headers && req.headers.authorization;
+  if (typeof authHeader !== 'string') return anon;
+  const match = authHeader.trim().match(/^Bearer\s+(.+)$/i);
+  if (!match) return anon;
+  const token = match[1].trim();
+  if (token.length < 20 || token.length > 4096) return anon;
+
+  const supabase = getSupabaseConfig();
+  if (!supabase.configured) return anon;
+
+  const now = Date.now();
+  const jwtExpMs = decodeJwtExpMs(token);
+  if (jwtExpMs > 0 && jwtExpMs <= now) {
+    return anon;
+  }
+
+  const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+  const cached = authCache.get(tokenHash);
+  if (cached && cached.expiresAt > now) {
+    return cached.identity;
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SUPABASE_AUTH_TIMEOUT_MS);
+  try {
+    const headers = {
+      apikey: supabase.publishableKey,
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/json',
+    };
+    const userResp = await fetch(`${supabase.url}/auth/v1/user`, {
+      method: 'GET',
+      headers,
+      signal: controller.signal,
+    });
+    if (!userResp.ok) return anon;
+    const userData = await userResp.json();
+    const userId = userData && typeof userData.id === 'string' ? userData.id.trim() : '';
+    if (!userId) return anon;
+
+    let profile = null;
+    try {
+      const profResp = await fetch(
+        `${supabase.url}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=ai_quota_tier,role,plan&limit=1`,
+        {
+          method: 'GET',
+          headers,
+          signal: controller.signal,
+        },
+      );
+      if (profResp.ok) {
+        const rows = await profResp.json();
+        if (Array.isArray(rows) && rows[0] && typeof rows[0] === 'object') {
+          profile = rows[0];
+        }
+      }
+    } catch {
+      profile = null;
+    }
+
+    const identity = {
+      authenticated: true,
+      userId,
+      tier: resolveEffectiveTier(profile),
+      role: (profile && typeof profile.role === 'string' && profile.role.trim()) || 'user',
+      plan: (profile && typeof profile.plan === 'string' && profile.plan.trim()) || 'free',
+    };
+
+    pruneAuthCache(now);
+    const cacheExpiry = Math.min(now + AUTH_CACHE_TTL_MS, jwtExpMs > now ? jwtExpMs : Infinity);
+    authCache.set(tokenHash, { identity, expiresAt: cacheExpiry });
+    return identity;
+  } catch {
+    return anon;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function hitBucket(map, key, windowMs, maxReq) {
   const now = Date.now();
   if (map.size > 2000) {
     for (const [k, entry] of map.entries()) {
       if (now > entry.resetAt) map.delete(k);
     }
   }
-  const existing = map.get(ip);
+  const existing = map.get(key);
   if (!existing || now > existing.resetAt) {
-    map.set(ip, { count: 1, resetAt: now + windowMs });
-    return true;
+    const resetAt = now + windowMs;
+    map.set(key, { count: 1, resetAt });
+    return { ok: true, count: 1, remaining: Math.max(0, maxReq - 1), resetAt };
   }
   if (existing.count >= maxReq) {
-    return false;
+    return { ok: false, count: existing.count, remaining: 0, resetAt: existing.resetAt };
   }
   existing.count += 1;
-  return true;
+  return { ok: true, count: existing.count, remaining: Math.max(0, maxReq - existing.count), resetAt: existing.resetAt };
 }
 
-function checkRateLimit(ip) {
-  if (!hitBucket(minuteHits, ip, MINUTE_WINDOW_MS, MINUTE_MAX_REQ)) {
-    return { ok: false, retryAfter: '60' };
+function checkRateLimit(bucketKey, tier) {
+  const limits = QUOTA_TIERS[tier] || QUOTA_TIERS.anonymous;
+  const now = Date.now();
+  const minRes = hitBucket(minuteHits, bucketKey, MINUTE_WINDOW_MS, limits.minuteMax);
+  if (!minRes.ok) {
+    const dayEntry = dayHits.get(bucketKey);
+    const dayUsed = dayEntry && now <= dayEntry.resetAt ? dayEntry.count : 0;
+    return {
+      ok: false,
+      retryAfter: '60',
+      dailyLimit: limits.dayMax,
+      remainingToday: Math.max(0, limits.dayMax - dayUsed),
+    };
   }
-  if (!hitBucket(dayHits, ip, DAY_WINDOW_MS, DAY_MAX_REQ)) {
-    return { ok: false, retryAfter: '3600' };
+  const dayRes = hitBucket(dayHits, bucketKey, DAY_WINDOW_MS, limits.dayMax);
+  if (!dayRes.ok) {
+    return {
+      ok: false,
+      retryAfter: '3600',
+      dailyLimit: limits.dayMax,
+      remainingToday: 0,
+    };
   }
-  return { ok: true };
+  return {
+    ok: true,
+    dailyLimit: limits.dayMax,
+    remainingToday: dayRes.remaining,
+  };
 }
 
 function getCloudflareConfig() {
@@ -323,6 +484,7 @@ module.exports = async function handler(req, res) {
         configured: cf.configured,
         provider: 'cloudflare-workers-ai',
         modelCount: CURATED_MODELS.length,
+        accountQuotaEnabled: getSupabaseConfig().configured,
       });
     }
     if (String(q.action || '') === 'models') {
@@ -342,10 +504,23 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({ error: 'CraftDeck AI proxy not configured' });
   }
 
-  const rl = checkRateLimit(getClientIp(req));
+  const identity = await resolveAccountQuota(req);
+  const bucketKey = identity.authenticated ? `user:${identity.userId}` : `ip:${getClientIp(req)}`;
+  const rl = checkRateLimit(bucketKey, identity.tier);
+  const quotaInfo = {
+    authenticated: identity.authenticated,
+    tier: identity.tier,
+    role: identity.role,
+    plan: identity.plan,
+    dailyLimit: rl.dailyLimit,
+    remainingToday: rl.remainingToday,
+  };
+  res.setHeader('X-CraftDeck-AI-Tier', quotaInfo.tier);
+  res.setHeader('X-CraftDeck-AI-Limit-Day', String(quotaInfo.dailyLimit));
+  res.setHeader('X-CraftDeck-AI-Remaining-Day', String(quotaInfo.remainingToday));
   if (!rl.ok) {
     res.setHeader('Retry-After', rl.retryAfter);
-    return res.status(429).json({ error: 'Rate limit exceeded' });
+    return res.status(429).json({ error: 'Rate limit exceeded', quota: quotaInfo });
   }
 
   const parsed = await readJsonBody(req);
@@ -408,6 +583,7 @@ module.exports = async function handler(req, res) {
         reply: result.reply,
         model: result.model,
         provider: 'cloudflare-workers-ai',
+        quota: quotaInfo,
       });
     }
     lastResult = result;
