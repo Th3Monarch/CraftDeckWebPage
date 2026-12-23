@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /login.html
+Disallow: /account
+Disallow: /account.html
 
 Sitemap: https://craftdeck.space/sitemap.xml

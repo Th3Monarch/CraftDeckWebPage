@@ -1,6 +1,7 @@
 'use strict';
 
 const crypto = require('crypto');
+const { applySecurityHeaders, getClientIp, consumeRateLimit } = require('./_lib/security');
 
 const DEFAULT_MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
 
@@ -71,9 +72,9 @@ const MAX_CONTEXT_CHARS = 5200;
 const UPSTREAM_TIMEOUT_MS = 16_000;
 const TOTAL_BUDGET_MS = 35_000;
 
-// In-memory sliding-window rate limits per Vercel warm instance
-const MINUTE_WINDOW_MS = 60_000;
-const DAY_WINDOW_MS = 24 * 60 * 60_000;
+// Sliding-window rate limits (persistent via Supabase RPC when service role is set; bounded memory fallback)
+const MINUTE_WINDOW_SEC = 60;
+const DAY_WINDOW_SEC = 24 * 60 * 60;
 const SUPABASE_AUTH_TIMEOUT_MS = 3_000;
 const AUTH_CACHE_TTL_MS = 60_000;
 const AUTH_CACHE_MAX_ENTRIES = 500;
@@ -85,22 +86,12 @@ const QUOTA_TIERS = {
   unlimited: { minuteMax: 60, dayMax: 1500 },
 };
 
-const minuteHits = new Map();
-const dayHits = new Map();
 const authCache = new Map();
 
 function getSupabaseConfig() {
   const url = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
-  const publishableKey = (process.env.SUPABASE_PUBLISHABLE_KEY || '').trim();
+  const publishableKey = (process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || '').trim();
   return { url, publishableKey, configured: Boolean(url && publishableKey) };
-}
-
-function getClientIp(req) {
-  const xff = req.headers['x-forwarded-for'];
-  if (typeof xff === 'string' && xff.trim()) {
-    return xff.split(',')[0].trim().slice(0, 64);
-  }
-  return (req.socket && req.socket.remoteAddress) || 'unknown';
 }
 
 function decodeJwtExpMs(token) {
@@ -226,53 +217,41 @@ async function resolveAccountQuota(req) {
   }
 }
 
-function hitBucket(map, key, windowMs, maxReq) {
-  const now = Date.now();
-  if (map.size > 2000) {
-    for (const [k, entry] of map.entries()) {
-      if (now > entry.resetAt) map.delete(k);
-    }
-  }
-  const existing = map.get(key);
-  if (!existing || now > existing.resetAt) {
-    const resetAt = now + windowMs;
-    map.set(key, { count: 1, resetAt });
-    return { ok: true, count: 1, remaining: Math.max(0, maxReq - 1), resetAt };
-  }
-  if (existing.count >= maxReq) {
-    return { ok: false, count: existing.count, remaining: 0, resetAt: existing.resetAt };
-  }
-  existing.count += 1;
-  return { ok: true, count: existing.count, remaining: Math.max(0, maxReq - existing.count), resetAt: existing.resetAt };
-}
-
-function checkRateLimit(bucketKey, tier) {
+async function checkRateLimit(bucketKey, tier) {
   const limits = QUOTA_TIERS[tier] || QUOTA_TIERS.anonymous;
-  const now = Date.now();
-  const minRes = hitBucket(minuteHits, bucketKey, MINUTE_WINDOW_MS, limits.minuteMax);
-  if (!minRes.ok) {
-    const dayEntry = dayHits.get(bucketKey);
-    const dayUsed = dayEntry && now <= dayEntry.resetAt ? dayEntry.count : 0;
+  const minRes = await consumeRateLimit({
+    bucketKey: `ai:min:${bucketKey}`,
+    windowSec: MINUTE_WINDOW_SEC,
+    maxHits: limits.minuteMax,
+  });
+  if (!minRes.allowed) {
     return {
       ok: false,
-      retryAfter: '60',
-      dailyLimit: limits.dayMax,
-      remainingToday: Math.max(0, limits.dayMax - dayUsed),
-    };
-  }
-  const dayRes = hitBucket(dayHits, bucketKey, DAY_WINDOW_MS, limits.dayMax);
-  if (!dayRes.ok) {
-    return {
-      ok: false,
-      retryAfter: '3600',
+      retryAfter: String(minRes.retryAfterSec || 60),
       dailyLimit: limits.dayMax,
       remainingToday: 0,
+      store: minRes.store,
+    };
+  }
+  const dayRes = await consumeRateLimit({
+    bucketKey: `ai:day:${bucketKey}`,
+    windowSec: DAY_WINDOW_SEC,
+    maxHits: limits.dayMax,
+  });
+  if (!dayRes.allowed) {
+    return {
+      ok: false,
+      retryAfter: String(dayRes.retryAfterSec || 3600),
+      dailyLimit: limits.dayMax,
+      remainingToday: 0,
+      store: dayRes.store,
     };
   }
   return {
     ok: true,
     dailyLimit: limits.dayMax,
     remainingToday: dayRes.remaining,
+    store: dayRes.store,
   };
 }
 
@@ -473,7 +452,7 @@ async function callCloudflareAI(accountId, apiToken, modelId, messages, timeoutM
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
+  applySecurityHeaders(res);
 
   if (req.method === 'GET') {
     const q = req.query || {};
@@ -491,8 +470,11 @@ module.exports = async function handler(req, res) {
       res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=300');
       return res.status(200).json({ models: CURATED_MODELS });
     }
+    applySecurityHeaders(res, { noStore: true });
     return res.status(400).json({ error: 'Unsupported GET query' });
   }
+
+  applySecurityHeaders(res, { noStore: true });
 
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
@@ -506,7 +488,7 @@ module.exports = async function handler(req, res) {
 
   const identity = await resolveAccountQuota(req);
   const bucketKey = identity.authenticated ? `user:${identity.userId}` : `ip:${getClientIp(req)}`;
-  const rl = checkRateLimit(bucketKey, identity.tier);
+  const rl = await checkRateLimit(bucketKey, identity.tier);
   const quotaInfo = {
     authenticated: identity.authenticated,
     tier: identity.tier,
@@ -518,6 +500,7 @@ module.exports = async function handler(req, res) {
   res.setHeader('X-CraftDeck-AI-Tier', quotaInfo.tier);
   res.setHeader('X-CraftDeck-AI-Limit-Day', String(quotaInfo.dailyLimit));
   res.setHeader('X-CraftDeck-AI-Remaining-Day', String(quotaInfo.remainingToday));
+  res.setHeader('X-CraftDeck-RateLimit-Store', rl.store);
   if (!rl.ok) {
     res.setHeader('Retry-After', rl.retryAfter);
     return res.status(429).json({ error: 'Rate limit exceeded', quota: quotaInfo });

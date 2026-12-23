@@ -1,5 +1,14 @@
 'use strict';
 
+const {
+  applyCors,
+  applySecurityHeaders,
+  getClientIp,
+  consumeRateLimit,
+  parseSha256Sums,
+  isAllowedChecksumUrl,
+} = require('./_lib/security');
+
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/Th3Monarch/CraftDeck-V4/releases?per_page=15';
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const MAX_BODY_BYTES = 2048;
@@ -9,39 +18,15 @@ const ALLOWED_PLATFORMS = new Set(['windows', 'linux', 'macos', 'unknown']);
 const ALLOWED_ASSET_KINDS = new Set(['setup', 'portable', 'appimage', 'deb', 'check']);
 const ALLOWED_SOURCES = new Set(['app', 'web']);
 
-const RATE_WINDOW_MS = 60_000;
+const RATE_WINDOW_SEC = 60;
 const RATE_MAX_POST = 30;
-const ipHits = new Map();
 
 let releasesCache = {
   data: null,
   fetchedAt: 0,
 };
 
-function getClientIp(req) {
-  const xff = req.headers['x-forwarded-for'];
-  if (typeof xff === 'string' && xff.trim()) {
-    return xff.split(',')[0].trim().slice(0, 64);
-  }
-  return (req.socket && req.socket.remoteAddress) || 'unknown';
-}
-
-function checkRateLimit(ip) {
-  const now = Date.now();
-  if (ipHits.size > 2000) {
-    for (const [k, v] of ipHits.entries()) {
-      if (now > v.resetAt) ipHits.delete(k);
-    }
-  }
-  const entry = ipHits.get(ip);
-  if (!entry || now > entry.resetAt) {
-    ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= RATE_MAX_POST) return false;
-  entry.count += 1;
-  return true;
-}
+const checksumsCache = new Map();
 
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
@@ -122,7 +107,36 @@ async function fetchGitHubReleases() {
   return list;
 }
 
-function classifyAssets(rawAssets) {
+async function fetchChecksumsMap(checksumsUrl) {
+  if (!isAllowedChecksumUrl(checksumsUrl)) return Object.create(null);
+  const now = Date.now();
+  const cached = checksumsCache.get(checksumsUrl);
+  if (cached && now - cached.fetchedAt < CACHE_TTL_MS) {
+    return cached.map;
+  }
+  try {
+    const resp = await fetchWithTimeout(
+      checksumsUrl,
+      {
+        headers: {
+          Accept: 'text/plain',
+          'User-Agent': 'CraftDeck-Updates-API/1.1',
+        },
+      },
+      5000,
+    );
+    if (!resp.ok) return cached ? cached.map : Object.create(null);
+    const text = await resp.text();
+    const map = parseSha256Sums(text);
+    if (checksumsCache.size > 20) checksumsCache.clear();
+    checksumsCache.set(checksumsUrl, { map, fetchedAt: now });
+    return map;
+  } catch {
+    return cached ? cached.map : Object.create(null);
+  }
+}
+
+function classifyAssets(rawAssets, checksumsMap) {
   const assets = {
     windowsSetup: null,
     windowsPortable: null,
@@ -142,6 +156,9 @@ function classifyAssets(rawAssets) {
       size: Number(a.size) || 0,
       downloadCount: Number(a.download_count) || 0,
     };
+    if (checksumsMap && checksumsMap[name]) {
+      item.sha256 = checksumsMap[name];
+    }
 
     if (low === 'sha256sums.txt') {
       checksumsUrl = url;
@@ -157,6 +174,26 @@ function classifyAssets(rawAssets) {
   }
 
   return { assets, checksumsUrl };
+}
+
+function mapReleaseSummary(rel) {
+  return {
+    tag_name: String(rel.tag_name || ''),
+    name: String(rel.name || rel.tag_name || ''),
+    prerelease: Boolean(rel.prerelease),
+    published_at: String(rel.published_at || ''),
+    created_at: String(rel.created_at || ''),
+    html_url: String(rel.html_url || ''),
+    body: String(rel.body || '').slice(0, 12000),
+    assets: (Array.isArray(rel.assets) ? rel.assets : [])
+      .filter((a) => a && typeof a.browser_download_url === 'string' && a.browser_download_url.startsWith('https://'))
+      .map((a) => ({
+        name: String(a.name || ''),
+        size: Number(a.size) || 0,
+        download_count: Number(a.download_count) || 0,
+        browser_download_url: String(a.browser_download_url || ''),
+      })),
+  };
 }
 
 async function fetchSupabaseStats() {
@@ -184,19 +221,20 @@ async function fetchSupabaseStats() {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applySecurityHeaders(res);
+  applyCors(req, res, { methods: 'GET, POST, OPTIONS', headers: 'Content-Type' });
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
   }
 
   if (req.method === 'GET') {
-    const rawChannel = String(req.query.channel || 'stable').trim().toLowerCase();
+    const q = req.query || {};
+    const rawChannel = String(q.channel || 'stable').trim().toLowerCase();
     const channel = ALLOWED_CHANNELS.has(rawChannel) ? rawChannel : 'stable';
-    const rawOs = String(req.query.os || '').trim().toLowerCase();
+    const rawOs = String(q.os || '').trim().toLowerCase();
     const osFilter = rawOs === 'windows' || rawOs === 'linux' ? rawOs : '';
+    const includeReleases = String(q.includeReleases || '') === '1';
 
     try {
       const [releases, stats] = await Promise.all([
@@ -212,12 +250,28 @@ module.exports = async function handler(req, res) {
         chosen = published.find((r) => !r.prerelease) || published[0] || null;
       }
       if (!chosen) {
+        applySecurityHeaders(res, { noStore: true });
         return res.status(404).json({ error: 'No releases found' });
       }
 
       const tag = String(chosen.tag_name || '').trim();
       const version = tag.replace(/^v/i, '');
-      const { assets, checksumsUrl } = classifyAssets(chosen.assets);
+      const initialClass = classifyAssets(chosen.assets, null);
+      const checksumsMap = await fetchChecksumsMap(initialClass.checksumsUrl);
+      const { assets, checksumsUrl } = classifyAssets(chosen.assets, checksumsMap);
+
+      let latestBeta = null;
+      if (channel === 'stable') {
+        const newestPre = published.find((r) => r.prerelease);
+        if (newestPre && newestPre.tag_name !== tag) {
+          latestBeta = {
+            tag: String(newestPre.tag_name || ''),
+            version: String(newestPre.tag_name || '').replace(/^v/i, ''),
+            publishedAt: String(newestPre.published_at || ''),
+            releaseUrl: String(newestPre.html_url || ''),
+          };
+        }
+      }
 
       let filteredAssets = assets;
       if (osFilter === 'windows') {
@@ -234,8 +288,7 @@ module.exports = async function handler(req, res) {
 
       const totalDownloads = stats.reduce((sum, row) => sum + (Number(row.downloads_count) || 0), 0);
 
-      res.setHeader('Cache-Control', 'public, s-maxage=180, stale-while-revalidate=300');
-      return res.status(200).json({
+      const responsePayload = {
         channel,
         version,
         tag,
@@ -244,20 +297,37 @@ module.exports = async function handler(req, res) {
         releaseUrl: String(chosen.html_url || ''),
         releaseNotes: String(chosen.body || '').slice(0, 12000),
         checksumsUrl,
+        checksums: { ...checksumsMap },
+        latestBeta,
         assets: filteredAssets,
         stats: {
           totalRecorded: totalDownloads,
           byPlatform: stats,
         },
         source: 'github',
-      });
+      };
+      if (includeReleases) {
+        responsePayload.releases = published.slice(0, 10).map(mapReleaseSummary);
+      }
+
+      res.setHeader('Cache-Control', 'public, s-maxage=180, stale-while-revalidate=300');
+      return res.status(200).json(responsePayload);
     } catch (err) {
+      applySecurityHeaders(res, { noStore: true });
       return res.status(502).json({ error: err && err.message ? err.message : 'Upstream error' });
     }
   }
 
   if (req.method === 'POST') {
-    if (!checkRateLimit(getClientIp(req))) {
+    applySecurityHeaders(res, { noStore: true });
+    const rl = await consumeRateLimit({
+      bucketKey: `updates:post:${getClientIp(req)}`,
+      windowSec: RATE_WINDOW_SEC,
+      maxHits: RATE_MAX_POST,
+    });
+    res.setHeader('X-CraftDeck-RateLimit-Store', rl.store);
+    if (!rl.allowed) {
+      res.setHeader('Retry-After', String(rl.retryAfterSec || 60));
       return res.status(429).json({ error: 'Rate limit exceeded' });
     }
 

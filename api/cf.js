@@ -1,5 +1,7 @@
 'use strict';
 
+const { applySecurityHeaders, getClientIp, consumeRateLimit } = require('./_lib/security');
+
 const CF_API_BASE = 'https://api.curseforge.com/v1';
 const MINECRAFT_GAME_ID = '432';
 const ALLOWED_ACTIONS = new Set(['search', 'mod', 'files', 'file']);
@@ -13,47 +15,21 @@ const MAX_BATCH_IDS = 100;
 const MAX_POST_BODY_BYTES = 65536;
 const MAX_INT32 = 2_147_483_647;
 
-// In-memory sliding-window rate limit per Vercel warm instance
-const RATE_WINDOW_MS = 60_000;
+const RATE_WINDOW_SEC = 60;
 const RATE_MAX_REQ = 150;
-const ipHits = new Map();
-
-function getClientIp(req) {
-  const xff = req.headers['x-forwarded-for'];
-  if (typeof xff === 'string' && xff.trim()) {
-    return xff.split(',')[0].trim().slice(0, 64);
-  }
-  return (req.socket && req.socket.remoteAddress) || 'unknown';
-}
-
-function checkRateLimit(ip) {
-  const now = Date.now();
-  if (ipHits.size > 2000) {
-    for (const [key, entry] of ipHits.entries()) {
-      if (now > entry.resetAt) ipHits.delete(key);
-    }
-  }
-  const existing = ipHits.get(ip);
-  if (!existing || now > existing.resetAt) {
-    ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    return { allowed: true, retryAfterSec: 0 };
-  }
-  if (existing.count >= RATE_MAX_REQ) {
-    const retryAfterSec = Math.max(1, Math.min(60, Math.ceil((existing.resetAt - now) / 1000)));
-    return { allowed: false, retryAfterSec };
-  }
-  existing.count += 1;
-  return { allowed: true, retryAfterSec: 0 };
-}
 
 async function readJsonBody(req, maxBytes = MAX_POST_BODY_BYTES) {
   if (req.body !== undefined && req.body !== null) {
     if (typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+      const raw = JSON.stringify(req.body);
+      if (Buffer.byteLength(raw, 'utf8') > maxBytes) {
+        return { error: 'Request body too large', tooLarge: true };
+      }
       return { data: req.body };
     }
     const rawStr = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : String(req.body);
     if (Buffer.byteLength(rawStr, 'utf8') > maxBytes) {
-      return { error: 'Request body too large' };
+      return { error: 'Request body too large', tooLarge: true };
     }
     try {
       const parsed = JSON.parse(rawStr);
@@ -72,7 +48,7 @@ async function readJsonBody(req, maxBytes = MAX_POST_BODY_BYTES) {
       total += chunk.length;
       if (total > maxBytes) {
         done = true;
-        resolve({ error: 'Request body too large' });
+        resolve({ error: 'Request body too large', tooLarge: true });
         return;
       }
       chunks.push(chunk);
@@ -220,21 +196,29 @@ function buildUpstreamUrl(query) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
+  applySecurityHeaders(res);
 
   if (req.method !== 'GET' && req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
+    applySecurityHeaders(res, { noStore: true });
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
   const apiKey = (process.env.CURSEFORGE_API_KEY || '').trim();
   if (!apiKey) {
+    applySecurityHeaders(res, { noStore: true });
     return res.status(503).json({ error: 'CurseForge proxy not configured' });
   }
 
-  const rl = checkRateLimit(getClientIp(req));
+  const rl = await consumeRateLimit({
+    bucketKey: `cf:min:${getClientIp(req)}`,
+    windowSec: RATE_WINDOW_SEC,
+    maxHits: RATE_MAX_REQ,
+  });
+  res.setHeader('X-CraftDeck-RateLimit-Store', rl.store);
   if (!rl.allowed) {
-    res.setHeader('Retry-After', String(rl.retryAfterSec));
+    res.setHeader('Retry-After', String(rl.retryAfterSec || 60));
+    applySecurityHeaders(res, { noStore: true });
     return res.status(429).json({ error: 'Rate limit exceeded' });
   }
 
@@ -245,10 +229,16 @@ module.exports = async function handler(req, res) {
   if (req.method === 'POST') {
     const action = String((req.query && req.query.action) || '').trim();
     if (!ALLOWED_POST_ACTIONS.has(action)) {
+      applySecurityHeaders(res, { noStore: true });
       return res.status(400).json({ error: 'Unsupported POST action' });
     }
     const parsedBody = await readJsonBody(req);
+    if (parsedBody.tooLarge) {
+      applySecurityHeaders(res, { noStore: true });
+      return res.status(413).json({ error: parsedBody.error });
+    }
     if (parsedBody.error) {
+      applySecurityHeaders(res, { noStore: true });
       return res.status(400).json({ error: parsedBody.error });
     }
     const bodyObj = parsedBody.data || {};
@@ -303,6 +293,7 @@ module.exports = async function handler(req, res) {
           res.setHeader('Retry-After', ra.trim());
         }
       }
+      applySecurityHeaders(res, { noStore: true });
       const status = upstream.status === 404 ? 404 : upstream.status === 429 ? 429 : 502;
       return res.status(status).json({ error: `CurseForge upstream HTTP ${upstream.status}` });
     }
@@ -337,6 +328,7 @@ module.exports = async function handler(req, res) {
     }
     return res.status(200).json(payload);
   } catch (err) {
+    applySecurityHeaders(res, { noStore: true });
     const isTimeout = err && err.name === 'AbortError';
     return res.status(isTimeout ? 504 : 502).json({
       error: isTimeout ? 'CurseForge upstream timeout' : 'CurseForge upstream request failed',

@@ -1,27 +1,10 @@
 'use strict';
 
-const ALLOWED_ORIGINS = new Set([
-  'https://craftdeck.space',
-  'https://www.craftdeck.space',
-  'https://craftdeck-minecraft.vercel.app',
-  'http://127.0.0.1:42891',
-  'http://localhost:42891',
-]);
-
-function applyCors(req, res) {
-  const origin = req.headers.origin;
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
-  } else {
-    res.setHeader('Access-Control-Allow-Origin', 'https://craftdeck.space');
-  }
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-}
+const { applyCors, applySecurityHeaders } = require('./_lib/security');
 
 module.exports = function handler(req, res) {
-  applyCors(req, res);
+  applySecurityHeaders(res);
+  applyCors(req, res, { methods: 'GET, OPTIONS', headers: 'Content-Type' });
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
   }

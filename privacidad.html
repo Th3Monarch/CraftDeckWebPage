@@ -6,7 +6,7 @@
     <title>Política de Privacidad — CraftDeck</title>
     <meta
       name="description"
-      content="Política de privacidad y cookies de CraftDeck: responsable del tratamiento, finalidad, plazos de conservación y derechos de las personas usuarias."
+      content="Política de privacidad y cookies de CraftDeck: responsable del tratamiento, Supabase, OAuth, proxies API, Google Drive, GTM opcional, retención y derechos de las personas usuarias."
     />
     <link rel="canonical" href="https://craftdeck.space/privacidad.html" />
 
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Política de Privacidad — CraftDeck" />
     <meta
       property="og:description"
-      content="Información sobre privacidad, almacenamiento local, servicios de terceros y derechos en la web de CraftDeck."
+      content="Transparencia sobre datos de cuenta opcional, almacenamiento local, servicios de terceros, analítica consentida y eliminación de cuenta en CraftDeck."
     />
     <meta property="og:image" content="https://craftdeck.space/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -37,7 +37,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-legal-page="privacy">
     <div class="bg-ambient" aria-hidden="true">
       <div class="bg-glow-top"></div>
       <div class="bg-grid"></div>
@@ -46,29 +46,38 @@
     <header class="navbar">
       <div class="container nav-inner">
         <a href="index.html" class="brand" aria-label="CraftDeck Inicio">
-          <img
-            src="assets/appicon-96.webp"
-            alt="Logotipo de CraftDeck"
-            class="brand-icon"
-            width="38"
-            height="38"
-            decoding="async"
-          />
+          <img src="assets/appicon-96.webp" alt="Logotipo de CraftDeck" class="brand-icon" width="38" height="38" decoding="async" />
           <span class="brand-name">CraftDeck</span>
         </a>
         <div class="nav-actions">
-          <a href="index.html" class="btn-secondary btn-sm">← Volver a descargas</a>
+          <div class="lang-picker">
+            <button id="lang-toggle" class="btn-ghost btn-lang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+              <span id="lang-label">ES</span>
+              <svg class="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div id="lang-menu" class="lang-menu hidden" role="listbox" aria-label="Idiomas">
+              <button type="button" class="lang-option" role="option" data-lang-option="es" aria-selected="true"><span class="lang-code">ES</span><span>Español</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="en" aria-selected="false"><span class="lang-code">EN</span><span>English</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="pt" aria-selected="false"><span class="lang-code">PT</span><span>Português</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="fr" aria-selected="false"><span class="lang-code">FR</span><span>Français</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="de" aria-selected="false"><span class="lang-code">DE</span><span>Deutsch</span></button>
+            </div>
+          </div>
+          <a href="index.html" class="btn-secondary btn-sm" data-legal-i18n="back">← Volver a inicio</a>
         </div>
       </div>
     </header>
 
     <main class="container legal-page">
-      <span class="eyebrow">Privacidad y cookies</span>
-      <h1 class="legal-title">Política de Privacidad</h1>
-      <p class="legal-updated">Última actualización: 13/12/2026</p>
+      <span class="eyebrow" data-legal-i18n="eyebrow">Privacidad y cookies</span>
+      <h1 class="legal-title" data-legal-i18n="title">Política de Privacidad</h1>
+      <p class="legal-updated" data-legal-i18n="updated">Última actualización: 23/12/2026</p>
+      <div id="legal-lang-note" class="status-banner status-banner--info hidden" style="margin-bottom:18px;"></div>
 
       <section class="legal-card">
-        <h2>1. Quién trata los datos (Responsable)</h2>
+        <h2 data-legal-i18n="s1Title">1. Quién trata los datos (Responsable)</h2>
         <ul>
           <li><strong>Titular:</strong> Manuel Guia</li>
           <li><strong>Cédula de Identidad (DNI):</strong> V-32.904.908</li>
@@ -79,48 +88,64 @@
       </section>
 
       <section class="legal-card">
-        <h2>2. Qué datos se tratan y para qué</h2>
+        <h2 data-legal-i18n="s2Title">2. Qué datos se tratan y servicios utilizados</h2>
         <p>
-          Esta web es un portal estático de descarga y <strong>no incluye formularios de registro, contacto ni pagos</strong>. Solo se producen los siguientes tratamientos técnicos:
+          Puedes descargar y usar <strong>CraftDeck</strong> localmente sin registrarte. Además del portal de descargas y documentación, la web ofrece una <strong>Cuenta CraftDeck opcional</strong> (<code>/login</code> y <code>/account</code>) y funciones proxy en Vercel. Los tratamientos reales son:
         </p>
         <ul>
-          <li>
-            <strong>Registros técnicos del alojamiento (Vercel):</strong> al visitar la web, el proveedor de alojamiento recibe tu dirección IP y datos técnicos de la petición (navegador, hora, página solicitada) con el único fin de entregar la web con seguridad y prevenir abusos.
-          </li>
-          <li>
-            <strong>Almacenamiento local técnico (<code>localStorage</code>):</strong> guardamos únicamente tu idioma elegido (<code>craftdeck-web-lang</code>) y tu decisión sobre cookies (<code>craftdeck-cookie-consent</code>). No se usan para rastrearte ni se comparten con terceros.
-          </li>
-          <li>
-            <strong>Consultas a servicios de terceros necesarios para mostrar la web:</strong> tu navegador solicita las tipografías a <strong>Google Fonts</strong> y la lista de versiones públicas a la <strong>API de GitHub Releases</strong> (<code>api.github.com</code>) para ofrecerte el enlace directo al ejecutable.
-          </li>
-          <li>
-            <strong>Analítica de visitas opcional (solo con tu permiso):</strong> si pulsas <em>Aceptar</em> en el aviso de cookies y el titular ha activado una herramienta de medición (por ejemplo, Google Analytics 4 con IP anonimizada), se recopilarán estadísticas agregadas de uso. Si pulsas <em>Rechazar</em>, no se carga ningún script de analítica.
-          </li>
+          <li><strong>Alojamiento y registros técnicos (Vercel):</strong> recibe tu dirección IP y metadatos de la petición (navegador, ruta, hora) para servir la web de forma segura y aplicar límites anti-abuso en las APIs.</li>
+          <li><strong>Cuenta CraftDeck opcional (Supabase Auth y PostgreSQL):</strong> si creas una cuenta, tratamos tu correo electrónico, identificadores OAuth (Google o Discord), nombre visible, URL de avatar, nombre/UUID de Minecraft si lo vinculas, preferencia del canal Beta y estado de 2FA (TOTP). La sincronización en la nube (<code>user_preferences_sync</code>) guarda únicamente una lista blanca de preferencias de interfaz (tema, idioma, colores, macros, plantillas MOTD y alertas). <strong>Nunca</strong> se suben tus mundos, servidores ni claves API personales a CraftDeck Cloud.</li>
+          <li><strong>Proveedores OAuth y perfil de Minecraft:</strong> <strong>Google OAuth</strong> y <strong>Discord OAuth</strong> para inicio de sesión opcional; <strong>Mojang API</strong> y <strong>mc-heads.net</strong> (a través de <code>/api/minecraft-profile</code>) para consultar UUID y avatar público de Minecraft.</li>
+          <li><strong>Google Drive (alcance mínimo <code>drive.file</code>):</strong> el endpoint <code>/api/gdrive-token</code> solo realiza el intercambio seguro de tokens PKCE con Google OAuth. CraftDeck no almacena los archivos <code>.craftdeck</code> de tu Drive en sus propios servidores.</li>
+          <li><strong>Proxies de integración:</strong> <strong>Cloudflare Workers AI</strong> (<code>/api/ai</code>) para responder consultas del Asistente IA usando cuotas por IP o por cuenta autenticada; <strong>CurseForge API</strong> (<code>/api/cf</code>) para buscar mods/plugins sin exponer la clave API; y <strong>GitHub Releases API</strong> (vía <code>/api/updates</code> o directamente desde el navegador) para listar versiones y hashes SHA-256.</li>
+          <li><strong>Estadísticas anónimas de descargas/actualizaciones:</strong> <code>/api/updates</code> puede registrar eventos agregados anónimos en <code>download_events</code> (versión, canal, plataforma y tipo de paquete) sin incluir correo ni perfil de usuario.</li>
+          <li><strong>Recursos externos del frontend:</strong> <strong>Google Fonts</strong> (tipografías) y <strong>jsDelivr</strong> (SDK oficial de Supabase en <code>/login</code> y <code>/account</code>).</li>
+          <li><strong>Analítica opcional (solo con consentimiento):</strong> <strong>Google Tag Manager (<code>GTM-N2PG586D</code>)</strong> únicamente se carga si pulsas explícitamente <em>Aceptar</em> en el aviso de cookies. Si pulsas <em>Rechazar</em>, no se carga.</li>
         </ul>
       </section>
 
       <section class="legal-card">
-        <h2>3. Plazo de conservación</h2>
+        <h2 data-legal-i18n="s3Title">3. Almacenamiento local y cookies</h2>
         <ul>
-          <li>Las preferencias locales en tu navegador (<code>craftdeck-web-lang</code> y <code>craftdeck-cookie-consent</code>) permanecen hasta que borres los datos del sitio o cambies tu elección en <em>Preferencias de cookies</em>.</li>
-          <li>Los registros técnicos de ejecución en <strong>Vercel (plan Hobby gratuito)</strong> se conservan durante <strong>1 hora</strong>, y el historial técnico de despliegues hasta 30 días, conforme a la política de retención y seguridad de Vercel.</li>
-          <li>Los datos estadísticos de <strong>Google Tag Manager / Google Analytics</strong> (que solo se cargan si pulsas <em>Aceptar</em> en el aviso de cookies) se conservan durante el plazo configurado en Google Analytics (2 meses por defecto para datos a nivel de evento).</li>
+          <li><code>craftdeck-web-lang</code> (<code>localStorage</code>): recuerda el idioma elegido (<code>es</code>, <code>en</code>, <code>pt</code>, <code>fr</code> o <code>de</code>).</li>
+          <li><code>craftdeck-cookie-consent</code> (<code>localStorage</code>): guarda tu decisión sobre analítica opcional (<code>accepted</code> o <code>rejected</code>).</li>
+          <li><code>craftdeck-releases-cache-v5</code> (<code>sessionStorage</code>): caché temporal de 3 minutos con la lista pública de releases de GitHub para reducir peticiones.</li>
+          <li>Tokens de sesión de <strong>Supabase Auth</strong> (solo si inicias sesión en <code>/login</code> o <code>/account</code>) y estado temporal de vinculación con la app de escritorio (<code>sessionStorage</code>).</li>
+          <li>En la app de escritorio, las credenciales se almacenan localmente cifradas con <strong>Windows DPAPI</strong> o <strong>Linux Keyring</strong>.</li>
         </ul>
       </section>
 
       <section class="legal-card">
-        <h2>4. Tus derechos y marco legal en Venezuela</h2>
+        <h2 data-legal-i18n="s4Title">4. Plazos de conservación y eliminación de cuenta</h2>
+        <ul>
+          <li><strong>Preferencias locales:</strong> permanecen en tu navegador hasta que borres los datos del sitio o cambies tu elección en <em>Preferencias de cookies</em>.</li>
+          <li><strong>Registros técnicos de Vercel (plan Hobby):</strong> se conservan conforme a la política de retención de Vercel (1 hora para logs de ejecución en vivo).</li>
+          <li><strong>Datos de Cuenta CraftDeck (Supabase):</strong> se conservan mientras mantengas tu cuenta activa. Puedes eliminar tu cuenta de forma permanente y autogestionada en cualquier momento desde <a href="/account" class="link-subtle">/account → Eliminar cuenta</a> (ejecuta la función <code>delete_my_account</code>, que borra preferencias sincronizadas, perfil y usuario de autenticación).</li>
+          <li><strong>Límites de abuso de API (<code>api_rate_limits</code>):</strong> contadores temporales con limpieza periódica automática tras expirar la ventana.</li>
+          <li><strong>Analítica opcional (GTM/GA):</strong> según el plazo configurado en Google Analytics (2 meses por defecto para datos a nivel de evento) si aceptaste cookies.</li>
+        </ul>
+      </section>
+
+      <section class="legal-card">
+        <h2 data-legal-i18n="s5Title">5. Tus derechos y marco legal en Venezuela</h2>
         <p>
-          De conformidad con los <strong>artículos 28 (Habeas Data) y 60 de la Constitución de la República Bolivariana de Venezuela (CRBV)</strong>, la <strong>Ley Orgánica del Tribunal Supremo de Justicia (arts. 167–178)</strong> y la <strong>Ley Especial contra los Delitos Informáticos</strong>, tienes derecho a conocer qué datos se tratan sobre ti y con qué finalidad, así como a solicitar su <strong>acceso, actualización, rectificación o supresión (destrucción)</strong>, y a retirar tu consentimiento en cualquier momento escribiendo a <a href="mailto:craftdeckv4@gmail.com" class="link-subtle">craftdeckv4@gmail.com</a>.
+          De conformidad con los <strong>artículos 28 (Habeas Data) y 60 de la Constitución de la República Bolivariana de Venezuela (CRBV)</strong>, la <strong>Ley Orgánica del Tribunal Supremo de Justicia (arts. 167–178)</strong> y la <strong>Ley Especial contra los Delitos Informáticos</strong>, tienes derecho a conocer qué datos se tratan sobre ti y con qué finalidad, solicitar su <strong>acceso, actualización, rectificación o supresión</strong>, y retirar tu consentimiento en cualquier momento escribiendo a <a href="mailto:craftdeckv4@gmail.com" class="link-subtle">craftdeckv4@gmail.com</a>.
         </p>
         <p>
-          <strong>Autoridad competente:</strong> Venezuela no cuenta con una agencia administrativa autónoma dedicada exclusivamente a la protección de datos personales. El ejercicio y tutela de estos derechos corresponde a los <strong>tribunales competentes de la República Bolivariana de Venezuela</strong> mediante la acción constitucional de <em>Habeas Data</em>, así como al acompañamiento constitucional de la <strong>Defensoría del Pueblo</strong> (art. 281 CRBV). Si accedes desde la Unión Europea u otro país con autoridad propia de protección de datos, también puedes acudir ante la autoridad local de tu residencia.
+          <strong>Autoridad competente:</strong> Venezuela no cuenta con una agencia administrativa autónoma dedicada exclusivamente a la protección de datos personales. La tutela corresponde a los <strong>tribunales competentes de la República Bolivariana de Venezuela</strong> mediante <em>Habeas Data</em> y a la <strong>Defensoría del Pueblo</strong> (art. 281 CRBV). Si resides en la Unión Europea u otra jurisdicción con autoridad de protección de datos, también puedes acudir ante la autoridad local correspondiente.
+        </p>
+      </section>
+
+      <section class="legal-card">
+        <h2 data-legal-i18n="s6Title">6. Nota sobre validación legal continua</h2>
+        <p>
+          Este documento refleja el funcionamiento técnico real del proyecto en su estado actual (software gratuito y proyecto personal sin planes de pago activos). Si en el futuro se incorporan pagos, suscripciones comerciales, entidad jurídica o nuevas integraciones de terceros, los apartados de base legal, transferencias internacionales y plazos de conservación deberán ser revisados formalmente por asesoría legal antes de su publicación.
         </p>
       </section>
 
       <div class="legal-cta-row">
-        <a href="index.html" class="btn-primary btn-lg">Volver a CraftDeck</a>
-        <button type="button" class="btn-secondary btn-lg" data-open-cookie-settings>
+        <a href="index.html" class="btn-primary btn-lg" data-legal-i18n="ctaHome">Volver a CraftDeck</a>
+        <button type="button" class="btn-secondary btn-lg" data-open-cookie-settings data-legal-i18n="ctaCookies">
           Cambiar preferencias de cookies
         </button>
       </div>
@@ -129,20 +154,12 @@
     <footer class="footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img
-            src="assets/appicon-96.webp"
-            alt=""
-            aria-hidden="true"
-            width="28"
-            height="28"
-            loading="lazy"
-            decoding="async"
-            class="brand-icon"
-          />
+          <img src="assets/appicon-96.webp" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" class="brand-icon" />
           <span><strong>CraftDeck</strong> · GNU GPLv3 · Go + Wails v2</span>
         </div>
         <div class="footer-links">
           <a href="index.html">Inicio</a>
+          <a href="docs.html">Documentación</a>
           <a href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer">Discord</a>
           <a href="privacidad.html" aria-current="page">Privacidad</a>
           <a href="terminos.html">Términos</a>
@@ -151,6 +168,7 @@
       </div>
     </footer>
 
+    <script src="legal-i18n.js"></script>
     <script defer src="consent.js"></script>
   </body>
 </html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentación — CraftDeck v4.2.0</title>
+    <meta
+      name="description"
+      content="Documentación oficial de CraftDeck v4.2.0: instalación en Windows y Linux, 11 motores de Minecraft, Modrinth y CurseForge, Java portable, backups .craftdeck, Google Drive, redes, GeyserMC y solución de errores."
+    />
+    <link rel="canonical" href="https://craftdeck.space/docs.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://craftdeck.space/docs.html" />
+    <meta property="og:title" content="Documentación oficial — CraftDeck v4.2.0" />
+    <meta property="og:description" content="Guía práctica de instalación, motores, mods, plugins, redes, backups y resolución de problemas para CraftDeck v4.2.0." />
+    <meta property="og:image" content="https://craftdeck.space/assets/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#090b0f" />
+
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="docs.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#docs-main">Saltar al contenido</a>
+
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="bg-glow-top"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="CraftDeck Inicio">
+          <img src="assets/appicon-96.webp" alt="Logotipo de CraftDeck" class="brand-icon" width="34" height="34" decoding="async" />
+          <span class="brand-name">CraftDeck</span>
+          <span class="version-pill">v4.2.0</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html" data-docs-i18n="navHome">Inicio</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+          <a href="https://github.com/Th3Monarch/CraftDeck-V4#readme" target="_blank" rel="noopener noreferrer">README GitHub</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-picker">
+            <button id="lang-toggle" class="btn-ghost btn-lang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+              </svg>
+              <span id="lang-label">ES</span>
+              <svg class="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div id="lang-menu" class="lang-menu hidden" role="listbox" aria-label="Idiomas">
+              <button type="button" class="lang-option" role="option" data-lang-option="es" aria-selected="true"><span class="lang-code">ES</span><span>Español</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="en" aria-selected="false"><span class="lang-code">EN</span><span>English</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="pt" aria-selected="false"><span class="lang-code">PT</span><span>Português</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="fr" aria-selected="false"><span class="lang-code">FR</span><span>Français</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="de" aria-selected="false"><span class="lang-code">DE</span><span>Deutsch</span></button>
+            </div>
+          </div>
+          <a class="btn-ghost" href="/login" data-docs-i18n="navAccount">Mi Cuenta</a>
+          <a id="nav-download-btn" class="btn-primary btn-sm" href="index.html#download-hub" data-docs-i18n="navDownload">Descargar</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container docs-layout">
+      <div class="docs-mobile-bar">
+        <button id="docs-toc-toggle" class="docs-toc-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">
+          <span data-docs-i18n="tocToggle">Índice de documentación</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+      </div>
+
+      <aside id="docs-sidebar" class="docs-sidebar" aria-label="Índice de documentación">
+        <div class="docs-search-wrap">
+          <label for="docs-search" class="docs-search-label" data-docs-i18n="searchLabel">Buscar en la documentación</label>
+          <input id="docs-search" class="docs-search-input" type="search" placeholder="Ej: Java, Paper, Geyser, backup…" autocomplete="off" />
+        </div>
+
+        <nav class="docs-nav">
+          <div class="docs-nav-group">
+            <div class="docs-nav-group-title">Primeros pasos</div>
+            <a class="docs-nav-link is-active" href="#intro">1. Introducción</a>
+            <a class="docs-nav-link" href="#install">2. Requisitos e instalación</a>
+            <a class="docs-nav-link" href="#first-setup">3. Primera configuración</a>
+            <a class="docs-nav-link" href="#create-server">4. Crear un servidor</a>
+          </div>
+          <div class="docs-nav-group">
+            <div class="docs-nav-group-title">Motores de Minecraft</div>
+            <a class="docs-nav-link" href="#paper-purpur">5. Paper y Purpur</a>
+            <a class="docs-nav-link" href="#fabric">6. Fabric y Quilt</a>
+            <a class="docs-nav-link" href="#forge-neoforge">7. Forge, NeoForge e híbridos</a>
+            <a class="docs-nav-link" href="#vanilla">8. Vanilla</a>
+          </div>
+          <div class="docs-nav-group">
+            <div class="docs-nav-group-title">Contenido y rendimiento</div>
+            <a class="docs-nav-link" href="#mods">9. Instalación de mods</a>
+            <a class="docs-nav-link" href="#plugins">10. Gestión de plugins</a>
+            <a class="docs-nav-link" href="#java">11. Java portable</a>
+            <a class="docs-nav-link" href="#memory">12. Memoria y JVM</a>
+            <a class="docs-nav-link" href="#console">13. Consola y alertas</a>
+          </div>
+          <div class="docs-nav-group">
+            <div class="docs-nav-group-title">Datos, red y mantenimiento</div>
+            <a class="docs-nav-link" href="#backups">14. Backups y .craftdeck</a>
+            <a class="docs-nav-link" href="#restore">15. Restauración</a>
+            <a class="docs-nav-link" href="#networking">16. Redes y túneles</a>
+            <a class="docs-nav-link" href="#crossplay">17. GeyserMC y Floodgate</a>
+            <a class="docs-nav-link" href="#updates">18. Actualizaciones</a>
+            <a class="docs-nav-link" href="#troubleshooting">19. Solución de errores</a>
+            <a class="docs-nav-link" href="#faq-docs">20. Preguntas frecuentes</a>
+          </div>
+        </nav>
+        <p id="docs-no-results" class="docs-no-results hidden" data-docs-i18n="noResults">No se encontraron secciones para esa búsqueda.</p>
+      </aside>
+
+      <main id="docs-main" class="docs-content">
+        <header class="docs-hero">
+          <h1 data-docs-i18n="heroTitle">Documentación oficial de CraftDeck</h1>
+          <p data-docs-i18n="heroDesc">Guía técnica completa y verificada para CraftDeck v4.2.0 en Windows 10/11 (x64) y Linux x86_64 (Beta).</p>
+          <div id="docs-lang-note" class="docs-lang-note hidden"></div>
+        </header>
+
+        <section id="intro" class="docs-section">
+          <h2>1. Introducción a CraftDeck</h2>
+          <p><strong>CraftDeck</strong> es una aplicación de escritorio nativa y de código abierto (<strong>GNU GPLv3</strong>) desarrollada con <strong>Go</strong>, <strong>Wails v2</strong> y <strong>TypeScript</strong>. Permite crear, configurar, respaldar y administrar servidores locales de Minecraft desde una única interfaz, sin editar archivos <code>start.bat</code> ni recordar comandos complejos.</p>
+          <ul>
+            <li><strong>Local-first y gratuita:</strong> todos tus mundos y servidores viven en tu propio equipo. La Cuenta CraftDeck es 100% opcional.</li>
+            <li><strong>11 motores compatibles</strong> obtenidos mediante MCJars API v2 con respaldo oficial.</li>
+            <li><strong>5 idiomas integrados:</strong> Español, Inglés, Portugués, Francés y Alemán.</li>
+          </ul>
+        </section>
+
+        <section id="install" class="docs-section">
+          <h2>2. Requisitos e instalación</h2>
+          <div class="docs-table-wrap">
+            <table class="docs-table">
+              <thead>
+                <tr><th>Sistema operativo</th><th>Paquetes oficiales</th><th>Notas</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Windows 10 / 11 (x64)</td><td><code>CraftDeck-Setup-v4.2.0.exe</code> / <code>CraftDeck-Portable-v4.2.0.exe</code></td><td>WebView2 integrado en Windows 11 y mayoría de Windows 10.</td></tr>
+                <tr><td>Linux (x86_64 · Beta)</td><td><code>.AppImage</code> / <code>.deb</code></td><td>Requiere librerías GTK3/WebKit2GTK para la ventana nativa.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Verificar integridad en Windows (PowerShell)</h3>
+          <div class="docs-code-wrap"><pre><code>Get-FileHash ".\CraftDeck-Setup-v4.2.0.exe" -Algorithm SHA256</code></pre></div>
+          <h3>Instalar y verificar en Linux</h3>
+          <div class="docs-code-wrap"><pre><code>chmod +x CraftDeck-v4.2.0-linux-x86_64.AppImage
+./CraftDeck-v4.2.0-linux-x86_64.AppImage
+
+# O en Debian / Ubuntu:
+sudo apt install ./CraftDeck-v4.2.0-linux-amd64.deb
+
+# Verificar hash SHA-256:
+sha256sum -c SHA256SUMS.txt --ignore-missing</code></pre></div>
+          <div class="docs-callout">Compara siempre el resultado con el archivo oficial <code>SHA256SUMS.txt</code> de la misma release en GitHub.</div>
+        </section>
+
+        <section id="first-setup" class="docs-section">
+          <h2>3. Primera configuración</h2>
+          <ul>
+            <li><strong>Perfiles de espacio de trabajo (v4.2.0):</strong> puedes mantener hasta <strong>8 perfiles locales</strong> aislados (tema, idioma, colores, macros, plantillas MOTD, sonido y servidores independientes).</li>
+            <li><strong>Estudio visual:</strong> incluye 20 fondos HD integrados, 7 temas de color y 36 iconos de servidor/avatar.</li>
+            <li><strong>Cuenta CraftDeck (opcional):</strong> desde <em>Ajustes → Cuentas</em> puedes iniciar sesión en <code>craftdeck.space</code> (Google, Discord o correo con OTP/contraseña/2FA) para activar badges, canal Beta y sincronización ligera de preferencias. Las credenciales se almacenan cifradas con <strong>Windows DPAPI</strong> o <strong>Linux Keyring</strong>.</li>
+          </ul>
+        </section>
+
+        <section id="create-server" class="docs-section">
+          <h2>4. Crear un servidor</h2>
+          <p>Abre la pestaña <strong>Nuevo</strong> para seguir el asistente guiado de 3 pasos:</p>
+          <ol>
+            <li><strong>Motor y versión:</strong> elige uno de los 11 motores y la versión de Minecraft (MC 1.8 → última disponible).</li>
+            <li><strong>Identidad y recursos:</strong> define nombre, icono (con auto-enderezado EXIF, rotación y volteo), RAM mínima/máxima y puerto.</li>
+            <li><strong>Descarga y preparación:</strong> CraftDeck descarga el JAR, comprueba o instala la versión portable de Java adecuada y te pide aceptar el <strong>EULA oficial de Minecraft</strong>.</li>
+          </ol>
+        </section>
+
+        <section id="paper-purpur" class="docs-section">
+          <h2>5. Paper y Purpur (y Folia / Spigot)</h2>
+          <p>Son los motores recomendados para servidores orientados a <strong>plugins</strong> y alto rendimiento:</p>
+          <ul>
+            <li><strong>PaperMC:</strong> opción recomendada para la mayoría de comunidades por estabilidad y optimizaciones.</li>
+            <li><strong>Purpur:</strong> fork de Paper con opciones extra de personalización jugable.</li>
+            <li><strong>Folia:</strong> variante multihilo pensada para servidores grandes con plugins compatibles.</li>
+            <li><strong>Spigot:</strong> opción clásica compatible con plugins heredados.</li>
+          </ul>
+        </section>
+
+        <section id="fabric" class="docs-section">
+          <h2>6. Fabric (y Quilt)</h2>
+          <p>Ideal para mods ligeros, rendimiento (Lithium, Sodium/server) y actualizaciones rápidas a nuevas versiones de Minecraft. <strong>Quilt</strong> funciona como alternativa compatible para la mayoría del ecosistema Fabric.</p>
+          <div class="docs-callout">Recuerda instalar <strong>Fabric API</strong> (o Quilted Fabric API) desde la pestaña <strong>Addons</strong> si tus mods la requieren.</div>
+        </section>
+
+        <section id="forge-neoforge" class="docs-section">
+          <h2>7. Forge, NeoForge e híbridos</h2>
+          <ul>
+            <li><strong>Forge:</strong> ecosistema clásico de modpacks pesados y versiones 1.12.2 / 1.20.1.</li>
+            <li><strong>NeoForge:</strong> rama moderna para modpacks de Minecraft 1.20.4+ y superiores.</li>
+            <li><strong>Arclight y Mohist (híbridos):</strong> permiten combinar mods y plugins en un mismo servidor; usa el selector dual Mods / Plugins en <strong>Addons</strong> para evitar conflictos.</li>
+          </ul>
+        </section>
+
+        <section id="vanilla" class="docs-section">
+          <h2>8. Vanilla</h2>
+          <p>Servidor oficial de Mojang sin modificaciones ni plugins. Recomendado para pruebas rápidas, snapshots o supervivencia pura. Soporta datapacks dentro de la carpeta del mundo.</p>
+        </section>
+
+        <section id="mods" class="docs-section">
+          <h2>9. Instalación de mods</h2>
+          <p>En la pestaña <strong>Addons</strong> puedes buscar e instalar desde <strong>Modrinth v2</strong> y <strong>CurseForge</strong> (vía proxy oficial <code>/api/cf</code>, sin exponer claves API en el cliente):</p>
+          <ul>
+            <li>Filtrado automático por versión de Minecraft y cargador activo.</li>
+            <li>Verificación de integridad SHA-512 en Modrinth e instalación de dependencias requeridas.</li>
+            <li>Soporte optimizado para <strong>modpacks grandes (+700 mods)</strong> con reintentos ante límites <code>HTTP 429</code>.</li>
+          </ul>
+        </section>
+
+        <section id="plugins" class="docs-section">
+          <h2>10. Gestión de plugins</h2>
+          <p>En servidores Paper, Purpur, Folia, Spigot o híbridos (Arclight/Mohist), instala plugins directamente en la carpeta <code>plugins/</code> desde Modrinth o CurseForge. En híbridos, utiliza el selector dual para elegir explícitamente si estás instalando un mod o un plugin.</p>
+        </section>
+
+        <section id="java" class="docs-section">
+          <h2>11. Java</h2>
+          <p>CraftDeck detecta instalaciones existentes y puede descargar <strong>Adoptium Temurin portable</strong> automáticamente desde <em>Ajustes → Java</em> sin modificar el <code>PATH</code> global del sistema.</p>
+          <div class="docs-table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>Versión de Minecraft</th><th>Java recomendado</th></tr></thead>
+              <tbody>
+                <tr><td>1.8 – 1.16.5</td><td>Java 8 (o Java 17 según mods)</td></tr>
+                <tr><td>1.17</td><td>Java 17</td></tr>
+                <tr><td>1.18 – 1.20.4</td><td>Java 17</td></tr>
+                <tr><td>1.20.5 – última</td><td>Java 21 (o Java 25 cuando el motor lo requiera)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="memory" class="docs-section">
+          <h2>12. Configuración de memoria y JVM</h2>
+          <p>Ajusta RAM mínima y máxima en <em>Configuración → Motor</em>. Como regla práctica, deja al menos <strong>2–4 GB libres</strong> para tu sistema operativo y el cliente de Minecraft.</p>
+          <ul>
+            <li><strong>Vanilla / Paper pequeño (2–6 jugadores):</strong> 2–4 GB RAM.</li>
+            <li><strong>Plugins + Crossplay:</strong> 4–6 GB RAM.</li>
+            <li><strong>Modpacks medianos/grandes:</strong> 6–10 GB RAM.</li>
+            <li>CraftDeck incluye presets de flags JVM optimizados (como Aikar’s Flags) listos para activar.</li>
+          </ul>
+        </section>
+
+        <section id="console" class="docs-section">
+          <h2>13. Consola y alertas</h2>
+          <ul>
+            <li>Salida en vivo con telemetría SVG de <strong>RAM, CPU y PID</strong>.</li>
+            <li><strong>Macros editables</strong> e historial de comandos recientes.</li>
+            <li><strong>10 efectos de sonido reales</strong> (ciclo de vida, jugadores, chat, errores, lag y comandos) con control de volumen (5–100%), botón de silencio rápido y gracia de 12 s al iniciar.</li>
+            <li>Diagnóstico inteligente de crashes conectado al <strong>Asistente IA</strong>.</li>
+          </ul>
+        </section>
+
+        <section id="backups" class="docs-section">
+          <h2>14. Backups y paquetes .craftdeck</h2>
+          <ul>
+            <li><strong>Backups ZIP transaccionales</strong> con protección anti-symlinks desde la pestaña de gestión del servidor.</li>
+            <li><strong>Paquetes portátiles <code>.craftdeck</code> (v4.2.0):</strong> exportan un servidor completo (soporte hasta 64 GB, 250,000 entradas y 8 GB por archivo) sin recomprimir <code>.jar</code>, <code>.mca</code> ni <code>.zip</code>.</li>
+            <li><strong>Respaldo en Google Drive:</strong> usa el permiso mínimo <code>drive.file</code> con subidas/descargas reanudables en bloques de 16 MiB y verificación previa de cuota en la nube y espacio local.</li>
+          </ul>
+        </section>
+
+        <section id="restore" class="docs-section">
+          <h2>15. Restauración</h2>
+          <p>Puedes restaurar una copia ZIP existente directamente sobre el servidor detenido, o importar un archivo <strong><code>.craftdeck</code></strong> local (haciendo doble clic en Windows) o desde tu cuenta de Google Drive vinculada en <em>Ajustes → Cuentas</em>.</p>
+          <div class="docs-callout docs-callout--warn">Detén siempre el servidor antes de restaurar un mundo o archivo <code>.craftdeck</code> para evitar corrupción de regiones <code>.mca</code>.</div>
+        </section>
+
+        <section id="networking" class="docs-section">
+          <h2>16. Redes y túneles</h2>
+          <p>En la pestaña <strong>Red</strong> puedes compartir tu servidor sin abrir puertos en el router:</p>
+          <ul>
+            <li><strong>Pinggy.io:</strong> túnel rápido integrado en Go puro (dirección temporal lista para jugar).</li>
+            <li><strong>playit.gg:</strong> ideal para direcciones persistentes gratuitas.</li>
+            <li><strong>Tailscale / Radmin VPN:</strong> red privada directa de baja latencia entre amigos.</li>
+            <li>Incluye ayudas para reglas de firewall y mensajes de invitación listos para copiar.</li>
+          </ul>
+        </section>
+
+        <section id="crossplay" class="docs-section">
+          <h2>17. GeyserMC y Floodgate</h2>
+          <p>En servidores compatibles (Paper, Purpur, Spigot, etc.), CraftDeck instala <strong>GeyserMC y Floodgate</strong> oficiales en 1 clic con verificación SHA-256 para que jugadores de <strong>Bedrock</strong> (móvil, consola y Windows Bedrock) entren junto a jugadores de <strong>Java</strong>.</p>
+          <div class="docs-callout">Bedrock utiliza por defecto el puerto <strong>UDP 19132</strong>. Asegúrate de permitirlo en tu firewall o usar un túnel compatible con UDP (como playit.gg).</div>
+        </section>
+
+        <section id="updates" class="docs-section">
+          <h2>18. Actualizaciones</h2>
+          <p>Desde el modal integrado de actualizaciones (conectado a <code>/api/updates</code> con respaldo directo en GitHub Releases), CraftDeck descarga la nueva versión con barra de progreso, verifica su <strong>hash SHA-256</strong> exacto contra <code>SHA256SUMS.txt</code> y realiza reemplazo atómico con rollback ante errores.</p>
+          <p>Si vinculas tu Cuenta CraftDeck, puedes activar el canal <strong>Beta</strong> para probar versiones preliminares antes del lanzamiento estable.</p>
+        </section>
+
+        <section id="troubleshooting" class="docs-section">
+          <h2>19. Solución de errores</h2>
+          <ul>
+            <li><strong>El servidor se cierra al arrancar:</strong> revisa el mensaje de EULA, la versión de Java asignada y usa el diagnóstico del Asistente IA en la pestaña Consola.</li>
+            <li><strong>Puerto ocupado (<code>Address already in use</code>):</strong> comprueba que no haya otro proceso Java usando el puerto <code>25565</code> o cambia el puerto en <em>Configuración</em>.</li>
+            <li><strong>Amigos no pueden conectarse:</strong> verifica el firewall de Windows/Linux y usa un túnel (Pinggy/playit.gg) o VPN (Tailscale/Radmin) si estás detrás de CGNAT.</li>
+            <li><strong>Error HTTP 429 en CurseForge:</strong> espera unos segundos; CraftDeck aplica backoff automático al descargar modpacks grandes.</li>
+          </ul>
+        </section>
+
+        <section id="faq-docs" class="docs-section">
+          <h2>20. Preguntas frecuentes</h2>
+          <h3>¿Necesito una Cuenta CraftDeck para usar la aplicación?</h3>
+          <p>No. Todas las funciones locales (servidores, mods, Java, backups, redes y temas) funcionan sin cuenta. La cuenta es opcional y solo activa sincronización ligera de preferencias, badges, cuotas ampliadas de IA y canal Beta.</p>
+          <h3>¿CraftDeck sube mis mundos o claves API a la nube?</h3>
+          <p>No. La sincronización en la nube usa una lista blanca de preferencias de interfaz. Tus copias en Google Drive van directamente de tu PC a tu propio Google Drive con el alcance mínimo <code>drive.file</code>.</p>
+          <h3>¿Dónde reporto un error o pido ayuda?</h3>
+          <p>En <a href="https://github.com/Th3Monarch/CraftDeck-V4/issues" target="_blank" rel="noopener noreferrer" class="link-subtle">GitHub Issues</a> o en el servidor oficial de <a href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer" class="link-subtle">Discord</a>.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="assets/appicon-96.webp" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" class="brand-icon" />
+          <span><strong>CraftDeck</strong> · v4.2.0 · GNU GPLv3</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Inicio</a>
+          <a href="https://github.com/Th3Monarch/CraftDeck-V4" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="terminos.html">Términos</a>
+          <button type="button" class="footer-link-btn" data-open-cookie-settings>Cookies</button>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="docs.js"></script>
+    <script defer src="consent.js"></script>
+  </body>
+</html>

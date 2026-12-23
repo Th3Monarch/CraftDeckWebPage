@@ -1,34 +1,10 @@
 'use strict';
 
+const { applyCors, applySecurityHeaders, getClientIp, consumeRateLimit } = require('./_lib/security');
+
 const USERNAME_RE = /^[A-Za-z0-9_]{3,16}$/;
-const RATE_WINDOW_MS = 60_000;
+const RATE_WINDOW_SEC = 60;
 const RATE_MAX_REQ = 30;
-const ipHits = new Map();
-
-function getClientIp(req) {
-  const xff = req.headers['x-forwarded-for'];
-  if (typeof xff === 'string' && xff.trim()) {
-    return xff.split(',')[0].trim().slice(0, 64);
-  }
-  return (req.socket && req.socket.remoteAddress) || 'unknown';
-}
-
-function checkRateLimit(ip) {
-  const now = Date.now();
-  if (ipHits.size > 2000) {
-    for (const [k, v] of ipHits.entries()) {
-      if (now > v.resetAt) ipHits.delete(k);
-    }
-  }
-  const entry = ipHits.get(ip);
-  if (!entry || now > entry.resetAt) {
-    ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= RATE_MAX_REQ) return false;
-  entry.count += 1;
-  return true;
-}
 
 function formatDashedUuid(raw) {
   const clean = String(raw || '').trim().toLowerCase().replace(/-/g, '');
@@ -37,9 +13,8 @@ function formatDashedUuid(raw) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applySecurityHeaders(res);
+  applyCors(req, res, { methods: 'GET, OPTIONS', headers: 'Content-Type' });
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
@@ -48,7 +23,15 @@ module.exports = async function handler(req, res) {
     res.setHeader('Allow', 'GET, OPTIONS');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-  if (!checkRateLimit(getClientIp(req))) {
+  const rl = await consumeRateLimit({
+    bucketKey: `mcprof:min:${getClientIp(req)}`,
+    windowSec: RATE_WINDOW_SEC,
+    maxHits: RATE_MAX_REQ,
+  });
+  res.setHeader('X-CraftDeck-RateLimit-Store', rl.store);
+  if (!rl.allowed) {
+    res.setHeader('Retry-After', String(rl.retryAfterSec || 60));
+    applySecurityHeaders(res, { noStore: true });
     return res.status(429).json({ error: 'Rate limit exceeded' });
   }
 

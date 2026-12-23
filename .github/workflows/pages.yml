@@ -1,8 +1,9 @@
-name: Deploy CraftDeck Download Page to GitHub Pages
+# Static fallback workflow only.
+# Primary production hosting is Vercel (required for /api/* serverless endpoints).
+# Automatic push deploys are disabled to prevent drift from https://craftdeck.space.
+name: Manual Static Mirror (GitHub Pages)
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:

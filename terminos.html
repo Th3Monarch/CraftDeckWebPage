@@ -6,7 +6,7 @@
     <title>Términos y Condiciones — CraftDeck</title>
     <meta
       name="description"
-      content="Términos y condiciones de uso de la web de descargas de CraftDeck, licencia open source y aviso de marca de Minecraft."
+      content="Términos y condiciones de uso de CraftDeck: licencia GNU GPLv3, exclusión de marca, uso aceptable de cuentas y APIs, backups en Google Drive y aviso de Minecraft."
     />
     <link rel="canonical" href="https://craftdeck.space/terminos.html" />
 
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Términos y Condiciones — CraftDeck" />
     <meta
       property="og:description"
-      content="Condiciones de uso del portal de descargas de CraftDeck, licencia open source y descargo de responsabilidad."
+      content="Condiciones de uso del portal, cuentas opcionales y descargas oficiales de CraftDeck."
     />
     <meta property="og:image" content="https://craftdeck.space/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -37,7 +37,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-legal-page="terms">
     <div class="bg-ambient" aria-hidden="true">
       <div class="bg-glow-top"></div>
       <div class="bg-grid"></div>
@@ -46,85 +46,95 @@
     <header class="navbar">
       <div class="container nav-inner">
         <a href="index.html" class="brand" aria-label="CraftDeck Inicio">
-          <img
-            src="assets/appicon-96.webp"
-            alt="Logotipo de CraftDeck"
-            class="brand-icon"
-            width="38"
-            height="38"
-            decoding="async"
-          />
+          <img src="assets/appicon-96.webp" alt="Logotipo de CraftDeck" class="brand-icon" width="38" height="38" decoding="async" />
           <span class="brand-name">CraftDeck</span>
         </a>
         <div class="nav-actions">
-          <a href="index.html" class="btn-secondary btn-sm">← Volver a descargas</a>
+          <div class="lang-picker">
+            <button id="lang-toggle" class="btn-ghost btn-lang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+              <span id="lang-label">ES</span>
+              <svg class="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div id="lang-menu" class="lang-menu hidden" role="listbox" aria-label="Idiomas">
+              <button type="button" class="lang-option" role="option" data-lang-option="es" aria-selected="true"><span class="lang-code">ES</span><span>Español</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="en" aria-selected="false"><span class="lang-code">EN</span><span>English</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="pt" aria-selected="false"><span class="lang-code">PT</span><span>Português</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="fr" aria-selected="false"><span class="lang-code">FR</span><span>Français</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="de" aria-selected="false"><span class="lang-code">DE</span><span>Deutsch</span></button>
+            </div>
+          </div>
+          <a href="index.html" class="btn-secondary btn-sm" data-legal-i18n="back">← Volver a inicio</a>
         </div>
       </div>
     </header>
 
     <main class="container legal-page">
-      <span class="eyebrow">Condiciones de uso</span>
-      <h1 class="legal-title">Términos y Condiciones</h1>
-      <p class="legal-updated">Última actualización: 15/12/2026</p>
+      <span class="eyebrow" data-legal-i18n="eyebrow">Condiciones de uso</span>
+      <h1 class="legal-title" data-legal-i18n="title">Términos y Condiciones</h1>
+      <p class="legal-updated" data-legal-i18n="updated">Última actualización: 23/12/2026</p>
+      <div id="legal-lang-note" class="status-banner status-banner--info hidden" style="margin-bottom:18px;"></div>
 
       <section class="legal-card">
-        <h2>1. Objeto de esta web</h2>
+        <h2 data-legal-i18n="s1Title">1. Objeto de la plataforma</h2>
         <p>
-          Este sitio web, gestionado a título personal y no comercial por <strong>Manuel Guia</strong> (C.I. V-32.904.908, Caracas, Venezuela; contacto: <a href="mailto:craftdeckv4@gmail.com" class="link-subtle">craftdeckv4@gmail.com</a>), ofrece información y acceso directo a las descargas oficiales de la aplicación gratuita <strong>CraftDeck</strong>, publicadas en GitHub en <code>Th3Monarch/CraftDeck-V4</code>.
+          Este sitio web, gestionado a título personal y gratuito por <strong>Manuel Guia</strong> (C.I. V-32.904.908, Caracas, Venezuela; contacto: <a href="mailto:craftdeckv4@gmail.com" class="link-subtle">craftdeckv4@gmail.com</a>), ofrece documentación, portal de cuenta opcional y acceso directo a las descargas oficiales de <strong>CraftDeck</strong> publicadas en <code>Th3Monarch/CraftDeck-V4</code>.
         </p>
       </section>
 
       <section class="legal-card">
-        <h2>2. Derechos de autor y uso del software</h2>
+        <h2 data-legal-i18n="s2Title">2. Licencia del software y marca</h2>
         <p>
-          El código fuente de <strong>CraftDeck</strong> se distribuye de forma gratuita bajo la licencia <strong>GNU General Public License v3.0 o posterior (GNU GPLv3)</strong>: cualquier bifurcación (<em>fork</em>), redistribución o integración en otro software o launcher debe conservar intactos los avisos de autoría originales (<strong>Manuel Guia — Th3Monarch</strong>) y publicar el código fuente completo de la obra derivada también bajo GNU GPLv3. La marca comercial <strong>«CraftDeck»</strong>, logotipos, iconos personalizados, wallpapers y material promocional quedan excluidos de GPLv3 con <strong>todos los derechos reservados</strong> por su autor (ver <code>TRADEMARK.md</code> y <code>NOTICE</code> en el repositorio). Para permisos especiales o acuerdos comerciales puedes escribir a <a href="mailto:craftdeckv4@gmail.com" class="link-subtle">craftdeckv4@gmail.com</a>. Asimismo, eres responsable de aceptar y cumplir el <strong>EULA oficial de Minecraft</strong> al crear y ejecutar servidores con la aplicación, y de verificar la integridad de los archivos descargados mediante su hash SHA-256.
+          El código fuente de <strong>CraftDeck</strong> se distribuye bajo la licencia <strong>GNU General Public License v3.0 o posterior (GNU GPLv3)</strong>: cualquier bifurcación o redistribución debe conservar los avisos de autoría originales (<strong>Manuel Guia — Th3Monarch</strong>) y publicar el código derivado bajo GNU GPLv3. La marca comercial <strong>«CraftDeck»</strong>, logotipos, iconos personalizados, fondos y material promocional quedan excluidos de GPLv3 con <strong>todos los derechos reservados</strong> (ver <code>TRADEMARK.md</code> y <code>NOTICE</code>). Eres responsable de aceptar y cumplir el <strong>EULA oficial de Minecraft</strong> y de comprobar la integridad de tus descargas mediante su hash SHA-256.
         </p>
       </section>
 
       <section class="legal-card">
-        <h2>3. Garantía y responsabilidad</h2>
+        <h2 data-legal-i18n="s3Title">3. Cuenta CraftDeck y uso aceptable de APIs</h2>
+        <ul>
+          <li>La Cuenta CraftDeck (<code>/login</code> y <code>/account</code>) es opcional; eres responsable de mantener seguras tus credenciales y se recomienda activar la autenticación en 2 pasos (2FA).</li>
+          <li>Está prohibido abusar, eludir límites de tasa o automatizar de forma abusiva los endpoints públicos o autenticados (<code>/api/ai</code>, <code>/api/cf</code>, <code>/api/updates</code>, <code>/api/minecraft-profile</code>, <code>/api/gdrive-token</code>).</li>
+          <li>Podemos suspender o limitar el acceso a cuotas en caso de abuso técnico, ataques o intentos de escalamiento de privilegios.</li>
+        </ul>
+      </section>
+
+      <section class="legal-card">
+        <h2 data-legal-i18n="s4Title">4. Respaldos en Google Drive y servicios de terceros</h2>
         <p>
-          Tanto esta web como el software descargable se ofrecen «tal cual» (<em>as-is</em>), sin garantía de disponibilidad ininterrumpida ni de ausencia absoluta de errores. El titular no se hace responsable de pérdidas de mundos, configuraciones o datos derivados de un uso incorrecto, fallos de hardware o servicios de terceros (GitHub, Modrinth, Adoptium, PaperMC, GeyserMC o playit.gg). Recomendamos realizar copias de seguridad periódicas.
+          Las copias de seguridad <code>.craftdeck</code> subidas a Google Drive se guardan directamente en tu cuenta personal de Google bajo sus propias políticas y límites de espacio. El funcionamiento de funciones conectadas depende de terceros ajenos a CraftDeck (GitHub, Supabase, Cloudflare, CurseForge, Modrinth, Google, Discord, Adoptium, PaperMC, GeyserMC, Pinggy y playit.gg).
         </p>
       </section>
 
       <section class="legal-card">
-        <h2>4. Aviso de marca y servicios de terceros</h2>
+        <h2 data-legal-i18n="s5Title">5. Garantía y responsabilidad</h2>
         <p>
-          <strong>CraftDeck NO es un producto oficial de Minecraft. No está aprobado por Mojang AB ni por Microsoft, ni está asociado con ellos.</strong> Todas las marcas citadas (Minecraft, PaperMC, Purpur, Fabric, Forge, NeoForge, Modrinth, GeyserMC, Adoptium, playit.gg y Discord) pertenecen a sus respectivos propietarios.
+          Tanto esta web como el software descargable se ofrecen «tal cual» (<em>as-is</em>), sin garantía de disponibilidad ininterrumpida ni de ausencia absoluta de errores. El titular no se hace responsable de pérdidas de mundos, configuraciones o datos derivados de un uso incorrecto, fallos de hardware o caídas de terceros. Recomendamos mantener copias de seguridad periódicas independientes.
         </p>
       </section>
 
       <section class="legal-card">
-        <h2>5. Legislación aplicable</h2>
+        <h2 data-legal-i18n="s6Title">6. Aviso de marca y legislación aplicable</h2>
         <p>
-          Estos términos se rigen por las leyes de la <strong>República Bolivariana de Venezuela</strong>, sometiéndose cualquier controversia a los tribunales competentes de <strong>Caracas, Venezuela</strong>. Para cualquier consulta puedes escribir a <a href="mailto:craftdeckv4@gmail.com" class="link-subtle">craftdeckv4@gmail.com</a>.
+          <strong>CraftDeck NO es un producto oficial de Minecraft. No está aprobado por Mojang AB ni por Microsoft, ni está asociado con ellos.</strong> Todas las marcas citadas pertenecen a sus respectivos propietarios. Estos términos se rigen por las leyes de la <strong>República Bolivariana de Venezuela</strong>, ante los tribunales competentes de <strong>Caracas, Venezuela</strong>.
         </p>
       </section>
 
       <div class="legal-cta-row">
-        <a href="index.html" class="btn-primary btn-lg">Volver a CraftDeck</a>
-        <a href="privacidad.html" class="btn-secondary btn-lg">Ver Política de Privacidad</a>
+        <a href="index.html" class="btn-primary btn-lg" data-legal-i18n="ctaHome">Volver a CraftDeck</a>
+        <a href="privacidad.html" class="btn-secondary btn-lg" data-legal-i18n="ctaPrivacy">Ver Política de Privacidad</a>
       </div>
     </main>
 
     <footer class="footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img
-            src="assets/appicon-96.webp"
-            alt=""
-            aria-hidden="true"
-            width="28"
-            height="28"
-            loading="lazy"
-            decoding="async"
-            class="brand-icon"
-          />
+          <img src="assets/appicon-96.webp" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" class="brand-icon" />
           <span><strong>CraftDeck</strong> · GNU GPLv3 · Go + Wails v2</span>
         </div>
         <div class="footer-links">
           <a href="index.html">Inicio</a>
+          <a href="docs.html">Documentación</a>
           <a href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer">Discord</a>
           <a href="privacidad.html">Privacidad</a>
           <a href="terminos.html" aria-current="page">Términos</a>
@@ -133,6 +143,7 @@
       </div>
     </footer>
 
+    <script src="legal-i18n.js"></script>
     <script defer src="consent.js"></script>
   </body>
 </html>

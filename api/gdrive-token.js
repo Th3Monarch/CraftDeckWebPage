@@ -1,39 +1,21 @@
 'use strict';
 
+const { applySecurityHeaders, getClientIp, consumeRateLimit } = require('./_lib/security');
+
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const MAX_BODY_BYTES = 8192;
 const UPSTREAM_TIMEOUT_MS = 12_000;
-const RATE_WINDOW_MS = 10 * 60_000;
+const RATE_WINDOW_SEC = 10 * 60;
 const RATE_MAX_REQ = 20;
-const MAX_BUCKETS = 2000;
 
 const PKCE_VERIFIER_RE = /^[A-Za-z0-9._~-]{43,128}$/;
-const LOOPBACK_REDIRECT_RE = /^http:\/\/127\.0\.0\.1:\d{2,5}\/craftdeck\/gdrive\/callback$/;
+const LOOPBACK_REDIRECT_RE = /^http:\/\/127\.0\.0\.1:(\d{4,5})\/craftdeck\/gdrive\/callback$/;
 
-const rateBuckets = new Map();
-
-function getClientIp(req) {
-  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  return fwd || String(req.socket?.remoteAddress || 'unknown');
-}
-
-function isRateLimited(ip) {
-  const now = Date.now();
-  if (rateBuckets.size > MAX_BUCKETS) {
-    for (const [k, ts] of rateBuckets.entries()) {
-      const kept = ts.filter((t) => now - t < RATE_WINDOW_MS);
-      if (kept.length === 0) rateBuckets.delete(k);
-      else rateBuckets.set(k, kept);
-    }
-  }
-  const prev = (rateBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (prev.length >= RATE_MAX_REQ) {
-    rateBuckets.set(ip, prev);
-    return true;
-  }
-  prev.push(now);
-  rateBuckets.set(ip, prev);
-  return false;
+function isValidLoopbackRedirect(uri) {
+  const match = LOOPBACK_REDIRECT_RE.exec(uri);
+  if (!match) return false;
+  const port = Number.parseInt(match[1], 10);
+  return Number.isInteger(port) && port >= 1024 && port <= 65535;
 }
 
 async function readJsonBody(req) {
@@ -76,7 +58,7 @@ async function readJsonBody(req) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store');
+  applySecurityHeaders(res, { noStore: true });
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
   if (req.method !== 'POST') {
@@ -91,7 +73,14 @@ module.exports = async function handler(req, res) {
   }
 
   const ip = getClientIp(req);
-  if (isRateLimited(ip)) {
+  const rl = await consumeRateLimit({
+    bucketKey: `gdrive:10m:${ip}`,
+    windowSec: RATE_WINDOW_SEC,
+    maxHits: RATE_MAX_REQ,
+  });
+  res.setHeader('X-CraftDeck-RateLimit-Store', rl.store);
+  if (!rl.allowed) {
+    res.setHeader('Retry-After', String(rl.retryAfterSec || 60));
     return res.status(429).json({ error: 'Too many token requests. Please wait a moment.' });
   }
 
@@ -125,7 +114,7 @@ module.exports = async function handler(req, res) {
     if (!PKCE_VERIFIER_RE.test(verifier)) {
       return res.status(400).json({ error: 'Invalid PKCE code_verifier.' });
     }
-    if (!LOOPBACK_REDIRECT_RE.test(redirectUri)) {
+    if (!isValidLoopbackRedirect(redirectUri)) {
       return res.status(400).json({ error: 'Invalid redirect_uri.' });
     }
 

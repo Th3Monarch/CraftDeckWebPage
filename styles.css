@@ -1191,7 +1191,7 @@ body.drawer-open .navbar {
   color: var(--text-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
-  transition: all 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .showcase-sub-btn.is-active {
@@ -1279,7 +1279,7 @@ body.drawer-open .navbar {
 
 .themes-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -2302,7 +2302,7 @@ body.drawer-open .navbar {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
   gap: 36px;
   padding-bottom: 36px;
   border-bottom: 1px solid var(--border-subtle);
@@ -2728,7 +2728,7 @@ html.js-ready .reveal.is-visible {
     grid-template-columns: repeat(2, 1fr);
   }
   .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -2750,7 +2750,7 @@ html.js-ready .reveal.is-visible {
     grid-template-columns: 1fr;
   }
   .themes-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2838,7 +2838,7 @@ html.js-ready .reveal.is-visible {
     flex-shrink: 0;
   }
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 26px;
   }
   .final-cta {
@@ -2967,5 +2967,18 @@ html.js-ready .reveal.is-visible {
   .brand-icon {
     width: 30px;
     height: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+  .brand-name {
+    font-size: 0.98rem;
+  }
+  .os-tab {
+    font-size: 0.74rem;
+    padding: 10px 6px;
   }
 }

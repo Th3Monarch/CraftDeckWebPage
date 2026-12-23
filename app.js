@@ -59,7 +59,9 @@ let activeTag = RELEASE_CONFIG.fallbackRelease.tag;
 let activeWinAssetName = RELEASE_CONFIG.fallbackRelease.windowsSetup.name;
 let activeLinuxAssetName = RELEASE_CONFIG.fallbackRelease.linuxAppImage.name;
 let activeShaSumsUrl = RELEASE_CONFIG.fallbackRelease.sha256SumsUrl;
-let activeBodySha256 = '';
+let activeChecksums = Object.create(null);
+const RELEASES_CACHE_KEY = 'craftdeck-releases-cache-v5';
+const RELEASES_CACHE_TTL_MS = 3 * 60 * 1000;
 let cachedReleases = null;
 let cachedErrorState = null;
 let currentSha256 = '';
@@ -133,10 +135,18 @@ function pickLinuxDebAsset(assets) {
   return assets.find((a) => /\.deb$/i.test(a.name) && !/(arm64|aarch64)/i.test(a.name)) || null;
 }
 
-function extractSha256FromBody(body) {
-  if (!body) return '';
-  const match = body.match(/\b[a-fA-F0-9]{64}\b/);
-  return match ? match[0].toLowerCase() : '';
+function lookupVerifiedSha256(tag, filename) {
+  if (!filename) return '';
+  if (tag === activeTag && activeChecksums && typeof activeChecksums[filename] === 'string') {
+    const candidate = activeChecksums[filename].trim().toLowerCase();
+    if (/^[0-9a-f]{64}$/.test(candidate)) return candidate;
+  }
+  const tagMap = RELEASE_CONFIG.verifiedHashes && RELEASE_CONFIG.verifiedHashes[tag];
+  if (tagMap && typeof tagMap[filename] === 'string') {
+    const candidate = tagMap[filename].trim().toLowerCase();
+    if (/^[0-9a-f]{64}$/.test(candidate)) return candidate;
+  }
+  return '';
 }
 
 function isSafeHttpUrl(url) {
@@ -369,11 +379,9 @@ function renderReleaseNotes(container, body) {
   }
 }
 
-function resolveActiveSha256() {
-  const tagMap = RELEASE_CONFIG.verifiedHashes && RELEASE_CONFIG.verifiedHashes[activeTag];
-  const assetName = activeOsTab === 'linux' ? activeLinuxAssetName : activeWinAssetName;
-  if (tagMap && tagMap[assetName]) return tagMap[assetName];
-  return activeBodySha256 || '';
+function resolveActiveSha256(filenameOverride) {
+  const assetName = filenameOverride || (activeOsTab === 'linux' ? activeLinuxAssetName : activeWinAssetName);
+  return lookupVerifiedSha256(activeTag, assetName);
 }
 
 function updateShaChip() {
@@ -505,7 +513,7 @@ function applyFallbackReleaseUI(reason) {
   setText('linux-deb-label', t('download.btnLinuxDeb'));
 
   activeShaSumsUrl = fb.sha256SumsUrl;
-  activeBodySha256 = '';
+  activeChecksums = Object.create(null);
   updateShaChip();
   updateVerifyCommand();
 
@@ -619,7 +627,6 @@ function renderReleases(releases) {
     (latest.tag_name === RELEASE_CONFIG.fallbackRelease.tag
       ? RELEASE_CONFIG.fallbackRelease.sha256SumsUrl
       : latest.html_url || RELEASE_CONFIG.releasesUrl);
-  activeBodySha256 = extractSha256FromBody(latest.body);
   updateShaChip();
   updateVerifyCommand();
 
@@ -709,11 +716,20 @@ function renderReleases(releases) {
         name.title = asset.name;
         name.textContent = asset.name;
 
+        const exactSha = lookupVerifiedSha256(rel.tag_name, asset.name);
         const meta = document.createElement('span');
         meta.className = 'asset-meta';
         meta.textContent = `${formatBytes(asset.size)} · ${t('dyn.downloadsCount', {
           count: formatNumber(asset.download_count),
         })}`;
+        if (exactSha) {
+          meta.title = `SHA-256: ${exactSha}`;
+          const shaSpan = document.createElement('span');
+          shaSpan.className = 'mono';
+          shaSpan.textContent = ` · ${exactSha.slice(0, 8)}…`;
+          meta.appendChild(shaSpan);
+          a.title = `${asset.name}\nSHA-256: ${exactSha}`;
+        }
 
         info.append(name, meta);
 
@@ -737,7 +753,67 @@ function renderReleases(releases) {
   });
 }
 
+function readReleasesSessionCache() {
+  try {
+    const raw = sessionStorage.getItem(RELEASES_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || Date.now() - Number(parsed.savedAt || 0) > RELEASES_CACHE_TTL_MS) return null;
+    if (!Array.isArray(parsed.releases) || parsed.releases.length === 0) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeReleasesSessionCache(releases, checksums) {
+  try {
+    sessionStorage.setItem(
+      RELEASES_CACHE_KEY,
+      JSON.stringify({ savedAt: Date.now(), releases, checksums: checksums || {} }),
+    );
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
 async function fetchReleases(manual = false) {
+  if (!manual) {
+    const hit = readReleasesSessionCache();
+    if (hit) {
+      activeChecksums = Object.assign(Object.create(null), hit.checksums || {});
+      cachedReleases = hit.releases;
+      cachedErrorState = null;
+      renderReleases(cachedReleases);
+      return;
+    }
+  }
+
+  // 1. Prefer same-origin /api/updates (server-side cached releases + exact SHA256SUMS.txt map)
+  if (RELEASE_CONFIG.updatesApiUrl) {
+    try {
+      const apiRes = await fetch(RELEASE_CONFIG.updatesApiUrl, {
+        headers: { Accept: 'application/json' },
+        cache: manual ? 'no-store' : 'default',
+      });
+      if (apiRes.ok) {
+        const apiData = await apiRes.json();
+        if (apiData && Array.isArray(apiData.releases) && apiData.releases.length > 0) {
+          activeChecksums = Object.assign(Object.create(null), apiData.checksums || {});
+          cachedReleases = apiData.releases;
+          cachedErrorState = null;
+          writeReleasesSessionCache(cachedReleases, activeChecksums);
+          renderReleases(cachedReleases);
+          if (manual) showToast(t('dyn.refreshed'));
+          return;
+        }
+      }
+    } catch {
+      // Fallback to direct GitHub Releases API below (e.g., static mirror/local preview)
+    }
+  }
+
+  // 2. Fallback: public GitHub Releases API (uses exact verifiedHashes map only; never guesses)
   try {
     const res = await fetch(RELEASE_CONFIG.apiReleasesUrl, {
       headers: { Accept: 'application/vnd.github+json' },
@@ -759,8 +835,12 @@ async function fetchReleases(manual = false) {
     }
 
     const data = await res.json();
+    activeChecksums = Object.create(null);
     cachedReleases = Array.isArray(data) ? data : [];
     cachedErrorState = null;
+    if (cachedReleases.length > 0) {
+      writeReleasesSessionCache(cachedReleases, {});
+    }
     renderReleases(cachedReleases);
     if (manual) showToast(t('dyn.refreshed'));
   } catch {
