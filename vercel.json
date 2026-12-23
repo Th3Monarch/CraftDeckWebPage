@@ -24,6 +24,9 @@
     },
     "api/auth-config.js": {
       "maxDuration": 10
+    },
+    "api/gdrive-token.js": {
+      "maxDuration": 15
     }
   },
   "headers": [

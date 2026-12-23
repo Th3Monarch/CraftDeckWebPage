@@ -36,11 +36,18 @@ module.exports = function handler(req, res) {
   ).trim();
   const configured = Boolean(supabaseUrl && supabasePublishableKey);
 
+  const gdriveClientId = String(process.env.GDRIVE_CLIENT_ID || '').trim();
+  const gdriveClientSecret = String(process.env.GDRIVE_CLIENT_SECRET || '').trim();
+  const googleDriveConfigured = Boolean(gdriveClientId && gdriveClientSecret);
+
   res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
   return res.status(200).json({
     configured,
     supabaseUrl: configured ? supabaseUrl : '',
     supabasePublishableKey: configured ? supabasePublishableKey : '',
+    googleDriveConfigured,
+    googleDriveClientId: googleDriveConfigured ? gdriveClientId : '',
+    googleDriveTokenEndpoint: googleDriveConfigured ? 'https://craftdeck.space/api/gdrive-token' : '',
     siteUrl: 'https://craftdeck.space',
     providers: ['email', 'google', 'discord'],
   });
