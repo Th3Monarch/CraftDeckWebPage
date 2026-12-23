@@ -231,8 +231,12 @@
             <span>GitHub</span>
           </a>
 
-          <a id="nav-account-btn" class="btn-ghost" href="/login">
-            Mi Cuenta
+          <a id="nav-account-btn" class="btn-ghost" href="/login" aria-label="Mi Cuenta" data-i18n-aria="nav.account">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21a8 8 0 0 0-16 0" />
+              <circle cx="12" cy="8" r="4" />
+            </svg>
+            <span data-i18n="nav.account">Mi Cuenta</span>
           </a>
 
           <a id="nav-download-btn" class="btn-primary btn-sm" href="#download-hub" data-i18n="nav.download">
@@ -260,6 +264,7 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="mobile-drawer hidden" aria-label="Menú móvil">
+      <a href="/login" class="mobile-drawer-account" data-mobile-link data-i18n="nav.account">Mi Cuenta</a>
       <a href="#features" data-mobile-link data-i18n="nav.features">Funciones</a>
       <a href="#how-it-works" data-mobile-link data-i18n="nav.how">Cómo funciona</a>
       <a href="#engines" data-mobile-link data-i18n="nav.engines">Motores</a>
@@ -278,6 +283,7 @@
       <div class="mobile-drawer-footer">
         <a href="#download-hub" class="btn-primary" data-mobile-link data-i18n="hero.ctaPrimary">Descargar CraftDeck</a>
         <a href="https://discord.gg/Mw46Dmacma" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-mobile-link>Discord</a>
+        <a href="https://github.com/Th3Monarch/CraftDeck-V4" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-mobile-link>GitHub</a>
       </div>
     </div>
 

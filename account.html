@@ -30,10 +30,10 @@
 
     <header class="navbar">
       <div class="container nav-inner">
-        <a href="index.html" class="brand" aria-label="CraftDeck Inicio">
+        <a href="index.html" class="brand" aria-label="CraftDeck Inicio" data-i18n-aria="a11y.brandHome">
           <img
             src="assets/appicon-96.webp"
-            alt="Logotipo de CraftDeck"
+            alt="CraftDeck"
             class="brand-icon"
             width="34"
             height="34"
@@ -42,8 +42,37 @@
           <span class="brand-name">CraftDeck</span>
         </a>
         <div class="nav-actions">
-          <a href="index.html" class="btn-secondary btn-sm">← Descargas</a>
-          <button id="btn-sign-out" type="button" class="btn-ghost btn-sm">Cerrar sesión</button>
+          <div class="lang-picker">
+            <button
+              id="lang-toggle"
+              class="btn-ghost btn-lang"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              aria-label="Seleccionar idioma"
+              data-i18n-aria="a11y.langToggle"
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+              </svg>
+              <span id="lang-label">ES</span>
+              <svg class="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div id="lang-menu" class="lang-menu hidden" role="listbox" aria-label="Idiomas disponibles" data-i18n-aria="a11y.langMenu">
+              <button type="button" class="lang-option" role="option" data-lang-option="es" aria-selected="true"><span class="lang-code">ES</span><span>Español</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="en" aria-selected="false"><span class="lang-code">EN</span><span>English</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="pt" aria-selected="false"><span class="lang-code">PT</span><span>Português</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="fr" aria-selected="false"><span class="lang-code">FR</span><span>Français</span></button>
+              <button type="button" class="lang-option" role="option" data-lang-option="de" aria-selected="false"><span class="lang-code">DE</span><span>Deutsch</span></button>
+            </div>
+          </div>
+          <a href="index.html" class="btn-secondary btn-sm nav-downloads-link" data-i18n="nav.downloads">← Descargas</a>
+          <button id="btn-sign-out" type="button" class="btn-ghost btn-sm" data-i18n="nav.signOut">Cerrar sesión</button>
         </div>
       </div>
     </header>
@@ -52,11 +81,11 @@
       <div class="account-shell">
         <div id="account-status" class="status-banner hidden" role="status" aria-live="polite"></div>
 
-        <section class="account-hero" aria-label="Resumen de cuenta">
+        <section class="account-hero" aria-label="Resumen de cuenta" data-i18n-aria="account.heroAria">
           <div class="account-identity">
             <img id="acc-avatar" class="account-avatar" src="assets/appicon-96.webp" alt="Avatar" width="64" height="64" />
             <div>
-              <h1 id="acc-display-name">Cargando perfil...</h1>
+              <h1 id="acc-display-name" data-i18n="account.loadingProfile">Cargando perfil...</h1>
               <div id="acc-email" class="account-email">—</div>
               <div id="acc-badges" class="badge-row"></div>
             </div>
@@ -67,198 +96,197 @@
           </div>
         </section>
 
-        <section class="account-section" aria-label="Perfil y vinculación">
-          <div class="account-section-title">Perfil y vinculación</div>
+        <section class="account-section" aria-label="Perfil y vinculación" data-i18n-aria="account.secProfile">
+          <div class="account-section-title" data-i18n="account.secProfile">Perfil y vinculación</div>
           <div class="account-grid">
-          <section class="account-card">
-            <h2>Perfil público</h2>
-            <p>Así aparecerás dentro de CraftDeck Desktop y en funciones comunitarias.</p>
-            <form id="form-profile" class="auth-form">
-              <div class="field">
-                <label for="prof-display-name">Nombre visible</label>
-                <input id="prof-display-name" type="text" maxlength="48" placeholder="Tu nombre" />
-              </div>
-              <div class="field">
-                <label for="prof-username">Usuario único (@handle)</label>
-                <input id="prof-username" type="text" minlength="3" maxlength="24" placeholder="ej. Steve_Builder" />
-                <span class="field-hint">De 3 a 24 caracteres: letras, números, punto, guion o guion bajo.</span>
-              </div>
-              <button type="submit" class="auth-submit">Guardar perfil</button>
-            </form>
-          </section>
-
-          <section class="account-card">
-            <h2>Cuenta de Minecraft</h2>
-            <p>Vincula tu jugador mediante la API oficial de Mojang para mostrar tu avatar real en CraftDeck.</p>
-            <div id="mc-linked-preview" class="mc-preview hidden">
-              <img id="mc-head-img" src="assets/appicon-96.webp" alt="Skin Minecraft" width="48" height="48" />
-              <div class="mc-preview-meta">
-                <span id="mc-linked-name" class="mc-preview-name">—</span>
-                <span id="mc-linked-uuid" class="mc-preview-uuid">—</span>
-              </div>
-            </div>
-            <div class="field">
-              <label for="mc-username-input">Nombre de jugador (Java Edition)</label>
-              <div class="inline-row">
-                <input id="mc-username-input" type="text" maxlength="16" placeholder="ej. Notch" />
-                <button id="btn-mc-verify" type="button" class="btn-secondary btn-sm">Verificar y vincular</button>
-              </div>
-            </div>
-            <button id="btn-mc-unlink" type="button" class="btn-danger-outline hidden">Desvincular Minecraft</button>
-          </section>
-          </div>
-        </section>
-
-        <section class="account-section" aria-label="Preferencias y actualizaciones">
-          <div class="account-section-title">Preferencias y actualizaciones</div>
-          <div class="account-grid">
-
-          <section class="account-card">
-            <h2>Canal de actualizaciones</h2>
-            <p>Activa el canal Beta para recibir versiones anticipadas desde la app con verificación SHA-256.</p>
-            <label class="toggle-line" for="toggle-beta-channel">
-              <div>
-                <div style="font-weight: 600; font-size: 0.92rem; color: var(--text-primary);">Recibir canal Beta</div>
-                <div style="font-size: 0.8rem; color: var(--text-tertiary);">Alterna entre releases estables y builds Beta</div>
-              </div>
-              <input id="toggle-beta-channel" type="checkbox" />
-            </label>
-          </section>
-
-          <section class="account-card">
-            <h2>Sincronización en la nube</h2>
-            <p>Guarda solo preferencias ligeras (tema, colores, idioma y macros). Nunca se suben mundos ni API keys.</p>
-            <div id="sync-status-text" style="font-size: 0.88rem; color: var(--text-secondary);">
-              Comprobando estado...
-            </div>
-            <button id="btn-clear-sync" type="button" class="btn-danger-outline hidden">
-              Borrar datos sincronizados
-            </button>
-          </section>
-          </div>
-        </section>
-
-        <section class="account-section" aria-label="Seguridad y cuenta">
-          <div class="account-section-title">Seguridad y cuenta</div>
-          <div class="account-grid">
-
-          <section id="card-mfa" class="account-card">
-            <h2>Autenticación en 2 pasos (2FA)</h2>
-            <p>Protege tu cuenta gratis con Google Authenticator, Authy o 1Password (TOTP).</p>
-            <div class="mfa-status-row">
-              <span id="mfa-status-chip" class="badge-chip">Desactivada</span>
-              <span id="mfa-status-text" style="font-size: 0.85rem; color: var(--text-secondary);">
-                Comprobando estado...
-              </span>
-            </div>
-
-            <button id="btn-mfa-start" type="button" class="auth-submit hidden">
-              Activar 2FA con Google Authenticator
-            </button>
-
-            <div id="mfa-enroll-panel" class="mfa-enroll-panel hidden">
-              <div class="mfa-qr-wrap">
-                <img id="mfa-qr-img" alt="Código QR 2FA" width="188" height="188" />
-              </div>
-              <div class="field">
-                <label>¿No puedes escanear el QR? Usa esta clave manual:</label>
-                <div class="mfa-secret-row">
-                  <code id="mfa-secret-code" class="mfa-secret-code"></code>
-                  <button id="btn-mfa-copy-secret" type="button" class="btn-secondary btn-sm">Copiar clave</button>
-                </div>
-              </div>
-              <form id="form-mfa-enroll-verify" class="auth-form" autocomplete="one-time-code">
+            <section class="account-card">
+              <h2 data-i18n="account.profileTitle">Perfil público</h2>
+              <p data-i18n="account.profileDesc">Así aparecerás dentro de CraftDeck Desktop y en funciones comunitarias.</p>
+              <form id="form-profile" class="auth-form">
                 <div class="field">
-                  <label for="mfa-enroll-code">Código de 6 dígitos de tu app</label>
-                  <input
-                    id="mfa-enroll-code"
-                    class="mfa-code-input"
-                    type="text"
-                    inputmode="numeric"
-                    pattern="[0-9]{6}"
-                    maxlength="6"
-                    placeholder="000000"
-                    required
-                  />
+                  <label for="prof-display-name" data-i18n="account.displayNameLabel">Nombre visible</label>
+                  <input id="prof-display-name" type="text" maxlength="48" placeholder="Tu nombre" data-i18n-placeholder="account.displayNamePlaceholder" />
                 </div>
-                <div class="inline-row">
-                  <button id="btn-mfa-enroll-confirm" type="submit" class="auth-submit">
-                    Confirmar y activar 2FA
-                  </button>
-                  <button id="btn-mfa-enroll-cancel" type="button" class="btn-secondary btn-sm">
-                    Cancelar
-                  </button>
+                <div class="field">
+                  <label for="prof-username" data-i18n="account.usernameLabel">Usuario único (@handle)</label>
+                  <input id="prof-username" type="text" minlength="3" maxlength="24" placeholder="ej. Steve_Builder" data-i18n-placeholder="account.usernamePlaceholder" />
+                  <span class="field-hint" data-i18n="account.usernameHint">De 3 a 24 caracteres: letras, números, punto, guion o guion bajo.</span>
                 </div>
+                <button type="submit" class="auth-submit" data-i18n="account.profileSave">Guardar perfil</button>
               </form>
-            </div>
+            </section>
 
-            <div id="mfa-active-panel" class="mfa-active-panel hidden">
-              <form id="form-mfa-disable-stepup" class="auth-form hidden" autocomplete="one-time-code">
+            <section class="account-card">
+              <h2 data-i18n="account.mcTitle">Cuenta de Minecraft</h2>
+              <p data-i18n="account.mcDesc">Vincula tu jugador mediante la API oficial de Mojang para mostrar tu avatar real en CraftDeck.</p>
+              <div id="mc-linked-preview" class="mc-preview hidden">
+                <img id="mc-head-img" src="assets/appicon-96.webp" alt="Minecraft" width="48" height="48" />
+                <div class="mc-preview-meta">
+                  <span id="mc-linked-name" class="mc-preview-name">—</span>
+                  <span id="mc-linked-uuid" class="mc-preview-uuid">—</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mc-username-input" data-i18n="account.mcLabel">Nombre de jugador (Java Edition)</label>
+                <div class="inline-row">
+                  <input id="mc-username-input" type="text" maxlength="16" placeholder="ej. Notch" data-i18n-placeholder="account.mcPlaceholder" />
+                  <button id="btn-mc-verify" type="button" class="btn-secondary btn-sm" data-i18n="account.mcVerifyBtn">Verificar y vincular</button>
+                </div>
+              </div>
+              <button id="btn-mc-unlink" type="button" class="btn-danger-outline hidden" data-i18n="account.mcUnlinkBtn">Desvincular Minecraft</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="account-section" aria-label="Preferencias y actualizaciones" data-i18n-aria="account.secPrefs">
+          <div class="account-section-title" data-i18n="account.secPrefs">Preferencias y actualizaciones</div>
+          <div class="account-grid">
+            <section class="account-card">
+              <h2 data-i18n="account.channelTitle">Canal de actualizaciones</h2>
+              <p data-i18n="account.channelDesc">Activa el canal Beta para recibir versiones anticipadas desde la app con verificación SHA-256.</p>
+              <label class="toggle-line" for="toggle-beta-channel">
+                <div>
+                  <div style="font-weight: 600; font-size: 0.92rem; color: var(--text-primary);" data-i18n="account.betaToggleTitle">Recibir canal Beta</div>
+                  <div style="font-size: 0.8rem; color: var(--text-tertiary);" data-i18n="account.betaToggleSub">Alterna entre releases estables y builds Beta</div>
+                </div>
+                <input id="toggle-beta-channel" type="checkbox" />
+              </label>
+            </section>
+
+            <section class="account-card">
+              <h2 data-i18n="account.syncTitle">Sincronización en la nube</h2>
+              <p data-i18n="account.syncDesc">Guarda solo preferencias ligeras (tema, colores, idioma y macros). Nunca se suben mundos ni API keys.</p>
+              <div id="sync-status-text" style="font-size: 0.88rem; color: var(--text-secondary);" data-i18n="account.syncChecking">
+                Comprobando estado...
+              </div>
+              <button id="btn-clear-sync" type="button" class="btn-danger-outline hidden" data-i18n="account.syncClearBtn">
+                Borrar datos sincronizados
+              </button>
+            </section>
+          </div>
+        </section>
+
+        <section class="account-section" aria-label="Seguridad y cuenta" data-i18n-aria="account.secSecurity">
+          <div class="account-section-title" data-i18n="account.secSecurity">Seguridad y cuenta</div>
+          <div class="account-grid">
+            <section id="card-mfa" class="account-card">
+              <h2 data-i18n="account.mfaTitle">Autenticación en 2 pasos (2FA)</h2>
+              <p data-i18n="account.mfaDesc">Protege tu cuenta gratis con Google Authenticator, Authy o 1Password (TOTP).</p>
+              <div class="mfa-status-row">
+                <span id="mfa-status-chip" class="badge-chip" data-i18n="account.mfaChipOff">Desactivada</span>
+                <span id="mfa-status-text" style="font-size: 0.85rem; color: var(--text-secondary);" data-i18n="account.mfaChecking">
+                  Comprobando estado...
+                </span>
+              </div>
+
+              <button id="btn-mfa-start" type="button" class="auth-submit hidden" data-i18n="account.mfaStartBtn">
+                Activar 2FA con Google Authenticator
+              </button>
+
+              <div id="mfa-enroll-panel" class="mfa-enroll-panel hidden">
+                <div class="mfa-qr-wrap">
+                  <img id="mfa-qr-img" alt="QR 2FA" width="188" height="188" />
+                </div>
                 <div class="field">
-                  <label for="mfa-disable-code">Ingresa tu código 2FA actual para desactivarlo</label>
+                  <label data-i18n="account.mfaManualLabel">¿No puedes escanear el QR? Usa esta clave manual:</label>
+                  <div class="mfa-secret-row">
+                    <code id="mfa-secret-code" class="mfa-secret-code"></code>
+                    <button id="btn-mfa-copy-secret" type="button" class="btn-secondary btn-sm" data-i18n="account.mfaCopyBtn">Copiar clave</button>
+                  </div>
+                </div>
+                <form id="form-mfa-enroll-verify" class="auth-form" autocomplete="one-time-code">
+                  <div class="field">
+                    <label for="mfa-enroll-code" data-i18n="account.mfaCodeLabel">Código de 6 dígitos de tu app</label>
+                    <input
+                      id="mfa-enroll-code"
+                      class="mfa-code-input"
+                      type="text"
+                      inputmode="numeric"
+                      pattern="[0-9]{6}"
+                      maxlength="6"
+                      placeholder="000000"
+                      required
+                    />
+                  </div>
+                  <div class="inline-row">
+                    <button id="btn-mfa-enroll-confirm" type="submit" class="auth-submit" data-i18n="account.mfaConfirmBtn">
+                      Confirmar y activar 2FA
+                    </button>
+                    <button id="btn-mfa-enroll-cancel" type="button" class="btn-secondary btn-sm" data-i18n="account.mfaCancelBtn">
+                      Cancelar
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="mfa-active-panel" class="mfa-active-panel hidden">
+                <form id="form-mfa-disable-stepup" class="auth-form hidden" autocomplete="one-time-code">
+                  <div class="field">
+                    <label for="mfa-disable-code" data-i18n="account.mfaDisableLabel">Ingresa tu código 2FA actual para desactivarlo</label>
+                    <input
+                      id="mfa-disable-code"
+                      class="mfa-code-input"
+                      type="text"
+                      inputmode="numeric"
+                      pattern="[0-9]{6}"
+                      maxlength="6"
+                      placeholder="000000"
+                      required
+                    />
+                  </div>
+                  <button id="btn-mfa-disable-confirm" type="submit" class="btn-danger-outline" data-i18n="account.mfaDisableConfirmBtn">
+                    Confirmar desactivación
+                  </button>
+                </form>
+                <button id="btn-mfa-disable" type="button" class="btn-danger-outline" data-i18n="account.mfaDisableBtn">
+                  Desactivar 2FA
+                </button>
+              </div>
+            </section>
+
+            <section id="card-password" class="account-card">
+              <h2 data-i18n="account.pwTitle">Contraseña</h2>
+              <p data-i18n="account.pwDesc">Establece o actualiza la contraseña de acceso para tu Cuenta CraftDeck.</p>
+              <form id="form-change-password" class="auth-form" autocomplete="on">
+                <div class="field">
+                  <label for="pw-new" data-i18n="account.pwNewLabel">Nueva contraseña</label>
                   <input
-                    id="mfa-disable-code"
-                    class="mfa-code-input"
-                    type="text"
-                    inputmode="numeric"
-                    pattern="[0-9]{6}"
-                    maxlength="6"
-                    placeholder="000000"
+                    id="pw-new"
+                    type="password"
+                    minlength="8"
                     required
+                    autocomplete="new-password"
+                    placeholder="Mínimo 8 caracteres"
+                    data-i18n-placeholder="account.pwNewPlaceholder"
                   />
                 </div>
-                <button id="btn-mfa-disable-confirm" type="submit" class="btn-danger-outline">
-                  Confirmar desactivación
+                <div class="field">
+                  <label for="pw-new-confirm" data-i18n="account.pwConfirmLabel">Confirmar nueva contraseña</label>
+                  <input
+                    id="pw-new-confirm"
+                    type="password"
+                    minlength="8"
+                    required
+                    autocomplete="new-password"
+                    placeholder="Repite la nueva contraseña"
+                    data-i18n-placeholder="account.pwConfirmPlaceholder"
+                  />
+                </div>
+                <button id="btn-pw-save" type="submit" class="auth-submit" data-i18n="account.pwSaveBtn">
+                  Actualizar contraseña
                 </button>
               </form>
-              <button id="btn-mfa-disable" type="button" class="btn-danger-outline">
-                Desactivar 2FA
-              </button>
-            </div>
-          </section>
-
-          <section id="card-password" class="account-card">
-            <h2>Contraseña</h2>
-            <p>Establece o actualiza la contraseña de acceso para tu Cuenta CraftDeck.</p>
-            <form id="form-change-password" class="auth-form" autocomplete="on">
-              <div class="field">
-                <label for="pw-new">Nueva contraseña</label>
-                <input
-                  id="pw-new"
-                  type="password"
-                  minlength="8"
-                  required
-                  autocomplete="new-password"
-                  placeholder="Mínimo 8 caracteres"
-                />
-              </div>
-              <div class="field">
-                <label for="pw-new-confirm">Confirmar nueva contraseña</label>
-                <input
-                  id="pw-new-confirm"
-                  type="password"
-                  minlength="8"
-                  required
-                  autocomplete="new-password"
-                  placeholder="Repite la nueva contraseña"
-                />
-              </div>
-              <button id="btn-pw-save" type="submit" class="auth-submit">
-                Actualizar contraseña
-              </button>
-            </form>
-          </section>
+            </section>
           </div>
 
           <section id="card-danger-zone" class="account-card account-card--danger account-card--danger-row">
             <div class="danger-zone-copy">
-              <h2>Eliminar cuenta</h2>
+              <h2 data-i18n="account.dangerTitle">Eliminar cuenta</h2>
               <p>
-                Elimina permanentemente tu perfil, la vinculación de Minecraft y tus preferencias
-                sincronizadas en la nube. <strong>Tus servidores y mundos locales en tu PC NO se borran.</strong>
+                <span data-i18n="account.dangerDesc1">Elimina permanentemente tu perfil, la vinculación de Minecraft y tus preferencias sincronizadas en la nube. </span><strong data-i18n="account.dangerDescStrong">Tus servidores y mundos locales en tu PC NO se borran.</strong>
               </p>
             </div>
-            <button id="btn-delete-account-open" type="button" class="btn-danger-outline">
+            <button id="btn-delete-account-open" type="button" class="btn-danger-outline" data-i18n="account.dangerOpenBtn">
               Eliminar mi cuenta
             </button>
           </section>
@@ -274,18 +302,16 @@
             <path d="m9 12 2 2 4-4" />
           </svg>
         </div>
-        <span class="badge-chip badge-chip--emerald">¡Cuenta creada con éxito!</span>
-        <h2 id="mfa-welcome-title">Protege tu Cuenta CraftDeck con 2FA</h2>
+        <span class="badge-chip badge-chip--emerald" data-i18n="account.welcomeBadge">¡Cuenta creada con éxito!</span>
+        <h2 id="mfa-welcome-title" data-i18n="account.welcomeTitle">Protege tu Cuenta CraftDeck con 2FA</h2>
         <p>
-          Activa la verificación en 2 pasos gratis con <strong>Google Authenticator</strong>,
-          <strong>Authy</strong> o <strong>1Password</strong> en menos de 1 minuto para mantener tu
-          perfil y tu sincronización en la nube protegidos.
+          <span data-i18n="account.welcomeDesc1">Activa la verificación en 2 pasos gratis con </span><strong>Google Authenticator</strong>, <strong>Authy</strong> / <strong>1Password</strong><span data-i18n="account.welcomeDesc2"> en menos de 1 minuto para mantener tu perfil y tu sincronización en la nube protegidos.</span>
         </p>
         <div class="mfa-modal-actions">
-          <button id="btn-mfa-welcome-enable" type="button" class="auth-submit">
+          <button id="btn-mfa-welcome-enable" type="button" class="auth-submit" data-i18n="account.welcomeEnableBtn">
             Activar 2FA ahora
           </button>
-          <button id="btn-mfa-welcome-later" type="button" class="btn-ghost btn-sm">
+          <button id="btn-mfa-welcome-later" type="button" class="btn-ghost btn-sm" data-i18n="account.welcomeLaterBtn">
             Más tarde
           </button>
         </div>
@@ -301,27 +327,30 @@
             <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
           </svg>
         </div>
-        <span class="badge-chip badge-chip--danger">Acción irreversible</span>
-        <h2 id="delete-modal-title">¿Eliminar tu Cuenta CraftDeck?</h2>
-        <p>
+        <span class="badge-chip badge-chip--danger" data-i18n="account.deleteBadge">Acción irreversible</span>
+        <h2 id="delete-modal-title" data-i18n="account.deleteTitle">¿Eliminar tu Cuenta CraftDeck?</h2>
+        <p data-i18n="account.deleteDesc">
           Se borrarán de forma permanente tu perfil, tus badges, tu vínculo de Minecraft y las
           preferencias sincronizadas en la nube. Tus servidores locales de Minecraft en tu PC seguirán intactos.
         </p>
         <div id="delete-modal-status" class="status-banner hidden" style="width: 100%;" role="alert"></div>
         <form id="form-delete-account" class="auth-form" style="width: 100%; text-align: left;" autocomplete="off">
           <div class="field">
-            <label for="delete-confirm-input">Escribe <strong>ELIMINAR</strong> para confirmar:</label>
+            <label for="delete-confirm-input">
+              <span data-i18n="account.deleteLabelPrefix">Escribe </span><strong id="delete-keyword-label" data-i18n="account.deleteKeyword">ELIMINAR</strong><span data-i18n="account.deleteLabelSuffix"> para confirmar:</span>
+            </label>
             <input
               id="delete-confirm-input"
               type="text"
               placeholder="ELIMINAR"
+              data-i18n-placeholder="account.deleteKeyword"
               autocomplete="off"
               spellcheck="false"
               required
             />
           </div>
           <div id="delete-mfa-group" class="field hidden">
-            <label for="delete-mfa-code">Código 2FA de 6 dígitos (Google Authenticator)</label>
+            <label for="delete-mfa-code" data-i18n="account.deleteMfaLabel">Código 2FA de 6 dígitos (Google Authenticator)</label>
             <input
               id="delete-mfa-code"
               class="mfa-code-input"
@@ -334,10 +363,10 @@
             />
           </div>
           <div class="mfa-modal-actions">
-            <button id="btn-delete-account-confirm" type="submit" class="btn-danger-solid" disabled>
+            <button id="btn-delete-account-confirm" type="submit" class="btn-danger-solid" disabled data-i18n="account.deleteConfirmBtn">
               Eliminar cuenta permanentemente
             </button>
-            <button id="btn-delete-account-cancel" type="button" class="btn-ghost btn-sm">
+            <button id="btn-delete-account-cancel" type="button" class="btn-ghost btn-sm" data-i18n="account.deleteCancelBtn">
               Cancelar
             </button>
           </div>

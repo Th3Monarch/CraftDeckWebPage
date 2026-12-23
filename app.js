@@ -666,23 +666,22 @@ function renderReleases(releases) {
     dateEl.textContent = `${formatDate(rel.published_at || rel.created_at)} ↗`;
     topActions.appendChild(dateEl);
 
+    const startExpanded = isLatest && window.innerWidth > 680;
     const collapsible = document.createElement('div');
-    collapsible.className = `release-collapsible${isLatest ? '' : ' hidden'}`;
+    collapsible.className = `release-collapsible${startExpanded ? '' : ' hidden'}`;
 
-    if (!isLatest) {
-      const toggleBtn = document.createElement('button');
-      toggleBtn.type = 'button';
-      toggleBtn.className = 'release-toggle-btn';
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      toggleBtn.textContent = t('dyn.expandNotes');
-      toggleBtn.addEventListener('click', () => {
-        const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-        toggleBtn.setAttribute('aria-expanded', String(!expanded));
-        toggleBtn.textContent = expanded ? t('dyn.expandNotes') : t('dyn.collapseNotes');
-        collapsible.classList.toggle('hidden', expanded);
-      });
-      topActions.appendChild(toggleBtn);
-    }
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'release-toggle-btn';
+    toggleBtn.setAttribute('aria-expanded', String(startExpanded));
+    toggleBtn.textContent = startExpanded ? t('dyn.collapseNotes') : t('dyn.expandNotes');
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      toggleBtn.textContent = expanded ? t('dyn.expandNotes') : t('dyn.collapseNotes');
+      collapsible.classList.toggle('hidden', expanded);
+    });
+    topActions.appendChild(toggleBtn);
 
     top.append(titleWrap, topActions);
     card.appendChild(top);
@@ -771,6 +770,85 @@ async function fetchReleases(manual = false) {
   }
 }
 
+function wireImageLightbox() {
+  const imgs = Array.from(document.querySelectorAll('.app-window-media img'));
+  if (imgs.length === 0) return;
+
+  const modal = document.createElement('div');
+  modal.id = 'img-lightbox';
+  modal.className = 'img-lightbox hidden';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'img-lightbox-close';
+  closeBtn.textContent = '×';
+  closeBtn.setAttribute('aria-label', t('a11y.menuClose'));
+
+  const modalImg = document.createElement('img');
+  modalImg.className = 'img-lightbox-img';
+  modalImg.alt = '';
+
+  const caption = document.createElement('p');
+  caption.className = 'img-lightbox-caption';
+
+  modal.append(closeBtn, modalImg, caption);
+  document.body.appendChild(modal);
+
+  let activeTrigger = null;
+
+  const close = () => {
+    if (modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    if (!document.body.classList.contains('drawer-open')) {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+    if (activeTrigger && typeof activeTrigger.focus === 'function') {
+      activeTrigger.focus();
+    }
+    activeTrigger = null;
+  };
+
+  const open = (img) => {
+    const src = img.currentSrc || img.src;
+    if (!src) return;
+    activeTrigger = img;
+    modalImg.src = src;
+    modalImg.alt = img.alt || '';
+    caption.textContent = img.alt || '';
+    closeBtn.setAttribute('aria-label', t('a11y.menuClose'));
+    modal.classList.remove('hidden');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+
+  imgs.forEach((img) => {
+    img.classList.add('img-zoomable');
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', () => open(img));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open(img);
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      close();
+    }
+  });
+}
+
 function wireShowcaseTabs() {
   const tabs = Array.from(document.querySelectorAll('[data-showcase-tab]'));
   const trailerVideo = document.getElementById('official-trailer-video');
@@ -845,7 +923,9 @@ function wireMobileDrawer() {
     drawer.classList.toggle('hidden', !open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? t('a11y.menuClose') : t('a11y.menuOpen'));
+    document.documentElement.classList.toggle('drawer-open', open);
     document.body.classList.toggle('drawer-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     document.body.style.overflow = open ? 'hidden' : '';
   };
 
@@ -890,7 +970,7 @@ function wireRevealObserver() {
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
   );
 
   targets.forEach((el) => observer.observe(el));
@@ -1013,6 +1093,7 @@ function wireEvents() {
   });
 
   wireShowcaseTabs();
+  wireImageLightbox();
   wireFaqAccordion();
   wireMobileDrawer();
   wireRevealObserver();

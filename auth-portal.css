@@ -174,9 +174,9 @@
 }
 
 .auth-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
   padding: 4px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
@@ -185,15 +185,20 @@
 }
 
 .auth-tab {
+  flex: 1 1 auto;
   border: none;
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.79rem;
   font-weight: 600;
-  padding: 8px 10px;
+  padding: 8px 6px;
   border-radius: var(--radius-xs);
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -295,6 +300,16 @@
 
 .auth-link-btn:hover {
   text-decoration: underline;
+}
+
+.auth-link-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+#btn-otp-go-signup {
+  width: 100%;
 }
 
 .auth-footer-note {
@@ -759,5 +774,32 @@
   }
   .auth-card {
     padding: 24px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar .nav-inner {
+    gap: 6px;
+  }
+  .navbar .nav-actions {
+    gap: 6px;
+  }
+  .nav-downloads-link {
+    display: none;
+  }
+  #btn-sign-out {
+    padding: 6px 9px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-tabs {
+    gap: 2px;
+    padding: 3px;
+  }
+  .auth-tab {
+    font-size: 0.73rem;
+    padding: 8px 4px;
   }
 }

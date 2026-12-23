@@ -6,6 +6,7 @@ export default {
   'a11y.menuOpen': 'Abrir menú de navegación',
   'a11y.menuClose': 'Cerrar menú de navegación',
   'nav.download': 'Descargar',
+  'nav.account': 'Mi Cuenta',
   'nav.features': 'Funciones',
   'nav.how': 'Cómo funciona',
   'nav.engines': 'Motores',
